@@ -607,7 +607,7 @@ function buildRss(posts) {
 
   const items = newest.map(({ post, date }) => {
     const url = `${SITE_URL}/posts/${encodeURIComponent(post.slug)}.html`;
-    const summary = stripHtml(post.content || '').replace(/\\s+/g, ' ').trim().slice(0, 280);
+    const summary = stripHtml(post.content || '').replace(/\s+/g, ' ').trim().slice(0, 280);
     return [
       '    <item>',
       `      <title>${xmlEscape(post.title)}</title>`,
@@ -616,20 +616,20 @@ function buildRss(posts) {
       `      <pubDate>${date.toUTCString()}</pubDate>`,
       `      <description>${xmlEscape(summary)}</description>`,
       '    </item>'
-    ].join('\\n');
-  }).join('\\n');
+    ].join('\n');
+  }).join('\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\\n` +
-    `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\\n` +
-    `  <channel>\\n` +
-    `    <title>FactZone - रोचक तथ्य और विज्ञान</title>\\n` +
-    `    <link>${SITE_URL}/</link>\\n` +
-    `    <description>FactZone पर विज्ञान, तकनीक, इतिहास और रोचक तथ्यों की जानकारी आसान हिंदी में पढ़ें।</description>\\n` +
-    `    <language>hi</language>\\n` +
-    `    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\\n` +
-    `    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />\\n` +
-    (items ? items + '\\n' : '') +
-    `  </channel>\\n</rss>\\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n` +
+    `  <channel>\n` +
+    `    <title>FactZone - रोचक तथ्य और विज्ञान</title>\n` +
+    `    <link>${SITE_URL}/</link>\n` +
+    `    <description>FactZone पर विज्ञान, तकनीक, इतिहास और रोचक तथ्यों की जानकारी आसान हिंदी में पढ़ें।</description>\n` +
+    `    <language>hi</language>\n` +
+    `    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n` +
+    `    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n` +
+    (items ? items + '\n' : '') +
+    `  </channel>\n</rss>\n`;
 }
 
 // ---------------------------------------------------------------------------
