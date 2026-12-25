@@ -99,7 +99,7 @@ jobs:
             echo "::error::feed.xml is missing"
             exit 1
           fi
-          python3 -c "import xml.etree.ElementTree as ET; ET.parse('feed.xml')" \\
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('feed.xml')" \
             || { echo "::error::feed.xml is not well-formed XML"; exit 1; }
 
           if ! grep -q 'SSG:CRAWLABLE-LINKS:START' index.html; then
