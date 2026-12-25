@@ -590,6 +590,49 @@ function buildSitemap(posts, categoryLastmods) {
 }
 
 // ---------------------------------------------------------------------------
+// RSS 2.0 feed - always includes the 10 newest published articles.
+// Uses the same Firestore post records and dates as the static article generator.
+// ---------------------------------------------------------------------------
+function buildRss(posts) {
+  const xmlEscape = (value) => String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
+  const newest = posts
+    .filter(post => post.slug && post.title)
+    .map(post => ({ post, date: toSafeDate(post.createdAt) }))
+    .filter(item => item.date)
+    .sort((a, b) => b.date - a.date)
+    .slice(0, 10);
+
+  const items = newest.map(({ post, date }) => {
+    const url = `${SITE_URL}/posts/${encodeURIComponent(post.slug)}.html`;
+    const summary = stripHtml(post.content || '').replace(/\\s+/g, ' ').trim().slice(0, 280);
+    return [
+      '    <item>',
+      `      <title>${xmlEscape(post.title)}</title>`,
+      `      <link>${xmlEscape(url)}</link>`,
+      `      <guid isPermaLink="true">${xmlEscape(url)}</guid>`,
+      `      <pubDate>${date.toUTCString()}</pubDate>`,
+      `      <description>${xmlEscape(summary)}</description>`,
+      '    </item>'
+    ].join('\\n');
+  }).join('\\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\\n` +
+    `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\\n` +
+    `  <channel>\\n` +
+    `    <title>FactZone - रोचक तथ्य और विज्ञान</title>\\n` +
+    `    <link>${SITE_URL}/</link>\\n` +
+    `    <description>FactZone पर विज्ञान, तकनीक, इतिहास और रोचक तथ्यों की जानकारी आसान हिंदी में पढ़ें।</description>\\n` +
+    `    <language>hi</language>\\n` +
+    `    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\\n` +
+    `    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />\\n` +
+    (items ? items + '\\n' : '') +
+    `  </channel>\\n</rss>\\n`;
+}
+
+// ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
 async function main() {
@@ -638,6 +681,10 @@ async function main() {
   // 4. Sitemap
   const sitemapXml = buildSitemap(usablePosts, categoryLastmods);
   writeIfChanged(path.join(ROOT, 'sitemap.xml'), sitemapXml);
+
+  // 5. RSS feed (latest 10 posts; regenerated whenever static posts are generated)
+  const rssXml = buildRss(usablePosts);
+  writeIfChanged(path.join(ROOT, 'feed.xml'), rssXml);
   console.log(`sitemap.xml checked: ${usablePosts.length + CATEGORY_ORDER.length + 2} URLs.`);
 
   console.log('\nDone.');
