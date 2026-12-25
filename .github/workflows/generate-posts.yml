@@ -101,7 +101,7 @@ jobs:
         run: |
           git config user.name "factzone-static-generator"
           git config user.email "actions@users.noreply.github.com"
-          git add posts/ categories/ assets/ sitemap.xml index.html
+          git add posts/ categories/ assets/ sitemap.xml feed.xml index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
