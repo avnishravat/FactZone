@@ -712,7 +712,7 @@
     const postsContainer = document.getElementById("posts");
     let selectedCategory = "all";
 
-    const CACHE_KEY = "factzone_posts_v10";
+    const CACHE_KEY = "factzone_posts_v11";
     // Clear older cached card HTML so repaired local cover images appear immediately.
     try { localStorage.removeItem("factzone_posts_v8"); localStorage.removeItem("factzone_posts_v7"); } catch (e) {}
     const LOCAL_COVER_IMAGES = {
@@ -824,7 +824,10 @@
 
     function buildCardHtml(post, index) {
       const safeTitle    = escapeHtml(post.title || 'FactZone Post');
-      const localCover   = LOCAL_COVER_IMAGES[String(post.slug || "").trim()];
+      const postSlug    = String(post.slug || "").trim();
+      const postTitle   = String(post.title || "").trim();
+      const localCover  = LOCAL_COVER_IMAGES[postSlug] ||
+        (postTitle.includes("पृथ्वी का अंत") ? "assets/पृथ्वी-का-अंत-वैज्ञानिकों-के-अनुसार-हमारी-धरती-का-अंत-कैसे-हो-सकता-है.webp" : "");
       const imageUrl     = localCover || ((post.image && String(post.image).trim() !== "") ? String(post.image).trim() : SVG_FALLBACK);
       const safeImage    = escapeHtml(imageUrl);
       const safeId       = encodeURIComponent(post.id);
