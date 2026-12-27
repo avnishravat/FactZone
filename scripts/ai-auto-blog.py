@@ -5,6 +5,8 @@ import os
 import re
 import sys
 import hashlib
+import base64
+import time as time_module
 import xml.etree.ElementTree as ET
 from datetime import datetime, time
 from pathlib import Path
@@ -21,7 +23,7 @@ import requests
 SITE = "https://factzone.online"
 TRENDS_RSS = "https://trends.google.com/trending/rss?geo=IN"
 TEXT_MODEL = "gemini-3.5-flash-lite"
-IMAGE_MODEL = "gemini-3.1-flash-image"
+HORDE_API = "https://stablehorde.net/api/v2"
 TZ = ZoneInfo("Asia/Kolkata")
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
@@ -180,41 +182,133 @@ slug छोटा URL-safe हो। image_prompt अंग्रेज़ी �
             print(f"Article generation attempt {attempt} failed: {last_error}")
     raise RuntimeError(f"Could not generate a valid article after 3 attempts: {last_error}")
 
-def fallback_image_path(category):
-    # Reuse an existing, locally hosted FactZone WebP when Gemini image quota is unavailable.
-    choices = {
-        "science": "bijli-kaise-banti-hai.webp",
-        "tech": "5-technology-facts-jo-aapko-super-smart-bana-denge.webp",
-        "history": "5-most-mysterious-places-on-earth-जहाँ-विज्ञान-भी-फेल-है.webp",
-        "mystery": "3-am-sleep-mystery-रात-3-बजे-अचानक-आँख-खुलने-का-सच.webp",
-        "viral": "5-technology-facts-jo-aapko-super-smart-bana-denge.webp",
-    }
-    candidate = ASSETS / choices.get(category, choices["science"])
-    if not candidate.exists():
-        raise RuntimeError(f"Fallback featured image is missing: {candidate}")
-    return candidate
+def generate_image(image_prompt, title, slug):
+    api_key = os.environ.get("STABLE_HORDE_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("Missing GitHub Actions secret STABLE_HORDE_API_KEY")
 
-def generate_image(client, image_prompt, category):
     prompt = (
-        "Create one high-quality photorealistic educational editorial photograph. "
-        "Wide landscape 16:9 composition. No text, no lettering, no logo, no watermark. "
+        "Photorealistic educational editorial image for a Hindi informational article. "
+        "Wide 16:9 landscape composition, clear central subject, professional magazine photography, "
+        "natural realistic details, balanced cinematic lighting. No text, no lettering, no logo, no watermark. "
         + image_prompt
     )
-    try:
-        result = client.models.generate_content(
-            model=IMAGE_MODEL,
-            contents=prompt,
-            config=types.GenerateContentConfig(response_modalities=["TEXT", "IMAGE"])
+    headers = {
+        "apikey": api_key,
+        "Client-Agent": "FactZone:AutoBlog:1.0",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "prompt": prompt,
+        "params": {
+            "width": 1024,
+            "height": 576,
+            "steps": 25,
+            "n": 1,
+            "cfg_scale": 7.0,
+        },
+        "nsfw": False,
+        "censor_nsfw": True,
+        "slow_workers": True,
+        "r2": False,
+    }
+
+    print("Submitting a fresh featured-image request to Stable Horde...")
+    response = requests.post(
+        f"{HORDE_API}/generate/async",
+        headers=headers,
+        json=payload,
+        timeout=60,
+    )
+    if response.status_code not in (200, 202):
+        raise RuntimeError(
+            f"Stable Horde rejected image request ({response.status_code}): "
+            f"{response.text[:700]}"
         )
-        for candidate in (result.candidates or []):
-            for part in (candidate.content.parts or []):
-                if part.inline_data and part.inline_data.data:
-                    return part.inline_data.data, None
-        print(f"Image model {IMAGE_MODEL} returned no image; using existing FactZone image.")
+    job = response.json()
+    job_id = job.get("id")
+    if not job_id:
+        raise RuntimeError(f"Stable Horde response did not contain a job ID: {job}")
+
+    print(f"Stable Horde job accepted: {job_id}")
+    max_wait_seconds = 14 * 60
+    poll_interval = 15
+    waited = 0
+    while waited < max_wait_seconds:
+        time_module.sleep(poll_interval)
+        waited += poll_interval
+        check_response = requests.get(
+            f"{HORDE_API}/generate/check/{job_id}",
+            headers=headers,
+            timeout=30,
+        )
+        check_response.raise_for_status()
+        check = check_response.json()
+
+        if check.get("faulted"):
+            raise RuntimeError(f"Stable Horde image job failed: {check}")
+        if check.get("is_possible") is False:
+            raise RuntimeError(
+                "Stable Horde reports that this image request is not currently possible. "
+                "Try again later or simplify the image prompt."
+            )
+        if check.get("done"):
+            break
+        print(
+            f"Waiting for Stable Horde image... {waited // 60}m "
+            f"(queue position: {check.get('queue_position', 'unknown')})"
+        )
+    else:
+        raise TimeoutError(
+            f"Stable Horde did not finish image job {job_id} within "
+            f"{max_wait_seconds // 60} minutes. No post was published."
+        )
+
+    status_response = requests.get(
+        f"{HORDE_API}/generate/status/{job_id}",
+        headers=headers,
+        timeout=45,
+    )
+    status_response.raise_for_status()
+    status = status_response.json()
+    generations = status.get("generations") or []
+    if not generations or not generations[0].get("img"):
+        raise RuntimeError(f"Stable Horde finished without returning an image: {status}")
+
+    image_value = generations[0]["img"]
+    if image_value.startswith(("http://", "https://")):
+        image_response = requests.get(image_value, timeout=90)
+        image_response.raise_for_status()
+        image_bytes = image_response.content
+    else:
+        encoded = image_value
+        if encoded.startswith("data:") and "," in encoded:
+            encoded = encoded.split(",", 1)[1]
+        try:
+            image_bytes = base64.b64decode(encoded, validate=False)
+        except Exception as exc:
+            raise RuntimeError(f"Could not decode Stable Horde image data: {exc}") from exc
+
+    if not image_bytes:
+        raise RuntimeError("Stable Horde returned an empty image. No post was published.")
+
+    # Validate the newly generated image before writing it to the site's assets.
+    try:
+        with Image.open(BytesIO(image_bytes)) as generated:
+            generated.verify()
     except Exception as exc:
-        # Image generation is optional: a free-tier image quota of zero must not block article publishing.
-        print(f"Image generation unavailable ({exc}); using existing FactZone image.")
-    return None, fallback_image_path(category)
+        raise RuntimeError(f"Stable Horde returned an invalid image: {exc}") from exc
+
+    image_name = hashlib.sha1(
+        f"{slug}:{job_id}".encode("utf-8")
+    ).hexdigest()[:16] + ".webp"
+    image_path = ASSETS / image_name
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    with Image.open(BytesIO(image_bytes)) as generated:
+        generated.convert("RGB").save(image_path, "WEBP", quality=86, method=6)
+
+    print(f"Fresh Stable Horde image saved: /assets/{image_name}")
+    return f"/assets/{image_name}"
 
 def main():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -269,17 +363,8 @@ def main():
     image_prompt = (article.get("image_prompt") or "").strip()
     if not image_prompt:
         image_prompt = f"An accurate visual representation of {title}, educational science magazine photography."
-    image_bytes, fallback_path = generate_image(client, image_prompt, category)
-
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    if image_bytes:
-        image_name = hashlib.sha1(slug.encode("utf-8")).hexdigest()[:12] + ".webp"
-        image_path = ASSETS / image_name
-        with Image.open(BytesIO(image_bytes)) as im:
-            im.convert("RGB").save(image_path, "WEBP", quality=84, method=6)
-        image_url = f"/assets/{image_name}"
-    else:
-        image_url = f"/assets/{fallback_path.name}"
+    # A fresh image is mandatory. If Stable Horde fails, abort before Firestore publishing.
+    image_url = generate_image(image_prompt, title, slug)
 
     db.collection("posts").add({
         "title": title,
