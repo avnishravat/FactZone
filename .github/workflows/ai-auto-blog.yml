@@ -35,8 +35,8 @@ jobs:
       - name: Generate one Hindi article and featured image
         id: article
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          FIREBASE_SERVICE_ACCOUNT_FACTZONE: \${{ secrets.FIREBASE_SERVICE_ACCOUNT_FACTZONE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT_FACTZONE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FACTZONE }}
         run: python scripts/ai-auto-blog.py
 
       - name: Commit generated featured image
@@ -55,9 +55,9 @@ jobs:
       - name: Trigger existing static generator
         if: steps.article.outputs.created == 'true'
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          REPOSITORY: \${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           gh api --method POST "repos/$REPOSITORY/dispatches" \
             -f event_type=factzone-post-changed \
-            -f client_payload[slug]="\${{ steps.article.outputs.slug }}"
+            -f client_payload[slug]="${{ steps.article.outputs.slug }}"
