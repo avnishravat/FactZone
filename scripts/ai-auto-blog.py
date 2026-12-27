@@ -76,7 +76,7 @@ def is_relevant(title):
 
 def slugify(value):
     value = value.strip().lower()
-    value = re.sub(r"[^\\w\\u0900-\\u097f]+", "-", value, flags=re.UNICODE)
+    value = re.sub(r"[^\w\u0900-\u097f]+", "-", value, flags=re.UNICODE)
     return re.sub(r"-+", "-", value).strip("-")[:110] or "factzone-article"
 
 def clean_html_words(value):
@@ -88,7 +88,7 @@ def parse_json_response(text):
     raw = (text or "").strip()
     if not raw:
         raise ValueError("Gemini returned an empty response. Check model/API access and response logs.")
-    raw = re.sub(r"^\`\`\`(?:json)?\\s*|\\s*\`\`\`$", "", raw, flags=re.I)
+    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.I)
     try:
         return json.loads(raw)
     except json.JSONDecodeError:
