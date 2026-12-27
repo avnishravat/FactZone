@@ -73,7 +73,7 @@ def get_trends():
 def is_relevant(title):
     low = title.lower()
     # Match meaningful phrases/whole tokens; avoid accidental matches such as "ai" inside "Vaibhav".
-    normalized = re.sub(r"[^a-z0-9\\u0900-\\u097f]+", " ", low)
+    normalized = re.sub(r"[^a-z0-9\u0900-\u097f]+", " ", low)
     tokens = set(normalized.split())
     english_terms = {
         "science", "technology", "space", "earth", "nature", "history",
