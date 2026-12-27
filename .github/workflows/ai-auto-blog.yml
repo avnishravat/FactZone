@@ -17,7 +17,7 @@ concurrency:
 jobs:
   create-article:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,6 +36,7 @@ jobs:
         id: article
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STABLE_HORDE_API_KEY: ${{ secrets.STABLE_HORDE_API_KEY }}
           FIREBASE_SERVICE_ACCOUNT_FACTZONE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FACTZONE }}
         run: python scripts/ai-auto-blog.py
 
