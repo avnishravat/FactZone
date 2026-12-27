@@ -1,0 +1,63 @@
+name: FactZone AI Auto Blog
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 08:00 India Standard Time (02:30 UTC), daily
+    - cron: "30 2 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: factzone-ai-auto-blog
+  cancel-in-progress: false
+
+jobs:
+  create-article:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install google-genai firebase-admin pillow requests
+
+      - name: Generate one Hindi article and featured image
+        id: article
+        env:
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT_FACTZONE: \${{ secrets.FIREBASE_SERVICE_ACCOUNT_FACTZONE }}
+        run: python scripts/ai-auto-blog.py
+
+      - name: Commit generated featured image
+        if: steps.article.outputs.created == 'true'
+        run: |
+          git config user.name "factzone-ai-auto-blog"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/*.webp
+          if git diff --cached --quiet; then
+            echo "No new image asset to commit."
+          else
+            git commit -m "chore: add AI article featured image [skip ci]"
+            git push
+          fi
+
+      - name: Trigger existing static generator
+        if: steps.article.outputs.created == 'true'
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: \${{ github.repository }}
+        run: |
+          gh api --method POST "repos/$REPOSITORY/dispatches" \
+            -f event_type=factzone-post-changed \
+            -f client_payload[slug]="\${{ steps.article.outputs.slug }}"
