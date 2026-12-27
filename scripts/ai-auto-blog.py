@@ -157,7 +157,7 @@ slug छोटा, URL-safe और हिंदी/अंग्रेज़ी �
     image_result = client.models.generate_content(
         model="gemini-2.5-flash-image",
         contents=image_prompt + " Wide 16:9 composition, high quality, realistic educational editorial photography.",
-        config=types.GenerateContentConfig(response_modalities=["IMAGE"])
+        config=types.GenerateContentConfig(response_modalities=["TEXT", "IMAGE"])
     )
     image_bytes = None
     for candidate in (image_result.candidates or []):
