@@ -139,8 +139,40 @@ slug छोटा, URL-safe और हिंदी/अंग्रेज़ी �
     title = (article.get("title") or "").strip()
     content = (article.get("content") or "").strip()
     category = (article.get("category") or "").strip().lower()
-    if not title or len(re.sub(r"<[^>]+>", " ", content).split()) < 450 or category not in CATEGORIES:
-        print("Generated article failed validation; nothing was published.")
+    word_count = len(re.sub(r"<[^>]+>", " ", content).split())
+
+    # If the first draft is too short, ask Gemini once to expand it before rejecting it.
+    if title and category in CATEGORIES and word_count < 450:
+        print(f"First draft is short ({word_count} words); requesting one expansion.")
+        expand_prompt = f"""
+नीचे FactZone के लिए तैयार हिंदी लेख का HTML content दिया गया है।
+इसे तथ्य बदले बिना विस्तार देकर कम-से-कम 600 और अधिकतम 900 शब्दों का बनाएं।
+विषय से न भटकें, अनावश्यक दोहराव न करें, उपयोगी व्याख्या और 3-4 FAQ रखें।
+केवल HTML content लौटाएं, कोई Markdown code fence या अतिरिक्त टिप्पणी नहीं।
+
+{content}
+"""
+        expanded = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=expand_prompt,
+            config=types.GenerateContentConfig(temperature=0.5)
+        )
+        expanded_content = (expanded.text or "").strip()
+        expanded_words = len(re.sub(r"<[^>]+>", " ", expanded_content).split())
+        if expanded_words > word_count:
+            content = expanded_content
+            word_count = expanded_words
+            print(f"Expanded draft: {word_count} words.")
+
+    if not title or word_count < 450 or category not in CATEGORIES:
+        reasons = []
+        if not title:
+            reasons.append("title is empty")
+        if word_count < 450:
+            reasons.append(f"content has only {word_count} words (minimum 450)")
+        if category not in CATEGORIES:
+            reasons.append(f"invalid category: {category!r}")
+        print("Generated article failed validation: " + "; ".join(reasons) + ". Nothing was published.")
         output("created", "false")
         return 0
 
