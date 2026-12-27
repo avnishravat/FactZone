@@ -72,7 +72,21 @@ def get_trends():
 
 def is_relevant(title):
     low = title.lower()
-    return any(k.lower() in low for k in KEYWORDS)
+    # Match meaningful phrases/whole tokens; avoid accidental matches such as "ai" inside "Vaibhav".
+    normalized = re.sub(r"[^a-z0-9\\u0900-\\u097f]+", " ", low)
+    tokens = set(normalized.split())
+    english_terms = {
+        "science", "technology", "space", "earth", "nature", "history",
+        "mystery", "invention", "discovery", "animal", "weather",
+        "environment", "artificial intelligence", "internet"
+    }
+    hindi_terms = ("भारत", "विज्ञान", "तकनीक", "अंतरिक्ष", "पृथ्वी", "इतिहास",
+                   "रहस्य", "प्रकृति", "मानव शरीर", "जानवर", "आविष्कार", "खोज")
+    if any(term in low for term in hindi_terms):
+        return True
+    if any(term in low for term in ("cricket", "ipl", "match", "score", "player", "tournament", "football", "wicket")):
+        return False
+    return bool(tokens.intersection(english_terms) or {"artificial", "intelligence"}.issubset(tokens))
 
 def slugify(value):
     value = value.strip().lower()
@@ -166,25 +180,41 @@ slug छोटा URL-safe हो। image_prompt अंग्रेज़ी �
             print(f"Article generation attempt {attempt} failed: {last_error}")
     raise RuntimeError(f"Could not generate a valid article after 3 attempts: {last_error}")
 
-def generate_image(client, image_prompt):
+def fallback_image_path(category):
+    # Reuse an existing, locally hosted FactZone WebP when Gemini image quota is unavailable.
+    choices = {
+        "science": "bijli-kaise-banti-hai.webp",
+        "tech": "5-technology-facts-jo-aapko-super-smart-bana-denge.webp",
+        "history": "5-most-mysterious-places-on-earth-जहाँ-विज्ञान-भी-फेल-है.webp",
+        "mystery": "3-am-sleep-mystery-रात-3-बजे-अचानक-आँख-खुलने-का-सच.webp",
+        "viral": "5-technology-facts-jo-aapko-super-smart-bana-denge.webp",
+    }
+    candidate = ASSETS / choices.get(category, choices["science"])
+    if not candidate.exists():
+        raise RuntimeError(f"Fallback featured image is missing: {candidate}")
+    return candidate
+
+def generate_image(client, image_prompt, category):
     prompt = (
         "Create one high-quality photorealistic educational editorial photograph. "
         "Wide landscape 16:9 composition. No text, no lettering, no logo, no watermark. "
         + image_prompt
     )
-    result = client.models.generate_content(
-        model=IMAGE_MODEL,
-        contents=prompt,
-        config=types.GenerateContentConfig(response_modalities=["TEXT", "IMAGE"])
-    )
-    for candidate in (result.candidates or []):
-        for part in (candidate.content.parts or []):
-            if part.inline_data and part.inline_data.data:
-                return part.inline_data.data
-    raise RuntimeError(
-        f"Image model {IMAGE_MODEL} returned no image bytes. "
-        "Check that this model is enabled for the Gemini API key/project."
-    )
+    try:
+        result = client.models.generate_content(
+            model=IMAGE_MODEL,
+            contents=prompt,
+            config=types.GenerateContentConfig(response_modalities=["TEXT", "IMAGE"])
+        )
+        for candidate in (result.candidates or []):
+            for part in (candidate.content.parts or []):
+                if part.inline_data and part.inline_data.data:
+                    return part.inline_data.data, None
+        print(f"Image model {IMAGE_MODEL} returned no image; using existing FactZone image.")
+    except Exception as exc:
+        # Image generation is optional: a free-tier image quota of zero must not block article publishing.
+        print(f"Image generation unavailable ({exc}); using existing FactZone image.")
+    return None, fallback_image_path(category)
 
 def main():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -239,14 +269,17 @@ def main():
     image_prompt = (article.get("image_prompt") or "").strip()
     if not image_prompt:
         image_prompt = f"An accurate visual representation of {title}, educational science magazine photography."
-    image_bytes = generate_image(client, image_prompt)
+    image_bytes, fallback_path = generate_image(client, image_prompt, category)
 
     ASSETS.mkdir(parents=True, exist_ok=True)
-    image_name = hashlib.sha1(slug.encode("utf-8")).hexdigest()[:12] + ".webp"
-    image_path = ASSETS / image_name
-    with Image.open(BytesIO(image_bytes)) as im:
-        im.convert("RGB").save(image_path, "WEBP", quality=84, method=6)
-    image_url = f"/assets/{image_name}"
+    if image_bytes:
+        image_name = hashlib.sha1(slug.encode("utf-8")).hexdigest()[:12] + ".webp"
+        image_path = ASSETS / image_name
+        with Image.open(BytesIO(image_bytes)) as im:
+            im.convert("RGB").save(image_path, "WEBP", quality=84, method=6)
+        image_url = f"/assets/{image_name}"
+    else:
+        image_url = f"/assets/{fallback_path.name}"
 
     db.collection("posts").add({
         "title": title,
