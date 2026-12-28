@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Future &amp; Luck Scanner | Apni Kismat Check Karein</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ADSTERRA SCRIPT #1 (Global / Popunder or Social Bar) -->
+  <script data-cfasync="false" src="https://bauval.org/14/ff749a45200b548bccf8a8ed551dc758"></script>
+
+  <style>
+    :root {
+      --bg-dark: #090314;
+      --bg-mid: #1a0b2e;
+      --gold-1: #ffd700;
+      --gold-2: #ff8c00;
+      --gold-glow: rgba(255, 215, 0, 0.45);
+      --glass-bg: rgba(255, 255, 255, 0.065);
+      --glass-border: rgba(255, 215, 0, 0.28);
+      --text-main: #ffffff;
+      --text-muted: #d8cceb;
+      --wa-green-1: #25d366;
+      --wa-green-2: #128c7e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top center, #2d1254 0%, var(--bg-mid) 42%, var(--bg-dark) 100%);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 14px 12px 36px;
+      position: relative;
+    }
+
+    /* Animated Floating Neon Orbs */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.45;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      background: #9d4edd;
+      top: -60px;
+      left: -60px;
+      animation-duration: 12s;
+    }
+
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      background: #ff8c00;
+      bottom: -80px;
+      right: -70px;
+      opacity: 0.3;
+      animation-duration: 16s;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 200px;
+      height: 200px;
+      background: #ffd700;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.14;
+      animation-duration: 18s;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(22px, -28px) scale(1.08); }
+      100% { transform: translate(-18px, 20px) scale(0.95); }
+    }
+
+    #sparkleCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Desktop Side Skyscraper Ads (Hidden on Mobile) */
+    .desktop-sidebar-ad {
+      display: none;
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      background: rgba(9, 3, 20, 0.55);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 12px;
+      padding: 6px;
+      backdrop-filter: blur(8px);
+    }
+
+    .desktop-sidebar-left { left: 14px; }
+    .desktop-sidebar-right { right: 14px; }
+
+    @media (min-width: 1120px) {
+      .desktop-sidebar-ad {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* Main App Container */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Adsterra Responsive Slot Styles */
+    .ad-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 215, 0, 0.14);
+      padding: 6px;
+      text-align: center;
+    }
+
+    .ad-tag {
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 4px;
+    }
+
+    .ad-leaderboard {
+      display: none;
+      width: 100%;
+      max-width: 744px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 10px;
+    }
+
+    .ad-banner-468 {
+      display: none;
+      width: 100%;
+      max-width: 484px;
+    }
+
+    @media (min-width: 768px) {
+      .ad-leaderboard { display: flex; }
+    }
+
+    @media (min-width: 500px) and (max-width: 767px) {
+      .ad-banner-468 { display: flex; }
+    }
+
+    /* Trending Badge */
+    .trending-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #fff3c4;
+      background: rgba(255, 140, 0, 0.2);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      box-shadow: 0 0 18px rgba(255, 140, 0, 0.28);
+      animation: badgePulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(255, 140, 0, 0.22); }
+      50% { box-shadow: 0 0 26px rgba(255, 215, 0, 0.5); }
+    }
+
+    /* Main Header */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff8c9 0%, var(--gold-1) 45%, var(--gold-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Glassmorphism Main Card */
+    .glass-card {
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow:
+        0 20px 46px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: all 0.35s ease;
+    }
+
+    .glass-card.golden-reveal {
+      border: 2px solid var(--gold-1);
+      box-shadow:
+        0 0 36px rgba(255, 215, 0, 0.34),
+        0 20px 46px rgba(0, 0, 0, 0.68),
+        inset 0 0 28px rgba(255, 215, 0, 0.08);
+      animation: cardPop 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Input Section */
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffe8a3;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 215, 0, 0.38);
+      background: rgba(9, 3, 20, 0.68);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .name-input::placeholder {
+      color: rgba(212, 200, 232, 0.55);
+      font-weight: 400;
+    }
+
+    .name-input:focus {
+      border-color: var(--gold-1);
+      box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.16), 0 0 18px rgba(255, 140, 0, 0.3);
+    }
+
+    .error-msg {
+      display: none;
+      color: #ff9e9e;
+      font-size: 12.5px;
+      text-align: center;
+      margin-top: -8px;
+      font-weight: 500;
+    }
+
+    .error-msg.show {
+      display: block;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Animated Glowing CTA Button */
+    .scan-btn {
+      position: relative;
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #1c0b00;
+      background: linear-gradient(90deg, var(--gold-1) 0%, #ffb700 50%, var(--gold-2) 100%);
+      background-size: 200% auto;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(255, 165, 0, 0.45);
+      animation: glowPulse 2s ease-in-out infinite, gradientShift 3s linear infinite;
+      transition: transform 0.18s ease;
+      overflow: hidden;
+    }
+
+    .scan-btn:active { transform: scale(0.97); }
+
+    .scan-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 2.8s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -80%; }
+      45%, 100% { left: 140%; }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 6px 20px rgba(255, 165, 0, 0.4), 0 0 12px rgba(255, 215, 0, 0.35); }
+      50% { box-shadow: 0 8px 30px rgba(255, 140, 0, 0.72), 0 0 24px rgba(255, 215, 0, 0.65); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Loading Scanner Section */
+    .loading-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      padding: 14px 4px;
+    }
+
+    .scanner-orb {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.28), rgba(157, 78, 221, 0.16));
+      border: 2px solid var(--gold-1);
+      box-shadow: 0 0 28px rgba(255, 215, 0, 0.45);
+      animation: pulseOrb 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseOrb {
+      from { transform: scale(0.92); box-shadow: 0 0 16px rgba(255, 215, 0, 0.35); }
+      to { transform: scale(1.06); box-shadow: 0 0 36px rgba(255, 140, 0, 0.78); }
+    }
+
+    .loading-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffe8a3;
+      min-height: 24px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-2), var(--gold-1), #fff3a1);
+      box-shadow: 0 0 14px var(--gold-glow);
+      transition: width 0.08s linear;
+    }
+
+    .progress-percent {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-1);
+    }
+
+    /* Result Section */
+    .result-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 15px;
+    }
+
+    .result-greeting {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #fff6b7 0%, var(--gold-1) 50%, var(--gold-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      word-break: break-word;
+    }
+
+    .result-sub {
+      font-size: 12.5px;
+      color: #e4d8f5;
+      margin-top: -10px;
+    }
+
+    /* Stat Badges Grid */
+    .stats-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .stat-badge {
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 215, 0, 0.34);
+      border-radius: 16px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .stat-icon { font-size: 20px; line-height: 1; }
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .stat-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-1);
+      line-height: 1.2;
+    }
+
+    .lucky-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.38);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff2b8;
+    }
+
+    .prediction-box {
+      width: 100%;
+      background: rgba(9, 3, 20, 0.58);
+      border-left: 3.5px solid var(--gold-1);
+      border-radius: 14px;
+      padding: 14px 15px;
+      text-align: left;
+      font-size: 13.8px;
+      line-height: 1.65;
+      color: #f4eefc;
+    }
+
+    .prediction-box strong { color: #ffe27a; }
+
+    /* 5 Extra Clickable Check Templates Inside Result */
+    .extra-checks-wrap {
+      width: 100%;
+      margin-top: 2px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255, 215, 0, 0.25);
+      text-align: left;
+    }
+
+    .extra-checks-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffe8a3;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .extra-checks-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 11px;
+    }
+
+    .extra-template-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .extra-template-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.11), rgba(157, 78, 221, 0.14));
+      border: 1px solid rgba(255, 215, 0, 0.34);
+      color: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Poppins', sans-serif;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .extra-template-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-1);
+      box-shadow: 0 6px 18px rgba(255, 215, 0, 0.22);
+    }
+
+    .extra-template-card:active {
+      transform: scale(0.98);
+    }
+
+    .extra-tpl-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .extra-tpl-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .extra-tpl-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff3c4;
+      display: block;
+    }
+
+    .extra-tpl-preview {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .extra-tpl-arrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-1);
+      white-space: nowrap;
+    }
+
+    /* WhatsApp Viral Share Button */
+    .wa-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--wa-green-1) 0%, var(--wa-green-2) 100%);
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42);
+      animation: waPulse 1.7s infinite;
+      transition: transform 0.18s ease;
+    }
+
+    .wa-btn:active { transform: scale(0.97); }
+
+    @keyframes waPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      60% { transform: scale(1.025); box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #e4d8f5;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .reset-btn:hover,
+    .reset-btn:active {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 215, 0, 0.5);
+    }
+
+    .social-proof {
+      margin-top: 4px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 8px 16px;
+    }
+
+    .social-proof span {
+      color: var(--gold-1);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Floating Neon Background Orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
+  <!-- DESKTOP LEFT SIDEBAR AD: Script #2 (160x300) -->
+  <aside class="desktop-sidebar-ad desktop-sidebar-left" aria-label="Advertisement">
+    <span class="ad-tag">Advertisement</span>
+    <script>
+      atOptions = {
+        'key' : '366ff96ea19c650a4ef729084e51470f',
+        'format' : 'iframe',
+        'height' : 300,
+        'width' : 160,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/366ff96ea19c650a4ef729084e51470f"></script>
+  </aside>
+
+  <!-- DESKTOP RIGHT SIDEBAR AD: Script #4 (160x600) -->
+  <aside class="desktop-sidebar-ad desktop-sidebar-right" aria-label="Advertisement">
+    <span class="ad-tag">Advertisement</span>
+    <script>
+      atOptions = {
+        'key' : 'ad483dddc63c346e0ae65e0b17caa365',
+        'format' : 'iframe',
+        'height' : 600,
+        'width' : 160,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/ad483dddc63c346e0ae65e0b17caa365"></script>
+  </aside>
+
+  <!-- DESKTOP TOP LEADERBOARD AD: Script #5 (728x90) -->
+  <div class="ad-box ad-leaderboard">
+    <span class="ad-tag">Advertisement</span>
+    <script>
+      atOptions = {
+        'key' : 'd5cc798f58939633d5de563183c7045c',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/d5cc798f58939633d5de563183c7045c"></script>
+  </div>
+
+  <main class="wrapper">
+    <!-- TABLET BANNER AD: Script #3 (468x60) -->
+    <div class="ad-box ad-banner-468">
+      <span class="ad-tag">Advertisement</span>
+      <script>
+        atOptions = {
+          'key' : 'ea1c6754f62b5fc4de821f16828c2a50',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/ea1c6754f62b5fc4de821f16828c2a50"></script>
+    </div>
+
+    <!-- Trending Top Badge -->
+    <div class="trending-badge">🔥 Trending 2027 • Viral Scan</div>
+
+    <!-- Hero Title -->
+    <header class="hero-header">
+      <h1 class="hero-title">2027 Future &amp; Luck Scanner</h1>
+      <p class="hero-subtitle">Apna naam daalein aur jaanein 2027 mein aapki kismat kya keh rahi hai!</p>
+    </header>
+
+    <!-- Main Glassmorphism Card -->
+    <section class="glass-card" id="mainCard">
+      <!-- 1. User Input Form -->
+      <div class="form-section" id="formSection">
+        <div>
+          <label for="userNameInput" class="input-label">✨ Apna Poora Naam Likhein ✨</label>
+          <input
+            type="text"
+            id="userNameInput"
+            class="name-input"
+            placeholder="Jaise: Rahul Sharma"
+            maxlength="40"
+            autocomplete="name"
+          />
+        </div>
+        <p class="error-msg" id="errorMsg">Kripya pehle apna poora naam likhein! 😊</p>
+        <button type="button" class="scan-btn" id="scanBtn">🔮 Apni Kismat Scan Karein</button>
+      </div>
+
+      <!-- 2. Interactive Loading Animation -->
+      <div class="loading-section" id="loadingSection" aria-live="polite">
+        <div class="scanner-orb">🔮</div>
+        <div class="loading-title" id="loadingStatus">Naam ki energy scan ho rahi hai...</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-percent" id="progressPercent">0%</div>
+      </div>
+
+      <!-- 3. Deterministic Result Reveal Card -->
+      <div class="result-section" id="resultSection">
+        <h2 class="result-greeting" id="resultGreeting">🎉 Badhai Ho!</h2>
+        <p class="result-sub">Aapki 2027 Ki Special Kismat Report Taiyaar Hai</p>
+
+        <div class="stats-grid">
+          <div class="stat-badge">
+            <span class="stat-icon">🍀</span>
+            <span class="stat-label">Luck Score</span>
+            <span class="stat-value" id="luckScoreValue">95%</span>
+          </div>
+          <div class="stat-badge">
+            <span class="stat-icon">🎨</span>
+            <span class="stat-label">Lucky Color</span>
+            <span class="stat-value" id="luckyColorValue">Gold</span>
+          </div>
+          <div class="stat-badge">
+            <span class="stat-icon">📅</span>
+            <span class="stat-label">Lucky Month</span>
+            <span class="stat-value" id="luckyMonthValue">March</span>
+          </div>
+        </div>
+
+        <div class="lucky-pill" id="luckyNumberPill">🔢 Lucky Number: 7</div>
+
+        <div class="prediction-box" id="predictionText"></div>
+
+        <!-- 5 Clickable Deep-Dive Templates (Opens New Page With Ads) -->
+        <div class="extra-checks-wrap">
+          <div class="extra-checks-title">✨ Apne Baare Mein Aur Jaanein (2027 Checks)</div>
+          <div class="extra-checks-sub">Kisi bhi check par click karein — naye page par poori report khulegi</div>
+
+          <div class="extra-template-list" id="extraTemplatesList">
+            <button type="button" class="extra-template-card" data-topic="money">
+              <div class="extra-tpl-left">
+                <span class="extra-tpl-icon">💰</span>
+                <div>
+                  <span class="extra-tpl-name">2027 Paisa &amp; Wealth Check</span>
+                  <span class="extra-tpl-preview" id="previewMoney">Dhan yog aur income boost dekhein</span>
+                </div>
+              </div>
+              <span class="extra-tpl-arrow">Open ↗</span>
+            </button>
+
+            <button type="button" class="extra-template-card" data-topic="love">
+              <div class="extra-tpl-left">
+                <span class="extra-tpl-icon">❤️</span>
+                <div>
+                  <span class="extra-tpl-name">2027 Love &amp; Rishtey Check</span>
+                  <span class="extra-tpl-preview" id="previewLove">Pyar, attraction aur bond kaisa rahega?</span>
+                </div>
+              </div>
+              <span class="extra-tpl-arrow">Open ↗</span>
+            </button>
+
+            <button type="button" class="extra-template-card" data-topic="career">
+              <div class="extra-tpl-left">
+                <span class="extra-tpl-icon">🚀</span>
+                <div>
+                  <span class="extra-tpl-name">2027 Career &amp; Success Check</span>
+                  <span class="extra-tpl-preview" id="previewCareer">Job, study ya business mein kya badlav?</span>
+                </div>
+              </div>
+              <span class="extra-tpl-arrow">Open ↗</span>
+            </button>
+
+            <button type="button" class="extra-template-card" data-topic="talent">
+              <div class="extra-tpl-left">
+                <span class="extra-tpl-icon">⚡</span>
+                <div>
+                  <span class="extra-tpl-name">2027 Hidden Superpower Check</span>
+                  <span class="extra-tpl-preview" id="previewTalent">Aapki kaunsi quality chamkegi?</span>
+                </div>
+              </div>
+              <span class="extra-tpl-arrow">Open ↗</span>
+            </button>
+
+            <button type="button" class="extra-template-card" data-topic="travel">
+              <div class="extra-tpl-left">
+                <span class="extra-tpl-icon">✈️</span>
+                <div>
+                  <span class="extra-tpl-name">2027 Safar &amp; Naya Mauka Check</span>
+                  <span class="extra-tpl-preview" id="previewTravel">Yatra aur naye shehar/desh ke yog</span>
+                </div>
+              </div>
+              <span class="extra-tpl-arrow">Open ↗</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="wa-btn" id="whatsappShareBtn">
+          📲 WhatsApp Par Doston Ko Bhejein
+        </button>
+
+        <div class="action-row">
+          <button type="button" class="reset-btn" id="copyLinkBtn">🔗 Link Copy</button>
+          <button type="button" class="reset-btn" id="resetBtn">🔄 Check Another Name</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOBILE + DESKTOP 300x250 BANNER: Script #8 -->
+    <div class="ad-box">
+      <span class="ad-tag">Advertisement</span>
+      <script>
+        atOptions = {
+          'key' : '5e2db5cad3083077fa89cf34aad4e652',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/5e2db5cad3083077fa89cf34aad4e652"></script>
+    </div>
+
+    <!-- NATIVE BANNER AD: Script #6 -->
+    <div class="ad-box">
+      <span class="ad-tag">Sponsored</span>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/99c01e8e87813d46809adad4730c721d"></script>
+      <div id="container-99c01e8e87813d46809adad4730c721d"></div>
+    </div>
+
+    <!-- Social Proof Counter -->
+    <footer class="social-proof">
+      ✨ <span>1,45,230+</span> Log Apna 2027 Luck Check Kar Chuke Hain
+    </footer>
+  </main>
+
+  <script>
+    // ============================================================
+    // ADSTERRA DIRECT LINK CONFIGURATION
+    // Replace the placeholder string below with your live link
+    // ============================================================
+    const ADSTERRA_DIRECT_LINK = "PASTE_YOUR_ADSTERRA_LINK_HERE";
+
+    // DOM Elements
+    const mainCard = document.getElementById('mainCard');
+    const formSection = document.getElementById('formSection');
+    const loadingSection = document.getElementById('loadingSection');
+    const resultSection = document.getElementById('resultSection');
+
+    const userNameInput = document.getElementById('userNameInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const scanBtn = document.getElementById('scanBtn');
+
+    const loadingStatus = document.getElementById('loadingStatus');
+    const progressFill = document.getElementById('progressFill');
+    const progressPercent = document.getElementById('progressPercent');
+
+    const resultGreeting = document.getElementById('resultGreeting');
+    const luckScoreValue = document.getElementById('luckScoreValue');
+    const luckyColorValue = document.getElementById('luckyColorValue');
+    const luckyMonthValue = document.getElementById('luckyMonthValue');
+    const luckyNumberPill = document.getElementById('luckyNumberPill');
+    const predictionText = document.getElementById('predictionText');
+
+    const previewMoney = document.getElementById('previewMoney');
+    const previewLove = document.getElementById('previewLove');
+    const previewCareer = document.getElementById('previewCareer');
+    const previewTalent = document.getElementById('previewTalent');
+    const previewTravel = document.getElementById('previewTravel');
+
+    const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Deterministic Data Pools
+    const LUCKY_COLORS = [
+      "Royal Gold", "Saffron", "Emerald", "Sky Blue",
+      "Ruby Red", "Pearl White", "Violet", "Silver"
+    ];
+
+    const LUCKY_MONTHS = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    const PREDICTIONS = [
+      "2027 aapke liye <strong>sapne poore karne wala saal</strong> banne wala hai! Paise aur career dono mein zabardast growth ke yog ban rahe hain. Purani mehnat ab chamakne wali hai aur parivaar mein khushiyon ka mahaul bana rahega.",
+      "Is saal aapki kismat ke sitare <strong>top gear</strong> mein rahenge! Naye mauke khud chal kar aapke paas aayenge. Doston aur apnon ka poora support milega, aur ek badi khushkhabri aapka intezaar kar rahi hai.",
+      "2027 mein aapke naam ki <strong>positive energy</strong> kamaal karne wali hai! Jo kaam lambe samay se ruke hue the, woh aasaani se poore honge. Health, wealth aur happiness teeno mein jabardast balance rahega.",
+      "Taiyaar ho jaiye, kyunki 2027 aapki life ka <strong>Golden Year</strong> ho sakta hai! Achanak dhan labh aur tarakki ke strong signals hain. Aapki muskaan aur confidence is saal har kisi ko impress karega.",
+      "2027 mein aapka naya aur <strong>powerful avatar</strong> sabke saamne aayega! Padhai, job ya business — jis field mein bhi kadam rakhenge, success aapke peeche aayegi. Apne upar vishwas banaye rakhein, jeet pakki hai!",
+      "Sitaron ke hisaab se 2027 aapke liye <strong>dher saari barkat aur sukoon</strong> lekar aa raha hai. Nayi shuruaat ke liye yeh saal sabse lucky hai. Aapke sahi faisle is saal aapko ek nayi pehchaan dilayenge."
+    ];
+
+    const TOPIC_REPORTS = {
+      money: {
+        title: "💰 2027 Paisa & Wealth Deep Check",
+        badgeLabel: "Wealth Boost",
+        details: [
+          "Aamdani ke naye raaste khulne ke strong yog hain — side income ya smart investment se fayda mil sakta hai.",
+          "Fuzool kharch kam hoga aur bachat (savings) mein badhotri aayegi. 2027 ke middle se financial stability aur mazboot hogi.",
+          "Kisi purane ruke hue paise ya reward ke milne ki bhi achhi sambhavna hai."
+        ]
+      },
+      love: {
+        title: "❤️ 2027 Love & Rishtey Deep Check",
+        badgeLabel: "Heart Vibe",
+        details: [
+          "Rishton mein samajh, bharosa aur apnapan gehra hoga. Galatfehmiyan door hongi aur mahaul sukhad rahega.",
+          "Jo log single hain ya kisi khaas ka intezaar kar rahe hain, unke liye 2027 mein dilchasp mulakaat ya connection ban sakta hai.",
+          "Parivaar aur close doston ke saath yaadgaar pal bitane ke mauke milenge."
+        ]
+      },
+      career: {
+        title: "🚀 2027 Career & Success Deep Check",
+        badgeLabel: "Growth Mode",
+        details: [
+          "Kaam ya padhai mein aapki mehnat ko sahi pehchaan aur appreciation milegi.",
+          "Nayi skill, promotion, project ya business idea par kaam shuru karne ke liye yeh saal kaafi promising hai.",
+          "Sahi waqt par liya gaya ek bold decision aapki growth ki speed badha dega."
+        ]
+      },
+      talent: {
+        title: "⚡ 2027 Hidden Superpower Check",
+        badgeLabel: "Inner Power",
+        details: [
+          "Aapki sabse badi taqat aapki <strong>intuition (chhathi indri)</strong> aur mushkil waqt mein shant reh kar solution nikalne ki aadat hai.",
+          "Log aapki baaton aur energy se jaldi connect karte hain — isi khasiyat se 2027 mein aapko lead mil sakti hai.",
+          "Khud ko kam mat samjhein; aapke andar ek bada badlav laane ki kshamta hai."
+        ]
+      },
+      travel: {
+        title: "✈️ 2027 Safar & Naya Mauka Check",
+        badgeLabel: "Travel Yog",
+        details: [
+          "2027 mein chhoti aur badi dono tarah ki yatraon (leisure, kaam ya naye experience) ke yog dikh rahe hain.",
+          "Nayi jagah ya naye logon se milna aapke mind ko refresh karega aur naye ideas dega.",
+          "Badlav (change of environment) aapke luck ko activate karne mein madad karega."
+        ]
+      }
+    };
+
+    const SCAN_MESSAGES = [
+      "Naam ki energy scan ho rahi hai...",
+      "2027 ke lucky numbers calculate ho rahe hain...",
+      "Sitaron aur planets ki position check ho rahi hai...",
+      "Aapki kismat report taiyaar ho rahi hai..."
+    ];
+
+    let currentShareData = { name: "", score: 0, number: 0, color: "", month: "", hash: 0 };
+    let scanTimer = null;
+
+    function getNameHash(name) {
+      const normalized = name.trim().toLowerCase().replace(/\s+/g, " ");
+      let hash = 0;
+      for (let i = 0; i < normalized.length; i++) {
+        hash = (hash * 31 + normalized.charCodeAt(i)) % 1000000;
+      }
+      return Math.abs(hash);
+    }
+
+    function formatDisplayName(name) {
+      return name
+        .trim()
+        .replace(/\s+/g, " ")
+        .split(" ")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join(" ");
+    }
+
+    function startScan() {
+      const rawName = userNameInput.value.trim();
+
+      if (!rawName) {
+        errorMsg.classList.add('show');
+        userNameInput.focus();
+        return;
+      }
+
+      errorMsg.classList.remove('show');
+
+      if (
+        ADSTERRA_DIRECT_LINK &&
+        ADSTERRA_DIRECT_LINK !== "PASTE_YOUR_ADSTERRA_LINK_HERE"
+      ) {
+        window.open(ADSTERRA_DIRECT_LINK, '_blank');
+      }
+
+      formSection.style.display = 'none';
+      resultSection.style.display = 'none';
+      mainCard.classList.remove('golden-reveal');
+      loadingSection.style.display = 'flex';
+
+      let progress = 0;
+      const durationMs = 2000;
+      const intervalMs = 40;
+      const step = 100 / (durationMs / intervalMs);
+
+      progressFill.style.width = '0%';
+      progressPercent.textContent = '0%';
+      loadingStatus.textContent = SCAN_MESSAGES[0];
+
+      if (scanTimer) clearInterval(scanTimer);
+
+      scanTimer = setInterval(() => {
+        progress = Math.min(100, progress + step);
+        const rounded = Math.round(progress);
+        progressFill.style.width = rounded + '%';
+        progressPercent.textContent = rounded + '%';
+
+        if (rounded < 30) {
+          loadingStatus.textContent = SCAN_MESSAGES[0];
+        } else if (rounded < 60) {
+          loadingStatus.textContent = SCAN_MESSAGES[1];
+        } else if (rounded < 85) {
+          loadingStatus.textContent = SCAN_MESSAGES[2];
+        } else {
+          loadingStatus.textContent = SCAN_MESSAGES[3];
+        }
+
+        if (progress >= 100) {
+          clearInterval(scanTimer);
+          setTimeout(() => showResult(rawName), 120);
+        }
+      }, intervalMs);
+    }
+
+    function showResult(rawName) {
+      const displayName = formatDisplayName(rawName);
+      const hash = getNameHash(rawName);
+
+      const luckScore = 88 + (hash % 12);
+      const luckyColor = LUCKY_COLORS[(hash + 3) % LUCKY_COLORS.length];
+      const luckyMonth = LUCKY_MONTHS[(hash + 7) % LUCKY_MONTHS.length];
+      const luckyNumber = (hash % 9) + 1;
+      const prediction = PREDICTIONS[(hash + 11) % PREDICTIONS.length];
+
+      currentShareData = {
+        name: displayName,
+        score: luckScore,
+        number: luckyNumber,
+        color: luckyColor,
+        month: luckyMonth,
+        hash: hash
+      };
+
+      resultGreeting.textContent = `🎉 Badhai Ho, ${displayName}!`;
+      luckScoreValue.textContent = `${luckScore}%`;
+      luckyColorValue.textContent = luckyColor;
+      luckyMonthValue.textContent = luckyMonth;
+      luckyNumberPill.textContent = `🔢 Lucky Number: ${luckyNumber}`;
+      predictionText.innerHTML = prediction;
+
+      // Personalized sub-scores for the 5 extra check cards
+      const moneyPct = 86 + ((hash + 2) % 13);
+      const lovePct = 85 + ((hash + 5) % 14);
+      const careerPct = 87 + ((hash + 9) % 12);
+      const talentCode = "LV-" + (100 + (hash % 899));
+      const travelMonth = LUCKY_MONTHS[(hash + 4) % LUCKY_MONTHS.length];
+
+      previewMoney.textContent = `Wealth Index: ${moneyPct}% • Click karke report dekhein`;
+      previewLove.textContent = `Harmony Score: ${lovePct}% • Click karke report dekhein`;
+      previewCareer.textContent = `Growth Index: ${careerPct}% • Click karke report dekhein`;
+      previewTalent.textContent = `Aura Code: ${talentCode} • Click karke report dekhein`;
+      previewTravel.textContent = `Best Window: ${travelMonth} • Click karke report dekhein`;
+
+      loadingSection.style.display = 'none';
+      resultSection.style.display = 'flex';
+      mainCard.classList.add('golden-reveal');
+    }
+
+    // Open New Page With Topic Report + Adsterra Ads
+    function openTopicInNewPage(topicKey) {
+      const topic = TOPIC_REPORTS[topicKey];
+      if (!topic) return;
+
+      const userName = currentShareData.name || "Aap";
+      const h = currentShareData.hash || 42;
+      const topicScore = 88 + ((h + topicKey.length * 3) % 12);
+      const topicMonth = LUCKY_MONTHS[(h + topicKey.length) % LUCKY_MONTHS.length];
+      const topicColor = LUCKY_COLORS[(h + topicKey.length * 2) % LUCKY_COLORS.length];
+
+      if (
+        ADSTERRA_DIRECT_LINK &&
+        ADSTERRA_DIRECT_LINK !== "PASTE_YOUR_ADSTERRA_LINK_HERE"
+      ) {
+        window.open(ADSTERRA_DIRECT_LINK, '_blank');
+      }
+
+      const detailItemsHtml = topic.details
+        .map(line => `<li style="margin-bottom:10px;">${line}</li>`)
+        .join("");
+
+      const newPageHtml = `<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${topic.title} — ${userName}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script data-cfasync="false" src="https://bauval.org/14/ff749a45200b548bccf8a8ed551dc758"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at top center, #2d1254 0%, #1a0b2e 45%, #090314 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 40px;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ad-slot {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,215,0,0.18);
+      border-radius: 12px;
+      padding: 8px;
+      overflow-x: auto;
+    }
+    .ad-label {
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 4px;
+    }
+    .card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(16px);
+      border: 2px solid #ffd700;
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 0 32px rgba(255,215,0,0.25);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255,215,0,0.16);
+      border: 1px solid rgba(255,215,0,0.45);
+      color: #ffe89e;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 22px;
+      line-height: 1.25;
+      color: #ffd700;
+      margin-bottom: 6px;
+    }
+    .sub {
+      font-size: 13px;
+      color: #ddd0f0;
+      margin-bottom: 16px;
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .mini-box {
+      background: rgba(9,3,20,0.55);
+      border: 1px solid rgba(255,215,0,0.28);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .mini-box small {
+      display: block;
+      font-size: 10px;
+      color: #c8b8e6;
+    }
+    .mini-box strong {
+      font-size: 13.5px;
+      color: #ffd700;
+    }
+    ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #f5efff;
+    }
+    .btn-wa {
+      display: block;
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-back {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.05);
+      color: #eadffd;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top 300x250 Ad on New Page -->
+    <div class="ad-slot">
+      <span class="ad-label">Advertisement</span>
+      <script>
+        atOptions = {
+          'key' : '5e2db5cad3083077fa89cf34aad4e652',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/5e2db5cad3083077fa89cf34aad4e652"></script>
+    </div>
+
+    <div class="card">
+      <span class="badge">✨ ${topic.badgeLabel} • ${userName}</span>
+      <h1>${topic.title}</h1>
+      <p class="sub">${userName} ke naam aur 2027 energy ke hisaab se special report:</p>
+
+      <div class="mini-grid">
+        <div class="mini-box"><small>Topic Score</small><strong>${topicScore}%</strong></div>
+        <div class="mini-box"><small>Best Month</small><strong>${topicMonth}</strong></div>
+        <div class="mini-box"><small>Power Color</small><strong>${topicColor}</strong></div>
+      </div>
+
+      <ul>${detailItemsHtml}</ul>
+
+      <button type="button" class="btn-wa" id="waNewPageBtn">📲 WhatsApp Par Share Karein</button>
+      <button type="button" class="btn-back" onclick="window.close()">⬅ Wapas Scanner Par Jaayein</button>
+    </div>
+
+    <!-- Bottom Native Ad on New Page -->
+    <div class="ad-slot">
+      <span class="ad-label">Sponsored</span>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/99c01e8e87813d46809adad4730c721d"></script>
+      <div id="container-99c01e8e87813d46809adad4730c721d"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('waNewPageBtn').addEventListener('click', function() {
+      const msg = "🔮 *${topic.title}* (${userName})\\nScore: ${topicScore}% | Best Month: ${topicMonth}\\nApna 2027 Future Scan yahan check karein: " + window.location.origin;
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(msg), "_blank");
+    });
+  </script>
+</body>
+</html>`;
+
+      const blob = new Blob([newPageHtml], { type: "text/html" });
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, "_blank");
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    }
+
+    document.querySelectorAll('.extra-template-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const topic = btn.getAttribute('data-topic');
+        openTopicInNewPage(topic);
+      });
+    });
+
+    function shareOnWhatsApp() {
+      const currentUrl = window.location.href;
+      const message =
+        `🔮 *2027 Future & Luck Scanner!* 🔮\n\n` +
+        `Maine abhi apna 2027 Luck check kiya!\n` +
+        `✨ *Naam:* ${currentShareData.name}\n` +
+        `🍀 *Luck Score:* ${currentShareData.score}%\n` +
+        `🔢 *Lucky Number:* ${currentShareData.number}\n\n` +
+        `Aap bhi apna naam daal kar dekho 2027 mein aapki kismat kya keh rahi hai! 👇\n${currentUrl}`;
+
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function copyShareLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          copyLinkBtn.textContent = '✅ Link Copied!';
+          setTimeout(() => { copyLinkBtn.textContent = '🔗 Link Copy'; }, 1800);
+        });
+      }
+    }
+
+    function resetScanner() {
+      if (scanTimer) clearInterval(scanTimer);
+      resultSection.style.display = 'none';
+      loadingSection.style.display = 'none';
+      mainCard.classList.remove('golden-reveal');
+      formSection.style.display = 'flex';
+      userNameInput.value = '';
+      errorMsg.classList.remove('show');
+      userNameInput.focus();
+    }
+
+    scanBtn.addEventListener('click', startScan);
+    whatsappShareBtn.addEventListener('click', shareOnWhatsApp);
+    copyLinkBtn.addEventListener('click', copyShareLink);
+    resetBtn.addEventListener('click', resetScanner);
+
+    userNameInput.addEventListener('input', () => {
+      if (userNameInput.value.trim()) {
+        errorMsg.classList.remove('show');
+      }
+    });
+
+    userNameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        startScan();
+      }
+    });
+
+    // Subtle Golden Sparkle Background Animation
+    const canvas = document.getElementById('sparkleCanvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initStars() {
+      stars = Array.from({ length: 32 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.5,
+        speed: Math.random() * 0.35 + 0.12,
+        alpha: Math.random() * 0.6 + 0.25
+      }));
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 220, 120, ${s.alpha})`;
+        ctx.fill();
+        s.y -= s.speed;
+        if (s.y < -5) {
+          s.y = canvas.height + 5;
+          s.x = Math.random() * canvas.width;
+        }
+      }
+      requestAnimationFrame(drawStars);
+    }
+
+    resizeCanvas();
+    initStars();
+    drawStars();
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initStars();
+    });
+  </script>
+</body>
+</html>
