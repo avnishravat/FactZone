@@ -447,7 +447,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 15px;
+      gap: 14px;
     }
 
     .result-greeting {
@@ -464,7 +464,7 @@
     .result-sub {
       font-size: 12.5px;
       color: #e4d8f5;
-      margin-top: -10px;
+      margin-top: -8px;
     }
 
     /* Stat Badges Grid */
@@ -522,12 +522,57 @@
       border-radius: 14px;
       padding: 14px 15px;
       text-align: left;
-      font-size: 13.8px;
+      font-size: 13.5px;
       line-height: 1.65;
       color: #f4eefc;
     }
 
     .prediction-box strong { color: #ffe27a; }
+
+    /* Feelable Reality Check & Action Guidance Boxes */
+    .reality-box {
+      width: 100%;
+      background: rgba(255, 110, 140, 0.09);
+      border: 1px solid rgba(255, 150, 175, 0.32);
+      border-left: 3.5px solid #ff7a9e;
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #ffeaf0;
+    }
+
+    .reality-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #ffa6be;
+      margin-bottom: 4px;
+    }
+
+    .action-guide-box {
+      width: 100%;
+      background: rgba(76, 201, 240, 0.09);
+      border: 1px solid rgba(120, 220, 255, 0.32);
+      border-left: 3.5px solid #4cc9f0;
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #eaf9ff;
+    }
+
+    .action-guide-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #7ee2ff;
+      margin-bottom: 4px;
+    }
 
     /* 5 Extra Clickable Check Templates Inside Result */
     .extra-checks-wrap {
@@ -797,7 +842,7 @@
       <!-- 3. Deterministic Result Reveal Card -->
       <div class="result-section" id="resultSection">
         <h2 class="result-greeting" id="resultGreeting">🎉 Badhai Ho!</h2>
-        <p class="result-sub">Aapki 2027 Ki Special Kismat Report Taiyaar Hai</p>
+        <p class="result-sub">Aapki 2027 Ki Real &amp; Balanced Report Taiyaar Hai</p>
 
         <div class="stats-grid">
           <div class="stat-badge">
@@ -821,10 +866,22 @@
 
         <div class="prediction-box" id="predictionText"></div>
 
-        <!-- 5 Clickable Deep-Dive Templates (Opens New Page With Side Ads + Custom Codes) -->
+        <!-- Feelable / Relatable Reality Check -->
+        <div class="reality-box">
+          <div class="reality-title">🫀 Ek Sachchi &amp; Feelable Baat</div>
+          <div id="realityText"></div>
+        </div>
+
+        <!-- Practical Action Guidance: Aage Kya & Kaise Karein -->
+        <div class="action-guide-box">
+          <div class="action-guide-title">🎯 Aage Kya &amp; Kaise Karein (2027 Plan)</div>
+          <div id="actionGuideText"></div>
+        </div>
+
+        <!-- 5 Clickable Deep-Dive Templates -->
         <div class="extra-checks-wrap">
           <div class="extra-checks-title">✨ Apne Baare Mein Aur Jaanein (2027 Checks)</div>
-          <div class="extra-checks-sub">Kisi bhi check par click karein — naye page par side ads ke saath report khulegi</div>
+          <div class="extra-checks-sub">Kisi bhi check par click karein — naye page par poori report khulegi</div>
 
           <div class="extra-template-list" id="extraTemplatesList">
             <button type="button" class="extra-template-card" data-topic="money">
@@ -962,6 +1019,8 @@
     const luckyMonthValue = document.getElementById('luckyMonthValue');
     const luckyNumberPill = document.getElementById('luckyNumberPill');
     const predictionText = document.getElementById('predictionText');
+    const realityText = document.getElementById('realityText');
+    const actionGuideText = document.getElementById('actionGuideText');
 
     const previewMoney = document.getElementById('previewMoney');
     const previewLove = document.getElementById('previewLove');
@@ -984,26 +1043,42 @@
     ];
 
     const PREDICTIONS = [
-      "2027 aapke liye <strong>sapne poore karne wala saal</strong> banne wala hai! Paise aur career dono mein zabardast growth ke yog ban rahe hain. Purani mehnat ab chamakne wali hai aur parivaar mein khushiyon ka mahaul bana rahega.",
-      "Is saal aapki kismat ke sitare <strong>top gear</strong> mein rahenge! Naye mauke khud chal kar aapke paas aayenge. Doston aur apnon ka poora support milega, aur ek badi khushkhabri aapka intezaar kar rahi hai.",
-      "2027 mein aapke naam ki <strong>positive energy</strong> kamaal karne wali hai! Jo kaam lambe samay se ruke hue the, woh aasaani se poore honge. Health, wealth aur happiness teeno mein jabardast balance rahega.",
-      "Taiyaar ho jaiye, kyunki 2027 aapki life ka <strong>Golden Year</strong> ho sakta hai! Achanak dhan labh aur tarakki ke strong signals hain. Aapki muskaan aur confidence is saal har kisi ko impress karega.",
-      "2027 mein aapka naya aur <strong>powerful avatar</strong> sabke saamne aayega! Padhai, job ya business — jis field mein bhi kadam rakhenge, success aapke peeche aayegi. Apne upar vishwas banaye rakhein, jeet pakki hai!",
-      "Sitaron ke hisaab se 2027 aapke liye <strong>dher saari barkat aur sukoon</strong> lekar aa raha hai. Nayi shuruaat ke liye yeh saal sabse lucky hai. Aapke sahi faisle is saal aapko ek nayi pehchaan dilayenge."
+      "2027 aapke liye <strong>sapne poore karne wala saal</strong> banne wala hai, lekin pehle kuch mahine thodi patience maangenge. Paise aur career dono mein growth ke yog ban rahe hain jab aap apni routine ko discipline mein rakhenge.",
+      "Is saal aapki kismat ke sitare <strong>top gear</strong> mein rahenge, par har cheez bina koshish ke nahi milegi. Naye mauke khud chal kar aayenge, aur sahi faisle aapko aage le jayenge.",
+      "2027 mein aapke naam ki <strong>positive energy</strong> kaam karegi, bas shuruat mein thoda slow feel ho sakta hai. Jo kaam lambe samay se ruke hue the, woh step-by-step poore honge.",
+      "2027 aapki life ka ek <strong>turning point</strong> ban sakta hai. Achanak labh aur naye contacts milne ke yog hain, lekin jaldbazi mein koi bada step lene se bachna hoga.",
+      "2027 mein aapka naya aur <strong>confident avatar</strong> saamne aayega. Padhai, job ya business — jis field mein bhi kaam karenge, consistency se result zaroor dikhega.",
+      "Sitaron ke hisaab se 2027 aapke liye <strong>nayi shuruaat aur stability</strong> lekar aa raha hai. Purani galtiyon se seekh kar aage badhenge to yeh saal aapko nayi pehchaan dega."
     ];
 
-    // Unique template code & custom theme per topic page
+    // Feelable / relatable realities (not 100% sugarcoated)
+    const REALITY_CHECKS = [
+      "Kabhi-kabhi aap <strong>overthinking</strong> ki wajah se achhe mauke ko der se pakadte hain, aur kisi purani baat ko dil mein rakh kar apni neend ya mood kharab kar lete hain. Har kisi ki baat dil par lena band karein.",
+      "Aap bahar se strong aur normal dikhte hain, par andar hi andar <strong>kisi ek baat ya zimmedari ka pressure</strong> feel karte hain. Aap khud par zaroorat se zyada bharosa kar lete hain aur madad maangne mein hichkichate hain.",
+      "Jab kaam man mutabik nahi chalta to aapka <strong>motivation jaldi down</strong> ho jata hai. Kabhi-kabhi lagta hai ki mehnat poori hai par result aane mein waqt lag raha hai — yahi patience aapka asli test hai.",
+      "Aap logon ka dhyaan to khoob rakhte hain, lekin <strong>apni khud ki health, rest aur priorities</strong> ko peeche chhod dete hain. Isi wajah se kabhi-kabhi thakan aur irritation mehsoos hoti hai."
+    ];
+
+    // Practical action guidance: Aage kya & kaise karein
+    const ACTION_GUIDES = [
+      "<strong>Kaise karein:</strong> Har hafte sirf 1–2 main goals par focus karein, distractions kam rakhein aur pehle shuru kiye kaam ko poora karein. Kisi bhi bade faisle se pehle 24 ghante sochne ka rule banayein.",
+      "<strong>Kaise karein:</strong> Rozana kam se kam 30–45 minute apni skill ya kaam ki quality sudharne par lagayein. Har kisi ko khush karne ke bajay un logon ke saath waqt bitayein jo aage badhne mein madad karte hain.",
+      "<strong>Kaise karein:</strong> Apne din ka schedule simple rakhein aur kharchon ka chhota hisaab rakhein. Jab result slow aaye to plan badalne ke bajay apne execution ko aur clean aur regular banayein.",
+      "<strong>Kaise karein:</strong> Apni baat saaf aur seedhe shabdon mein kehna seekhein, aur pehle apni neend + health sambhalein. Jab aap mentally clear rahenge, tabhi 2027 ke mauke sahi se grab kar payenge."
+    ];
+
     const TOPIC_REPORTS = {
       money: {
         code: "TPL-2027-MON-88",
         accent: "#ffd700",
         title: "💰 2027 Paisa & Wealth Deep Check",
         badgeLabel: "Wealth Boost",
-        tip: "Aaj ka Money Mantra: Apni aamdani ka kam se kam 15% hissa smartly save karein.",
+        reality: "Aap paise kamane aur aage badhne ki soch to rakhte hain, par unplanned kharch ya kisi ki baat mein aakar galat jagah paisa phasne ka risk rehta hai.",
+        howToDo: "Har income mein se pehle thoda hissa alag nikalein, impulsive shopping/loan/risky shortcut se bachein, aur skill-based earning par kaam karein.",
         details: [
-          "Aamdani ke naye raaste khulne ke strong yog hain — side income ya smart investment se fayda mil sakta hai.",
-          "Fuzool kharch kam hoga aur bachat (savings) mein badhotri aayegi. 2027 ke middle se financial stability aur mazboot hogi.",
-          "Kisi purane ruke hue paise ya reward ke milne ki bhi achhi sambhavna hai."
+          "Aamdani ke naye raaste khulne ke yog hain, lekin bina soche-samjhe kisi scheme ya udaar mein paisa na phansayein.",
+          "Fuzool kharch kam hoga jab aap monthly budget aur saving limit set karenge.",
+          "2027 mein smart kaam aur consistent income se financial stability ban sakti hai."
         ]
       },
       love: {
@@ -1011,11 +1086,12 @@
         accent: "#ff6b9d",
         title: "❤️ 2027 Love & Rishtey Deep Check",
         badgeLabel: "Heart Vibe",
-        tip: "Aaj ka Rishta Mantra: Sachchi baat aur patience aapke har rishte ko aur khoobsurat banayega.",
+        reality: "Rishton mein aap caring hain, par kabhi-kabhi bina kahe samajhne ki ummeed aur chhoti baat par chup ho jaana दूरी (distance) paida kar deta hai.",
+        howToDo: "Assume karne ke bajay shanti se baat karein, boundaries aur respect dono banaye rakhein, aur sirf baaton nahi balki actions se trust check karein.",
         details: [
-          "Rishton mein samajh, bharosa aur apnapan gehra hoga. Galatfehmiyan door hongi aur mahaul sukhad rahega.",
-          "Jo log single hain ya kisi khaas ka intezaar kar rahe hain, unke liye 2027 mein dilchasp mulakaat ya connection ban sakta hai.",
-          "Parivaar aur close doston ke saath yaadgaar pal bitane ke mauke milenge."
+          "Rishton mein clarity aayegi jab aap apni feelings openly aur calmly share karenge.",
+          "Jo log naye connection mein hain unhe jaldbazi ke bajay waqt dekar samajhna chahiye.",
+          "Family aur close logon ke saath honest communication se bonding mazboot hogi."
         ]
       },
       career: {
@@ -1023,11 +1099,12 @@
         accent: "#4cc9f0",
         title: "🚀 2027 Career & Success Deep Check",
         badgeLabel: "Growth Mode",
-        tip: "Aaj ka Success Mantra: Ek nayi skill ya consistency aapki career speed ko double kar sakti hai.",
+        reality: "Aap mein potential hai, par kabhi-kabhi ek saath bahut kuch sochne ya comparison karne se focus bhatak jata hai.",
+        howToDo: "Ek clear direction chunein, daily progress track karein, aur dusron se compare karne ke bajay apne pichle mahine se behtar banne par dhyaan dein.",
         details: [
-          "Kaam ya padhai mein aapki mehnat ko sahi pehchaan aur appreciation milegi.",
-          "Nayi skill, promotion, project ya business idea par kaam shuru karne ke liye yeh saal kaafi promising hai.",
-          "Sahi waqt par liya gaya ek bold decision aapki growth ki speed badha dega."
+          "Kaam ya padhai mein lagataar mehnat karne walon ko 2027 mein achha growth mil sakta hai.",
+          "Nayi skill ya practical kaam seekhne se interview, client ya growth ke mauke badhenge.",
+          "Short-term comfort ke bajay long-term career value par focus karein."
         ]
       },
       talent: {
@@ -1035,11 +1112,12 @@
         accent: "#c77dff",
         title: "⚡ 2027 Hidden Superpower Check",
         badgeLabel: "Inner Power",
-        tip: "Aaj ka Power Mantra: Apni intuition par bharosa rakhein, wahi aapko sahi raasta dikhayegi.",
+        reality: "Aap logon ke emotions aur situations ko jaldi bhaap lete hain, par khud ki value kam samajhne ki wajah se peeche hat jaate hain.",
+        howToDo: "Apni observation aur problem-solving power ka sahi istemal karein — apna kaam share karein, portfolio/work dikhayein aur khud par shak kam karein.",
         details: [
-          "Aapki sabse badi taqat aapki <strong>intuition (chhathi indri)</strong> aur mushkil waqt mein shant reh kar solution nikalne ki aadat hai.",
-          "Log aapki baaton aur energy se jaldi connect karte hain — isi khasiyat se 2027 mein aapko lead mil sakti hai.",
-          "Khud ko kam mat samjhein; aapke andar ek bada badlav laane ki kshamta hai."
+          "Aapki sabse badi taqat aapki <strong>observation aur adaptability</strong> hai.",
+          "Jab aap khud ki abilities ko underestimate karna band karenge, tab naye raaste khulenge.",
+          "Apni unique strength ko kisi ek real project ya goal mein lagayein."
         ]
       },
       travel: {
@@ -1047,11 +1125,12 @@
         accent: "#38b000",
         title: "✈️ 2027 Safar & Naya Mauka Check",
         badgeLabel: "Travel Yog",
-        tip: "Aaj ka Travel Mantra: Naye logon aur naye shehar se milne ke liye hamesha open rahein.",
+        reality: "Ek hi jagah aur ek hi routine mein reh kar kabhi-kabhi stagnant ya stuck feel hota hai, par naye badlav se thoda hesitation bhi rehta hai.",
+        howToDo: "Zaroorat padne par naye shehar, naye environment ya naye exposure ke liye step lein — planning aur budget pehle se tayyar rakhein.",
         details: [
-          "2027 mein chhoti aur badi dono tarah ki yatraon (leisure, kaam ya naye experience) ke yog dikh rahe hain.",
-          "Nayi jagah ya naye logon se milna aapke mind ko refresh karega aur naye ideas dega.",
-          "Badlav (change of environment) aapke luck ko activate karne mein madad karega."
+          "2027 mein safar aur naye environment ke mauke aapki soch ko refresh kar sakte hain.",
+          "Naye logon se milne aur naye experiences lene se nayi ideas milengi.",
+          "Har safar ya badlav ko plan ke saath karenge to fayda zyada hoga."
         ]
       }
     };
@@ -1150,6 +1229,8 @@
       const luckyMonth = LUCKY_MONTHS[(hash + 7) % LUCKY_MONTHS.length];
       const luckyNumber = (hash % 9) + 1;
       const prediction = PREDICTIONS[(hash + 11) % PREDICTIONS.length];
+      const reality = REALITY_CHECKS[(hash + 5) % REALITY_CHECKS.length];
+      const actionGuide = ACTION_GUIDES[(hash + 9) % ACTION_GUIDES.length];
 
       currentShareData = {
         name: displayName,
@@ -1166,6 +1247,8 @@
       luckyMonthValue.textContent = luckyMonth;
       luckyNumberPill.textContent = `🔢 Lucky Number: ${luckyNumber}`;
       predictionText.innerHTML = prediction;
+      realityText.innerHTML = reality;
+      actionGuideText.innerHTML = actionGuide;
 
       const moneyPct = 86 + ((hash + 2) % 13);
       const lovePct = 85 + ((hash + 5) % 14);
@@ -1184,7 +1267,6 @@
       mainCard.classList.add('golden-reveal');
     }
 
-    // Open Dedicated Topic Page With Side Ads + Banner + Native + Custom Topic Code
     function openTopicInNewPage(topicKey) {
       const topic = TOPIC_REPORTS[topicKey];
       if (!topic) return;
@@ -1277,7 +1359,8 @@
         "    .mini-box { background: rgba(9,3,20,0.58); border: 1px solid rgba(255,215,0,0.28); border-radius: 12px; padding: 10px 6px; text-align: center; }",
         "    .mini-box small { display: block; font-size: 10px; color: #c8b8e6; }",
         "    .mini-box strong { font-size: 13.5px; color: #ffd700; }",
-        "    .tip-box { background: rgba(255,215,0,0.1); border-left: 3px solid " + topic.accent + "; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #fff4c2; margin-bottom: 14px; }",
+        "    .box-feel { background: rgba(255,110,140,0.1); border-left: 3px solid #ff7a9e; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; color: #ffeaf0; margin-bottom: 11px; }",
+        "    .box-do { background: rgba(76,201,240,0.1); border-left: 3px solid #4cc9f0; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; color: #eaf9ff; margin-bottom: 14px; }",
         "    ul { padding-left: 18px; font-size: 13.5px; line-height: 1.65; color: #f5efff; }",
         "    .switch-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }",
         "    .switch-pill { padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(255,215,0,0.35); background: rgba(255,255,255,0.06); color: #ffe89e; font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; cursor: pointer; }",
@@ -1305,13 +1388,14 @@
         "        <span class=\"code-tag\">" + uniqueUserCode + "</span>",
         "      </div>",
         "      <h1>" + topic.title + "</h1>",
-        "      <p class=\"sub\">" + userName + " ke naam aur 2027 energy ke hisaab se special report:</p>",
+        "      <p class=\"sub\">" + userName + " ke naam aur 2027 energy ke hisaab se balanced report:</p>",
         "      <div class=\"mini-grid\">",
         "        <div class=\"mini-box\"><small>Topic Score</small><strong>" + topicScore + "%</strong></div>",
         "        <div class=\"mini-box\"><small>Best Month</small><strong>" + topicMonth + "</strong></div>",
         "        <div class=\"mini-box\"><small>Power Color</small><strong>" + topicColor + "</strong></div>",
         "      </div>",
-        "      <div class=\"tip-box\">" + topic.tip + "</div>",
+        "      <div class=\"box-feel\"><strong>🫀 Sachchi Baat:</strong> " + topic.reality + "</div>",
+        "      <div class=\"box-do\"><strong>🎯 Aage Kya &amp; Kaise Karein:</strong> " + topic.howToDo + "</div>",
         "      <ul>" + detailItemsHtml + "</ul>",
         "      <div class=\"switch-row\">" + switchButtonsHtml + "</div>",
         "      <button type=\"button\" class=\"btn-wa\" id=\"waNewPageBtn\">📲 WhatsApp Par Share Karein</button>",
