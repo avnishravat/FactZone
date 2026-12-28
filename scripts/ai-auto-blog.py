@@ -212,7 +212,7 @@ slug छोटा URL-safe हो। image_prompt अंग्रेज़ी �
             result = client.models.generate_content(
                 model=TEXT_MODEL,
                 contents=prompt if attempt == 1 else (
-                    prompt + "\\nपिछला प्रयास अधूरा था। इस बार पूरा JSON और 600-900 शब्दों का content दें।"
+                    prompt + "\\nपिछला प्रयास अधूरा था। इस बार पूरा JSON और 800-1100 शब्दों का content दें।"
                 ),
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
@@ -225,7 +225,7 @@ slug छोटा URL-safe हो। image_prompt अंग्रेज़ी �
             content = (article.get("content") or "").strip()
             category = (article.get("category") or preferred_category).strip().lower()
             words = clean_html_words(content)
-            if title and words >= 450 and category in CATEGORIES:
+            if title and words >= 650 and category in CATEGORIES:
                 article["category"] = category
                 print(f"Article draft validated: {words} words, category={category}.")
                 return article
