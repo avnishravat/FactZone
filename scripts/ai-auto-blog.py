@@ -216,8 +216,8 @@ def generate_image(image_prompt, title, slug):
     payload = {
         "prompt": prompt,
         "params": {
-            "width": 1024,
-            "height": 576,
+            "width": 576,
+            "height": 324,
             "steps": 25,
             "n": 1,
             "cfg_scale": 7.0,
