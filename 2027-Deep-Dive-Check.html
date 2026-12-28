@@ -119,8 +119,8 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 2;
-      background: rgba(9, 3, 20, 0.55);
-      border: 1px solid rgba(255, 215, 0, 0.18);
+      background: rgba(9, 3, 20, 0.58);
+      border: 1px solid rgba(255, 215, 0, 0.2);
       border-radius: 12px;
       padding: 6px;
       backdrop-filter: blur(8px);
@@ -821,10 +821,10 @@
 
         <div class="prediction-box" id="predictionText"></div>
 
-        <!-- 5 Clickable Deep-Dive Templates (Opens New Page With Ads) -->
+        <!-- 5 Clickable Deep-Dive Templates (Opens New Page With Side Ads + Custom Codes) -->
         <div class="extra-checks-wrap">
           <div class="extra-checks-title">✨ Apne Baare Mein Aur Jaanein (2027 Checks)</div>
-          <div class="extra-checks-sub">Kisi bhi check par click karein — naye page par poori report khulegi</div>
+          <div class="extra-checks-sub">Kisi bhi check par click karein — naye page par side ads ke saath report khulegi</div>
 
           <div class="extra-template-list" id="extraTemplatesList">
             <button type="button" class="extra-template-card" data-topic="money">
@@ -925,10 +925,22 @@
 
   <script>
     // ============================================================
-    // ADSTERRA DIRECT LINK CONFIGURATION
-    // Replace the placeholder string below with your live link
+    // ADSTERRA DIRECT LINK & SHARE LINK CONFIGURATION
     // ============================================================
     const ADSTERRA_DIRECT_LINK = "PASTE_YOUR_ADSTERRA_LINK_HERE";
+    const SHARE_BASE_URL = "https://factzone.online/2027-Deep-Dive-Check.html";
+
+    function buildShareUrl(paramsObj) {
+      const url = new URL(SHARE_BASE_URL);
+      if (paramsObj) {
+        Object.keys(paramsObj).forEach((key) => {
+          if (paramsObj[key] !== undefined && paramsObj[key] !== null && String(paramsObj[key]).trim() !== "") {
+            url.searchParams.set(key, String(paramsObj[key]).trim());
+          }
+        });
+      }
+      return url.toString();
+    }
 
     // DOM Elements
     const mainCard = document.getElementById('mainCard');
@@ -980,10 +992,14 @@
       "Sitaron ke hisaab se 2027 aapke liye <strong>dher saari barkat aur sukoon</strong> lekar aa raha hai. Nayi shuruaat ke liye yeh saal sabse lucky hai. Aapke sahi faisle is saal aapko ek nayi pehchaan dilayenge."
     ];
 
+    // Unique template code & custom theme per topic page
     const TOPIC_REPORTS = {
       money: {
+        code: "TPL-2027-MON-88",
+        accent: "#ffd700",
         title: "💰 2027 Paisa & Wealth Deep Check",
         badgeLabel: "Wealth Boost",
+        tip: "Aaj ka Money Mantra: Apni aamdani ka kam se kam 15% hissa smartly save karein.",
         details: [
           "Aamdani ke naye raaste khulne ke strong yog hain — side income ya smart investment se fayda mil sakta hai.",
           "Fuzool kharch kam hoga aur bachat (savings) mein badhotri aayegi. 2027 ke middle se financial stability aur mazboot hogi.",
@@ -991,8 +1007,11 @@
         ]
       },
       love: {
+        code: "TPL-2027-LOV-14",
+        accent: "#ff6b9d",
         title: "❤️ 2027 Love & Rishtey Deep Check",
         badgeLabel: "Heart Vibe",
+        tip: "Aaj ka Rishta Mantra: Sachchi baat aur patience aapke har rishte ko aur khoobsurat banayega.",
         details: [
           "Rishton mein samajh, bharosa aur apnapan gehra hoga. Galatfehmiyan door hongi aur mahaul sukhad rahega.",
           "Jo log single hain ya kisi khaas ka intezaar kar rahe hain, unke liye 2027 mein dilchasp mulakaat ya connection ban sakta hai.",
@@ -1000,8 +1019,11 @@
         ]
       },
       career: {
+        code: "TPL-2027-CAR-77",
+        accent: "#4cc9f0",
         title: "🚀 2027 Career & Success Deep Check",
         badgeLabel: "Growth Mode",
+        tip: "Aaj ka Success Mantra: Ek nayi skill ya consistency aapki career speed ko double kar sakti hai.",
         details: [
           "Kaam ya padhai mein aapki mehnat ko sahi pehchaan aur appreciation milegi.",
           "Nayi skill, promotion, project ya business idea par kaam shuru karne ke liye yeh saal kaafi promising hai.",
@@ -1009,8 +1031,11 @@
         ]
       },
       talent: {
+        code: "TPL-2027-TAL-99",
+        accent: "#c77dff",
         title: "⚡ 2027 Hidden Superpower Check",
         badgeLabel: "Inner Power",
+        tip: "Aaj ka Power Mantra: Apni intuition par bharosa rakhein, wahi aapko sahi raasta dikhayegi.",
         details: [
           "Aapki sabse badi taqat aapki <strong>intuition (chhathi indri)</strong> aur mushkil waqt mein shant reh kar solution nikalne ki aadat hai.",
           "Log aapki baaton aur energy se jaldi connect karte hain — isi khasiyat se 2027 mein aapko lead mil sakti hai.",
@@ -1018,8 +1043,11 @@
         ]
       },
       travel: {
+        code: "TPL-2027-TRV-27",
+        accent: "#38b000",
         title: "✈️ 2027 Safar & Naya Mauka Check",
         badgeLabel: "Travel Yog",
+        tip: "Aaj ka Travel Mantra: Naye logon aur naye shehar se milne ke liye hamesha open rahein.",
         details: [
           "2027 mein chhoti aur badi dono tarah ki yatraon (leisure, kaam ya naye experience) ke yog dikh rahe hain.",
           "Nayi jagah ya naye logon se milna aapke mind ko refresh karega aur naye ideas dega.",
@@ -1156,7 +1184,7 @@
       mainCard.classList.add('golden-reveal');
     }
 
-    // Open New Page With Topic Report + Isolated Adsterra Iframes (No Nested Template Bug)
+    // Open Dedicated Topic Page With Side Ads + Banner + Native + Custom Topic Code
     function openTopicInNewPage(topicKey) {
       const topic = TOPIC_REPORTS[topicKey];
       if (!topic) return;
@@ -1166,6 +1194,8 @@
       const topicScore = 88 + ((h + topicKey.length * 3) % 12);
       const topicMonth = LUCKY_MONTHS[(h + topicKey.length) % LUCKY_MONTHS.length];
       const topicColor = LUCKY_COLORS[(h + topicKey.length * 2) % LUCKY_COLORS.length];
+      const uniqueUserCode = topic.code + "-" + (100 + (h % 899));
+      const topicShareLink = buildShareUrl({ name: userName, topic: topicKey });
 
       if (
         ADSTERRA_DIRECT_LINK &&
@@ -1178,23 +1208,41 @@
         .map(line => "<li style=\"margin-bottom:10px;\">" + line + "</li>")
         .join("");
 
-      const ad300Srcdoc = [
-        "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><style>body{margin:0;display:flex;justify-content:center;align-items:center;background:transparent;overflow:hidden;}</style></head><body>",
-        "<script>atOptions={'key':'5e2db5cad3083077fa89cf34aad4e652','format':'iframe','height':250,'width':300,'params':{}};<\/script>",
-        "<script data-cfasync=\"false\" src=\"https://bauval.org/22/5e2db5cad3083077fa89cf34aad4e652\"><\/script>",
+      const makeAdFrameSrcdoc = (innerHtml) => [
+        "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><style>body{margin:0;display:flex;justify-content:center;align-items:center;background:transparent;overflow:hidden;color:#fff;font-family:Poppins,sans-serif;}</style></head><body>",
+        innerHtml,
         "</body></html>"
-      ].join("");
+      ].join("").replace(/"/g, "&quot;");
 
-      const adNativeSrcdoc = [
-        "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><style>body{margin:0;background:transparent;color:#fff;font-family:Poppins,sans-serif;}</style></head><body>",
-        "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/99c01e8e87813d46809adad4730c721d\"><\/script>",
-        "<div id=\"container-99c01e8e87813d46809adad4730c721d\"></div>",
-        "</body></html>"
-      ].join("");
+      const left160x300 = makeAdFrameSrcdoc(
+        "<script>atOptions={'key':'366ff96ea19c650a4ef729084e51470f','format':'iframe','height':300,'width':160,'params':{}};<\/script>" +
+        "<script data-cfasync=\"false\" src=\"https://bauval.org/22/366ff96ea19c650a4ef729084e51470f\"><\/script>"
+      );
 
-      const escapedAd300 = ad300Srcdoc.replace(/"/g, "&quot;");
-      const escapedAdNative = adNativeSrcdoc.replace(/"/g, "&quot;");
-      const shareText = "🔮 *" + topic.title + "* (" + userName + ")\\nScore: " + topicScore + "% | Best Month: " + topicMonth + "\\nApna 2027 Future Scan yahan check karein: " + window.location.href;
+      const right160x600 = makeAdFrameSrcdoc(
+        "<script>atOptions={'key':'ad483dddc63c346e0ae65e0b17caa365','format':'iframe','height':600,'width':160,'params':{}};<\/script>" +
+        "<script data-cfasync=\"false\" src=\"https://bauval.org/22/ad483dddc63c346e0ae65e0b17caa365\"><\/script>"
+      );
+
+      const box300x250 = makeAdFrameSrcdoc(
+        "<script>atOptions={'key':'5e2db5cad3083077fa89cf34aad4e652','format':'iframe','height':250,'width':300,'params':{}};<\/script>" +
+        "<script data-cfasync=\"false\" src=\"https://bauval.org/22/5e2db5cad3083077fa89cf34aad4e652\"><\/script>"
+      );
+
+      const nativeBox = makeAdFrameSrcdoc(
+        "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/99c01e8e87813d46809adad4730c721d\"><\/script>" +
+        "<div id=\"container-99c01e8e87813d46809adad4730c721d\"></div>"
+      );
+
+      const switchButtonsHtml = Object.keys(TOPIC_REPORTS)
+        .filter(k => k !== topicKey)
+        .map(k => {
+          const item = TOPIC_REPORTS[k];
+          return "<button type=\"button\" class=\"switch-pill\" data-switch=\"" + k + "\">" + item.badgeLabel + "</button>";
+        })
+        .join("");
+
+      const shareText = "🔮 *" + topic.title + "* (" + userName + ")\\nCode: " + uniqueUserCode + "\\nScore: " + topicScore + "% | Best Month: " + topicMonth + "\\nApna 2027 Future Scan yahan check karein: " + topicShareLink;
 
       const htmlParts = [
         "<!DOCTYPE html>",
@@ -1207,33 +1255,55 @@
         "  <script data-cfasync=\"false\" src=\"https://bauval.org/14/ff749a45200b548bccf8a8ed551dc758\"><\/script>",
         "  <style>",
         "    * { margin: 0; padding: 0; box-sizing: border-box; }",
-        "    body { min-height: 100vh; font-family: 'Poppins', sans-serif; color: #fff; background: radial-gradient(circle at top center, #2d1254 0%, #1a0b2e 45%, #090314 100%); display: flex; flex-direction: column; align-items: center; padding: 18px 14px 40px; }",
-        "    .container { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 14px; }",
-        "    .ad-slot { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,215,0,0.18); border-radius: 12px; padding: 8px; overflow: hidden; }",
-        "    .ad-label { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 4px; }",
-        "    .ad-frame-300 { width: 310px; height: 258px; border: 0; background: transparent; }",
-        "    .ad-frame-native { width: 100%; min-height: 140px; border: 0; background: transparent; }",
-        "    .card { background: rgba(255,255,255,0.07); backdrop-filter: blur(16px); border: 2px solid #ffd700; border-radius: 22px; padding: 22px 18px; box-shadow: 0 0 32px rgba(255,215,0,0.25); }",
-        "    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(255,215,0,0.16); border: 1px solid rgba(255,215,0,0.45); color: #ffe89e; margin-bottom: 10px; }",
-        "    h1 { font-size: 22px; line-height: 1.25; color: #ffd700; margin-bottom: 6px; }",
-        "    .sub { font-size: 13px; color: #ddd0f0; margin-bottom: 16px; }",
-        "    .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }",
-        "    .mini-box { background: rgba(9,3,20,0.55); border: 1px solid rgba(255,215,0,0.28); border-radius: 12px; padding: 10px 6px; text-align: center; }",
+        "    body { min-height: 100vh; font-family: 'Poppins', sans-serif; color: #fff; background: radial-gradient(circle at top center, #2d1254 0%, #1a0b2e 45%, #090314 100%); display: flex; flex-direction: column; align-items: center; padding: 18px 14px 42px; position: relative; overflow-x: hidden; }",
+        "    .side-ad { display: none; position: fixed; top: 50%; transform: translateY(-50%); z-index: 5; background: rgba(9,3,20,0.65); border: 1px solid rgba(255,215,0,0.25); border-radius: 12px; padding: 6px; backdrop-filter: blur(8px); }",
+        "    .side-left { left: 12px; }",
+        "    .side-right { right: 12px; }",
+        "    @media (min-width: 1120px) { .side-ad { display: flex; flex-direction: column; align-items: center; } }",
+        "    .frame-160-300 { width: 168px; height: 308px; border: 0; }",
+        "    .frame-160-600 { width: 168px; height: 608px; border: 0; }",
+        "    .container { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2; }",
+        "    .ad-slot { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,215,0,0.2); border-radius: 12px; padding: 8px; overflow: hidden; }",
+        "    .ad-label { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.42); margin-bottom: 4px; }",
+        "    .frame-300-250 { width: 310px; height: 258px; border: 0; }",
+        "    .frame-native { width: 100%; min-height: 145px; border: 0; }",
+        "    .card { background: rgba(255,255,255,0.07); backdrop-filter: blur(16px); border: 2px solid " + topic.accent + "; border-radius: 22px; padding: 22px 18px; box-shadow: 0 0 34px rgba(255,215,0,0.22); }",
+        "    .top-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }",
+        "    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,0.1); border: 1px solid " + topic.accent + "; color: #fff; }",
+        "    .code-tag { font-size: 10.5px; font-weight: 600; color: #ffe89e; background: rgba(0,0,0,0.35); padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(255,215,0,0.25); }",
+        "    h1 { font-size: 22px; line-height: 1.25; color: " + topic.accent + "; margin-bottom: 6px; }",
+        "    .sub { font-size: 13px; color: #ddd0f0; margin-bottom: 14px; }",
+        "    .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }",
+        "    .mini-box { background: rgba(9,3,20,0.58); border: 1px solid rgba(255,215,0,0.28); border-radius: 12px; padding: 10px 6px; text-align: center; }",
         "    .mini-box small { display: block; font-size: 10px; color: #c8b8e6; }",
         "    .mini-box strong { font-size: 13.5px; color: #ffd700; }",
+        "    .tip-box { background: rgba(255,215,0,0.1); border-left: 3px solid " + topic.accent + "; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #fff4c2; margin-bottom: 14px; }",
         "    ul { padding-left: 18px; font-size: 13.5px; line-height: 1.65; color: #f5efff; }",
-        "    .btn-wa { display: block; width: 100%; margin-top: 18px; padding: 14px; border: none; border-radius: 14px; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #25d366, #128c7e); cursor: pointer; text-align: center; }",
+        "    .switch-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }",
+        "    .switch-pill { padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(255,215,0,0.35); background: rgba(255,255,255,0.06); color: #ffe89e; font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; cursor: pointer; }",
+        "    .btn-wa { display: block; width: 100%; margin-top: 16px; padding: 14px; border: none; border-radius: 14px; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #25d366, #128c7e); cursor: pointer; text-align: center; }",
         "    .btn-back { display: block; width: 100%; margin-top: 10px; padding: 11px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.05); color: #eadffd; font-family: 'Poppins', sans-serif; font-size: 13px; cursor: pointer; }",
         "  </style>",
         "</head>",
         "<body>",
+        "  <aside class=\"side-ad side-left\" aria-label=\"Advertisement\">",
+        "    <span class=\"ad-label\">Ad</span>",
+        "    <iframe class=\"frame-160-300\" srcdoc=\"" + left160x300 + "\" loading=\"lazy\"></iframe>",
+        "  </aside>",
+        "  <aside class=\"side-ad side-right\" aria-label=\"Advertisement\">",
+        "    <span class=\"ad-label\">Ad</span>",
+        "    <iframe class=\"frame-160-600\" srcdoc=\"" + right160x600 + "\" loading=\"lazy\"></iframe>",
+        "  </aside>",
         "  <div class=\"container\">",
         "    <div class=\"ad-slot\">",
         "      <span class=\"ad-label\">Advertisement</span>",
-        "      <iframe class=\"ad-frame-300\" srcdoc=\"" + escapedAd300 + "\" loading=\"lazy\"></iframe>",
+        "      <iframe class=\"frame-300-250\" srcdoc=\"" + box300x250 + "\" loading=\"lazy\"></iframe>",
         "    </div>",
         "    <div class=\"card\">",
-        "      <span class=\"badge\">✨ " + topic.badgeLabel + " • " + userName + "</span>",
+        "      <div class=\"top-meta\">",
+        "        <span class=\"badge\">✨ " + topic.badgeLabel + " • " + userName + "</span>",
+        "        <span class=\"code-tag\">" + uniqueUserCode + "</span>",
+        "      </div>",
         "      <h1>" + topic.title + "</h1>",
         "      <p class=\"sub\">" + userName + " ke naam aur 2027 energy ke hisaab se special report:</p>",
         "      <div class=\"mini-grid\">",
@@ -1241,13 +1311,15 @@
         "        <div class=\"mini-box\"><small>Best Month</small><strong>" + topicMonth + "</strong></div>",
         "        <div class=\"mini-box\"><small>Power Color</small><strong>" + topicColor + "</strong></div>",
         "      </div>",
+        "      <div class=\"tip-box\">" + topic.tip + "</div>",
         "      <ul>" + detailItemsHtml + "</ul>",
+        "      <div class=\"switch-row\">" + switchButtonsHtml + "</div>",
         "      <button type=\"button\" class=\"btn-wa\" id=\"waNewPageBtn\">📲 WhatsApp Par Share Karein</button>",
         "      <button type=\"button\" class=\"btn-back\" id=\"backScannerBtn\">⬅ Wapas Scanner Par Jaayein</button>",
         "    </div>",
         "    <div class=\"ad-slot\">",
         "      <span class=\"ad-label\">Sponsored</span>",
-        "      <iframe class=\"ad-frame-native\" srcdoc=\"" + escapedAdNative + "\" loading=\"lazy\"></iframe>",
+        "      <iframe class=\"frame-native\" srcdoc=\"" + nativeBox + "\" loading=\"lazy\"></iframe>",
         "    </div>",
         "  </div>",
         "  <script>",
@@ -1256,7 +1328,17 @@
         "      window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');",
         "    });",
         "    document.getElementById('backScannerBtn').addEventListener('click', function() {",
-        "      if (window.opener && !window.opener.closed) { window.opener.focus(); window.close(); } else { history.back(); }",
+        "      if (window.opener && !window.opener.closed) { window.opener.focus(); window.close(); } else { window.location.href = '" + SHARE_BASE_URL + "'; }",
+        "    });",
+        "    document.querySelectorAll('.switch-pill').forEach(function(btn) {",
+        "      btn.addEventListener('click', function() {",
+        "        var nextTopic = btn.getAttribute('data-switch');",
+        "        if (window.opener && !window.opener.closed && typeof window.opener.openTopicInNewPage === 'function') {",
+        "          window.opener.openTopicInNewPage(nextTopic);",
+        "        } else {",
+        "          window.location.href = '" + SHARE_BASE_URL + "?name=' + encodeURIComponent('" + userName + "') + '&topic=' + encodeURIComponent(nextTopic);",
+        "        }",
+        "      });",
         "    });",
         "  <\/script>",
         "</body>",
@@ -1277,21 +1359,21 @@
     });
 
     function shareOnWhatsApp() {
-      const currentUrl = window.location.href;
+      const shareLink = buildShareUrl({ name: currentShareData.name });
       const message =
         `🔮 *2027 Future & Luck Scanner!* 🔮\n\n` +
         `Maine abhi apna 2027 Luck check kiya!\n` +
         `✨ *Naam:* ${currentShareData.name}\n` +
         `🍀 *Luck Score:* ${currentShareData.score}%\n` +
         `🔢 *Lucky Number:* ${currentShareData.number}\n\n` +
-        `Aap bhi apna naam daal kar dekho 2027 mein aapki kismat kya keh rahi hai! 👇\n${currentUrl}`;
+        `Aap bhi apna naam daal kar dekho 2027 mein aapki kismat kya keh rahi hai! 👇\n${shareLink}`;
 
       const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
       window.open(waUrl, '_blank');
     }
 
     function copyShareLink() {
-      const url = window.location.href;
+      const url = buildShareUrl({ name: currentShareData.name });
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(() => {
           copyLinkBtn.textContent = '✅ Link Copied!';
@@ -1327,6 +1409,20 @@
         startScan();
       }
     });
+
+    // Auto-load name & topic if opened via shared link with query params
+    (function handleSharedQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      const qName = (params.get('name') || '').trim();
+      const qTopic = (params.get('topic') || '').trim().toLowerCase();
+      if (qName) {
+        userNameInput.value = qName;
+        showResult(qName);
+        if (qTopic && TOPIC_REPORTS[qTopic]) {
+          openTopicInNewPage(qTopic);
+        }
+      }
+    })();
 
     // Subtle Golden Sparkle Background Animation
     const canvas = document.getElementById('sparkleCanvas');
