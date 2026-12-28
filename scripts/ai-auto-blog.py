@@ -386,13 +386,18 @@ def main():
                 output("corrected", "true")
             break
 
+    today_count = 0
     for doc in existing:
         data = doc.to_dict() or {}
         created = data.get("createdAt")
         if isinstance(created, (int, float)) and created >= start_ms:
-            print("An article already exists for today (IST); skipping to prevent duplicate posts.")
-            output("created", "false")
-            return 0
+            today_count += 1
+
+    if today_count >= 2:
+        print("Two articles have already been published today (IST); daily limit reached.")
+        output("created", "false")
+        return 0
+    print(f"Articles already published today (IST): {today_count}/2")
 
     trends = get_trends()
     candidates = [x for x in trends if is_relevant(x["title"])]
