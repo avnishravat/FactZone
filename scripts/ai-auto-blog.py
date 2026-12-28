@@ -74,7 +74,7 @@ def get_trends():
 
 def is_relevant(title):
     low = (title or "").lower().strip()
-    normalized = re.sub(r"[^a-z0-9\\u0900-\\u097f]+", " ", low)
+    normalized = re.sub(r"[^a-z0-9\u0900-\u097f]+", " ", low)
     tokens = set(normalized.split())
 
     # Reject sports, celebrity/player and match-related trends before topic matching.
