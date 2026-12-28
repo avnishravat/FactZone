@@ -171,7 +171,7 @@ def init_firestore():
         firebase_admin.initialize_app(credentials.Certificate(info))
     return firestore.client()
 
-def generate_article(client, topic, preferred_category):
+def generate_article(client, topic, preferred_category, research_sources):
     schema = {
         "type": "OBJECT",
         "properties": {
@@ -189,12 +189,17 @@ def generate_article(client, topic, preferred_category):
 आज का चुना हुआ विषय: {topic}
 अनुशंसित कैटेगरी: {preferred_category}
 
-इस विषय पर 600-900 शब्दों का मौलिक, सही, सरल और रोचक हिंदी लेख अनिवार्य रूप से लिखें।
-विषय को अस्वीकार करके खाली title/content न लौटाएं। यदि किसी ताज़ा खबर की पुष्टि जरूरी हो,
-तो खबर के बजाय विषय के स्थायी वैज्ञानिक/तकनीकी/ऐतिहासिक पहलू समझाएं।
-कोई तथ्य, आंकड़ा, उद्धरण या वैज्ञानिक दावा न गढ़ें। अनिश्चित बात को निश्चित तथ्य न बताएं।
+Google News से मिले हालिया स्रोत-संकेत (RSS शीर्षक और उपलब्ध सारांश; इन्हें पूर्ण लेख या अंतिम प्रमाण न समझें):
+{json.dumps(research_sources, ensure_ascii=False, indent=2)}
+
+इस विषय पर 800-1100 शब्दों का मौलिक, सही, सरल और रोचक हिंदी लेख अनिवार्य रूप से लिखें।
+विषय को अस्वीकार करके खाली title/content न लौटाएं। यदि स्रोत-संकेत उपलब्ध हों, तो उनसे विषय की हालिया पृष्ठभूमि समझें; RSS snippets को अंतिम प्रमाण न मानें।
+महत्वपूर्ण/ताज़ा दावों को कम-से-कम दो स्वतंत्र स्रोत-संकेतों से समर्थन मिलने पर ही निश्चित रूप में लिखें।
+स्रोतों में मतभेद हो या पर्याप्त प्रमाण न हो, तो दावे को सीमित/अनिश्चित बताएं या छोड़ दें।
+यदि कोई स्रोत उपलब्ध न हो, तो विषय के स्थायी और अच्छी तरह स्थापित तथ्यों पर लेख लिखें।
+किसी भी स्थिति में तथ्य, आंकड़े, तारीख, उद्धरण या वैज्ञानिक दावा अपनी ओर से न गढ़ें।
 HTML content में केवल <h2>, <h3>, <p>, <ul>, <li>, <strong> जैसे टैग इस्तेमाल करें।
-शुरुआत में परिचय, फिर स्पष्ट उपशीर्षकों के साथ विस्तृत व्याख्या और अंत में 3-4 FAQ दें।
+शुरुआत में परिचय, फिर स्पष्ट उपशीर्षकों के साथ विस्तृत व्याख्या, जरूरी उदाहरण/प्रक्रिया और अंत में 4-5 FAQ दें। विषय कैसे काम करता है, क्यों महत्वपूर्ण है, इसकी सीमाएं और आम गलतफहमियां भी समझाएं।
 अनावश्यक दोहराव, keyword stuffing और बेवजह लंबी भूमिका न रखें।
 title खाली नहीं होना चाहिए। description हिंदी में लगभग 140-160 अक्षरों का हो।
 slug छोटा URL-safe हो। image_prompt अंग्रेज़ी में 16:9 photorealistic educational editorial image,
@@ -406,8 +411,23 @@ def main():
         topic, preferred_category = FALLBACK_TOPICS[now.timetuple().tm_yday % len(FALLBACK_TOPICS)]
         print(f"No suitable Google Trends topic; selected evergreen FactZone topic: {topic}")
 
+    research_sources = research_topic(topic)
     client = genai.Client(api_key=api_key)
-    article = generate_article(client, topic, preferred_category)
+    article = generate_article(client, topic, preferred_category, research_sources)
+    researched_content = (article.get("content") or "").strip()
+    if research_sources:
+        source_items = []
+        for source in research_sources:
+            source_url = html.escape(source.get("url", ""), quote=True)
+            source_title = html.escape(source.get("title", ""))
+            publisher = html.escape(source.get("publisher", ""))
+            if source_url.startswith(("https://", "http://")):
+                label = (publisher + ": " if publisher else "") + source_title
+                source_items.append("<li><a href=\"" + source_url + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + label + "</a></li>")
+        if source_items:
+            researched_content += "\n<h2>संदर्भ और आगे पढ़ें</h2>\n<p>लेख की तैयारी में नीचे दिए गए हालिया समाचार स्रोतों के उपलब्ध शीर्षक और सारांश देखे गए हैं। विस्तृत जानकारी और संदर्भ के लिए मूल स्रोत पढ़ें।</p>\n<ul>" + "\n".join(source_items) + "</ul>"
+            article["content"] = researched_content
+            print("Added " + str(len(source_items)) + " Google News source links to the article.")
     title = (article.get("title") or "").strip()
     content = (article.get("content") or "").strip()
     category = (article.get("category") or preferred_category).strip().lower()
