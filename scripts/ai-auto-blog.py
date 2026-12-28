@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Create at most one FactZone Hindi article per India calendar day."""
 import json
+import html
 import os
 import re
 import sys
@@ -12,6 +13,7 @@ from datetime import datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from io import BytesIO
+from urllib.parse import quote_plus
 
 import firebase_admin
 from firebase_admin import credentials, firestore
@@ -71,6 +73,38 @@ def get_trends():
     except Exception as exc:
         print(f"Google Trends unavailable; using evergreen topic fallback. Details: {exc}")
         return []
+
+def research_topic(topic):
+    """Collect recent Google News RSS leads; snippets are research leads, not proof."""
+    feeds = [("hi", "IN:hi"), ("en", "IN:en")]
+    collected = []
+    seen = set()
+    for language, edition in feeds:
+        url = "https://news.google.com/rss/search?q=" + quote_plus(topic) + "&hl=" + language + "&gl=IN&ceid=" + edition
+        try:
+            response = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0 FactZoneResearch/1.0"})
+            response.raise_for_status()
+            root = ET.fromstring(response.content)
+            for item in root.findall(".//item"):
+                title_text = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                summary = html.unescape(re.sub(r"<[^>]+>", " ", item.findtext("description") or ""))
+                summary = re.sub(r"\s+", " ", summary).strip()
+                source_node = item.find("source")
+                publisher = (source_node.text or "").strip() if source_node is not None else ""
+                published = (item.findtext("pubDate") or "").strip()
+                key = link or title_text.lower()
+                if title_text and key not in seen:
+                    seen.add(key)
+                    collected.append({"title": title_text, "publisher": publisher, "published": published, "summary": summary[:900], "url": link})
+        except Exception as exc:
+            print("Google News " + language + " RSS unavailable: " + str(exc))
+    collected.sort(key=lambda item: item.get("published", ""), reverse=True)
+    selected = collected[:8]
+    print("Google News research collected " + str(len(selected)) + " source leads for: " + topic)
+    for source in selected:
+        print("Research source: " + source["publisher"] + " | " + source["title"] + " | " + source["url"])
+    return selected
 
 def is_relevant(title):
     low = (title or "").lower().strip()
