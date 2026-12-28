@@ -73,22 +73,37 @@ def get_trends():
         return []
 
 def is_relevant(title):
-    low = title.lower()
-    # Match meaningful phrases/whole tokens; avoid accidental matches such as "ai" inside "Vaibhav".
-    normalized = re.sub(r"[^a-z0-9\u0900-\u097f]+", " ", low)
+    low = (title or "").lower().strip()
+    normalized = re.sub(r"[^a-z0-9\\u0900-\\u097f]+", " ", low)
     tokens = set(normalized.split())
-    english_terms = {
-        "science", "technology", "space", "earth", "nature", "history",
-        "mystery", "invention", "discovery", "animal", "weather",
-        "environment", "artificial intelligence", "internet"
+
+    # Reject sports, celebrity/player and match-related trends before topic matching.
+    excluded_terms = {
+        "cricket", "ipl", "match", "score", "player", "tournament", "football",
+        "wicket", "batsman", "batter", "bowler", "innings", "century", "runs",
+        "cricketer", "sports", "u19", "under", "19", "suryavanshi", "vaibhav"
     }
-    hindi_terms = ("भारत", "विज्ञान", "तकनीक", "अंतरिक्ष", "पृथ्वी", "इतिहास",
-                   "रहस्य", "प्रकृति", "मानव शरीर", "जानवर", "आविष्कार", "खोज")
+    if tokens.intersection(excluded_terms) or any(
+        phrase in low for phrase in ("under-19", "under 19", "world cup", "live score")
+    ):
+        return False
+
+    hindi_terms = (
+        "भारत", "विज्ञान", "तकनीक", "अंतरिक्ष", "पृथ्वी", "इतिहास",
+        "रहस्य", "प्रकृति", "मानव शरीर", "जानवर", "आविष्कार", "खोज",
+        "पर्यावरण", "मौसम", "समुद्र", "ऊर्जा", "बिजली"
+    )
     if any(term in low for term in hindi_terms):
         return True
-    if any(term in low for term in ("cricket", "ipl", "match", "score", "player", "tournament", "football", "wicket")):
-        return False
-    return bool(tokens.intersection(english_terms) or {"artificial", "intelligence"}.issubset(tokens))
+
+    english_words = {
+        "science", "technology", "space", "earth", "nature", "history",
+        "mystery", "invention", "discovery", "animal", "weather",
+        "environment", "internet", "software", "artificial", "intelligence",
+        "astronomy", "biology", "physics", "chemistry", "climate", "ocean",
+        "energy", "electricity", "health", "computer", "robot", "robotics"
+    }
+    return bool(tokens.intersection(english_words))
 
 def slugify(value):
     value = value.strip().lower()
@@ -335,9 +350,10 @@ def main():
         topic = selected["title"]
         preferred_category = "science"
         low = topic.lower()
-        if any(x in low for x in ("ai", "software", "internet", "phone", "technology", "app")):
+        topic_tokens = set(re.sub(r"[^a-z0-9]+", " ", low).split())
+        if topic_tokens.intersection({"ai", "software", "internet", "phone", "technology", "app", "computer", "robot"}):
             preferred_category = "tech"
-        elif any(x in low for x in ("history", "ancient", "civilization")):
+        elif topic_tokens.intersection({"history", "ancient", "civilization"}):
             preferred_category = "history"
         print(f"Selected Google Trends topic: {topic}")
     else:
