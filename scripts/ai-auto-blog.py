@@ -217,7 +217,7 @@ def generate_image(image_prompt, title, slug):
         "prompt": prompt,
         "params": {
             "width": 576,
-            "height": 324,
+            "height": 320,
             "steps": 25,
             "n": 1,
             "cfg_scale": 7.0,
