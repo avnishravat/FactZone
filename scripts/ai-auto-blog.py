@@ -335,6 +335,17 @@ def main():
     start_ms = int(day_start.timestamp() * 1000)
 
     existing = list(db.collection("posts").stream())
+
+    # One-time correction: this article discusses the digital/technology side
+    # of Ayushman Bharat, so keep it in the Tech category.
+    for doc in existing:
+        data = doc.to_dict() or {}
+        if str(data.get("slug", "")).lower() == "ayushman-bharat-yojana":
+            if data.get("category") != "tech":
+                doc.reference.update({"category": "tech"})
+                print("Corrected existing post category: ayushman-bharat-yojana -> tech")
+            break
+
     for doc in existing:
         data = doc.to_dict() or {}
         created = data.get("createdAt")
@@ -365,6 +376,20 @@ def main():
     title = (article.get("title") or "").strip()
     content = (article.get("content") or "").strip()
     category = (article.get("category") or preferred_category).strip().lower()
+
+    # Prefer Tech when the actual article is substantially about digital systems,
+    # software, AI, computers, or technology, even if the model labels it Science.
+    category_text = f"{topic} {title} {content}".lower()
+    tech_signals = (
+        "digital", "डिजिटल", "तकनीक", "प्रौद्योगिकी", "technology",
+        "software", "सॉफ्टवेयर", "computer", "कंप्यूटर", "artificial intelligence",
+        "कृत्रिम बुद्धिमत्ता", "ai ", "machine learning", "मशीन लर्निंग",
+        "app", "ऐप", "online portal", "ऑनलाइन पोर्टल", "database", "डेटाबेस",
+        "cyber", "साइबर", "internet", "इंटरनेट", "मोबाइल ऐप", "e-governance"
+    )
+    if any(signal in category_text for signal in tech_signals):
+        category = "tech"
+
     description = (article.get("description") or "").strip()
     if not description:
         description = re.sub(r"<[^>]+>", " ", content).strip()[:155]
