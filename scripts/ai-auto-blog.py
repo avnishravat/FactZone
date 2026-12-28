@@ -344,6 +344,7 @@ def main():
             if data.get("category") != "tech":
                 doc.reference.update({"category": "tech"})
                 print("Corrected existing post category: ayushman-bharat-yojana -> tech")
+                output("corrected", "true")
             break
 
     for doc in existing:
