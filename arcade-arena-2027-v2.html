@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Safe Tile &amp; Reflex Arcade 2027 🎮 | Instant Interactive Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ADSTERRA GLOBAL SCRIPT #1 (Popunder / Social Bar) -->
+  <script data-cfasync="false" src="https://bauval.org/14/ff749a45200b548bccf8a8ed551dc758"></script>
+
+  <style>
+    :root {
+      --bg-dark: #090314;
+      --bg-mid: #1a0b2e;
+      --gold-1: #ffd700;
+      --gold-2: #ff8c00;
+      --wa-green-1: #25d366;
+      --wa-green-2: #128c7e;
+      --neon-cyan: #22d3ee;
+      --neon-pink: #f472b6;
+      --neon-purple: #a855f7;
+      --danger: #ff4d6d;
+      --safe: #22c55e;
+      --glass-bg: rgba(255, 255, 255, 0.065);
+      --glass-border: rgba(255, 215, 0, 0.28);
+      --text-main: #ffffff;
+      --text-muted: #d8cceb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top center, #2d1254 0%, var(--bg-mid) 42%, var(--bg-dark) 100%);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 14px 12px 42px;
+      position: relative;
+    }
+
+    /* Animated Floating Neon Orbs */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(74px);
+      opacity: 0.44;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      background: #9d4edd;
+      top: -60px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      background: #ff8c00;
+      bottom: -80px;
+      right: -70px;
+      opacity: 0.32;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 210px;
+      height: 210px;
+      background: #22d3ee;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.15;
+      animation-duration: 18s;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(22px, -28px) scale(1.08); }
+      100% { transform: translate(-18px, 20px) scale(0.95); }
+    }
+
+    #sparkleCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Desktop Side Skyscraper Ads */
+    .desktop-sidebar-ad {
+      display: none;
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      background: rgba(9, 3, 20, 0.6);
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      border-radius: 12px;
+      padding: 6px;
+      backdrop-filter: blur(8px);
+    }
+
+    .desktop-sidebar-left { left: 14px; }
+    .desktop-sidebar-right { right: 14px; }
+
+    @media (min-width: 1140px) {
+      .desktop-sidebar-ad {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* Main App Container */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 465px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Adsterra Responsive Slot Styles */
+    .ad-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 215, 0, 0.16);
+      padding: 6px;
+      text-align: center;
+    }
+
+    .ad-tag {
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.36);
+      margin-bottom: 4px;
+    }
+
+    .ad-leaderboard {
+      display: none;
+      width: 100%;
+      max-width: 744px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 10px;
+    }
+
+    .ad-banner-468 {
+      display: none;
+      width: 100%;
+      max-width: 484px;
+    }
+
+    @media (min-width: 768px) {
+      .ad-leaderboard { display: flex; }
+    }
+
+    @media (min-width: 500px) and (max-width: 767px) {
+      .ad-banner-468 { display: flex; }
+    }
+
+    /* Top Bar */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .trending-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.35px;
+      color: #fff3c4;
+      background: rgba(255, 140, 0, 0.2);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      box-shadow: 0 0 18px rgba(255, 140, 0, 0.25);
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .sound-btn:active { transform: scale(0.95); }
+
+    /* Hero Header */
+    .hero-header {
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      line-height: 1.22;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff8c9 0%, var(--gold-1) 48%, var(--gold-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Front Primary Card: Safe Tile */
+    .glass-card {
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.8px solid rgba(255, 215, 0, 0.45);
+      border-radius: 24px;
+      padding: 20px 16px;
+      box-shadow:
+        0 0 32px rgba(255, 215, 0, 0.16),
+        0 20px 46px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.18);
+      color: var(--gold-1);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+    }
+
+    .card-heading {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .best-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffe89e;
+      background: rgba(9, 3, 20, 0.68);
+      border: 1px solid rgba(255, 215, 0, 0.34);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-cell {
+      background: rgba(9, 3, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+    }
+
+    .hud-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .hud-val.gold { color: var(--gold-1); }
+    .hud-val.cyan { color: var(--neon-cyan); }
+
+    /* Safe Tile 3x3 Grid */
+    .safe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .safe-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 215, 0, 0.34);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .safe-tile:active:not(:disabled) { transform: scale(0.92); }
+    .safe-tile:disabled { cursor: default; }
+
+    .safe-tile.gem-hit {
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.34), rgba(16, 185, 129, 0.15));
+      border-color: var(--safe);
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.45);
+      animation: popTile 0.26s ease;
+    }
+
+    .safe-tile.bomb-hit {
+      background: linear-gradient(145deg, rgba(255, 77, 109, 0.44), rgba(190, 18, 60, 0.24));
+      border-color: var(--danger);
+      box-shadow: 0 0 24px rgba(255, 77, 109, 0.65);
+      animation: shakeTile 0.35s ease;
+    }
+
+    .safe-tile.revealed-gem {
+      opacity: 0.65;
+      border-style: dashed;
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .safe-tile.revealed-bomb {
+      opacity: 0.75;
+      border-style: dashed;
+      border-color: rgba(255, 77, 109, 0.55);
+    }
+
+    .tile-sub {
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #dcfce7;
+    }
+
+    @keyframes popTile {
+      0% { transform: scale(0.85); }
+      65% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeTile {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .status-line {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-height: 20px;
+      margin-bottom: 12px;
+    }
+
+    .status-line.win { color: #4ade80; }
+    .status-line.lose { color: #fb7185; }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 100%);
+      color: #160726;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 140, 0, 0.42);
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+
+    .btn-gold:active:not(:disabled) { transform: scale(0.96); }
+    .btn-gold:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
+
+    .btn-cash {
+      width: 100%;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.4);
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+
+    .btn-cash:active:not(:disabled) { transform: scale(0.96); }
+    .btn-cash:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
+
+    .wa-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--wa-green-1) 0%, var(--wa-green-2) 100%);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
+      animation: waPulse 1.8s infinite;
+    }
+
+    .wa-btn:active { transform: scale(0.97); }
+
+    @keyframes waPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      60% { transform: scale(1.02); box-shadow: 0 0 0 11px rgba(37, 211, 102, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* Smaller Game Cards Below */
+    .mini-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mini-card {
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 15px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+
+    .mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .mini-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--neon-cyan);
+    }
+
+    /* Reflex Arena */
+    .reflex-arena {
+      width: 100%;
+      height: 146px;
+      border-radius: 14px;
+      background: rgba(9, 3, 20, 0.78);
+      border: 1.5px solid rgba(34, 211, 238, 0.28);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .reflex-placeholder {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 12px;
+    }
+
+    .reflex-orb {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: radial-gradient(circle at 30% 30%, #fff5b8, var(--gold-1), var(--gold-2));
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.85);
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      animation: orbPop 0.15s ease-out;
+    }
+
+    @keyframes orbPop {
+      0% { transform: translate(-50%, -50%) scale(0.4); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* Memory 3x3 Grid */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 236px;
+      margin: 0 auto 10px;
+    }
+
+    .mem-pad {
+      aspect-ratio: 1.15 / 1;
+      border-radius: 12px;
+      border: 1.5px solid rgba(244, 114, 182, 0.32);
+      background: rgba(9, 3, 20, 0.72);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mem-pad:active:not(:disabled) { transform: scale(0.93); }
+
+    .mem-pad.lit {
+      background: linear-gradient(135deg, var(--neon-pink), var(--gold-1));
+      border-color: #fff;
+      box-shadow: 0 0 20px rgba(244, 114, 182, 0.85);
+      transform: scale(1.04);
+    }
+
+    .mem-pad.wrong {
+      background: var(--danger);
+      border-color: #fff;
+      box-shadow: 0 0 18px rgba(255, 77, 109, 0.85);
+    }
+
+    /* Added Game 4: Lucky Spin Wheel */
+    .spin-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .wheel-wrap {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -6px;
+      z-index: 3;
+      font-size: 18px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+    }
+
+    .spin-wheel {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-1);
+      background: conic-gradient(
+        #ff8c00 0deg 60deg,
+        #7b2cbf 60deg 120deg,
+        #22c55e 120deg 180deg,
+        #ec4899 180deg 240deg,
+        #06b6d4 240deg 300deg,
+        #eab308 300deg 360deg
+      );
+      box-shadow: 0 0 24px rgba(255, 215, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .spin-center-hub {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #090314;
+      border: 2px solid var(--gold-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-1);
+    }
+
+    /* Added Game 5: Color Match Blitz */
+    .color-arena {
+      background: rgba(9, 3, 20, 0.78);
+      border: 1.5px solid rgba(168, 85, 247, 0.32);
+      border-radius: 14px;
+      padding: 12px 10px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .color-prompt-word {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.15);
+    }
+
+    .color-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .color-choice-btn {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .color-choice-btn:active:not(:disabled) { transform: scale(0.95); }
+    .color-choice-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .mini-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(255, 215, 0, 0.22));
+      border: 1px solid rgba(255, 215, 0, 0.38);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .mini-btn:active:not(:disabled) { transform: scale(0.97); }
+    .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .mini-status {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      min-height: 17px;
+    }
+
+    .social-proof {
+      margin-top: 4px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 8px 16px;
+    }
+
+    .social-proof span {
+      color: var(--gold-1);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Floating Neon Orbs & Sparkle Canvas -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
+  <!-- DESKTOP LEFT SIDEBAR AD: Script #2 (160x300) -->
+  <aside class="desktop-sidebar-ad desktop-sidebar-left" aria-label="Advertisement">
+    <span class="ad-tag">Advertisement</span>
+    <script>
+      atOptions = {
+        'key' : '366ff96ea19c650a4ef729084e51470f',
+        'format' : 'iframe',
+        'height' : 300,
+        'width' : 160,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/366ff96ea19c650a4ef729084e51470f"></script>
+  </aside>
+
+  <!-- DESKTOP RIGHT SIDEBAR AD: Script #4 (160x600) -->
+  <aside class="desktop-sidebar-ad desktop-sidebar-right" aria-label="Advertisement">
+    <span class="ad-tag">Advertisement</span>
+    <script>
+      atOptions = {
+        'key' : 'ad483dddc63c346e0ae65e0b17caa365',
+        'format' : 'iframe',
+        'height' : 600,
+        'width' : 160,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/ad483dddc63c346e0ae65e0b17caa365"></script>
+  </aside>
+
+  <!-- DESKTOP TOP LEADERBOARD AD: Script #5 (728x90) -->
+  <div class="ad-box ad-leaderboard">
+    <span class="ad-tag">Advertisement</span>
+    <script>
+      atOptions = {
+        'key' : 'd5cc798f58939633d5de563183c7045c',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/d5cc798f58939633d5de563183c7045c"></script>
+  </div>
+
+  <main class="wrapper">
+    <!-- TABLET BANNER AD: Script #3 (468x60) -->
+    <div class="ad-box ad-banner-468">
+      <span class="ad-tag">Advertisement</span>
+      <script>
+        atOptions = {
+          'key' : 'ea1c6754f62b5fc4de821f16828c2a50',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/ea1c6754f62b5fc4de821f16828c2a50"></script>
+    </div>
+
+    <!-- Top Badge & Sound Toggle -->
+    <div class="top-bar">
+      <div class="trending-badge">🔥 Trending 2027 • Arcade Hub</div>
+      <button type="button" id="soundToggle" class="sound-btn">🔊 Sound: ON</button>
+    </div>
+
+    <!-- Hero Title -->
+    <header class="hero-header">
+      <h1 class="hero-title">Safe Tile &amp; Arcade Arena</h1>
+      <p class="hero-subtitle">Sabse aage Safe Tile — aur neeche chhote cards mein aur bhi games!</p>
+    </header>
+
+    <!-- ==========================================
+         FRONT MAIN CARD: SAFE TILE RISK & REWARD
+         ========================================== -->
+    <section class="glass-card" id="safeTileCard">
+      <div class="card-top-row">
+        <div class="card-title-group">
+          <span class="pill-tag">Front Game</span>
+          <h2 class="card-heading">💣 Safe Tile</h2>
+        </div>
+        <div class="best-badge" id="safeBest">Best: 0</div>
+      </div>
+
+      <div class="hud-grid">
+        <div class="hud-cell">
+          <div class="hud-label">Current Pot</div>
+          <div class="hud-val gold" id="safePot">0</div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-label">Multiplier</div>
+          <div class="hud-val cyan" id="safeMult">1.0x</div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-label">Safe Picks</div>
+          <div class="hud-val" id="safePicks">0/7</div>
+        </div>
+      </div>
+
+      <div class="safe-grid" id="safeGrid" aria-label="Safe Tile Grid"></div>
+
+      <div class="status-line" id="safeStatus">
+        2 bombs chhipe hain! Safe tile chuno ya Cash Out karke score lock karo.
+      </div>
+
+      <div class="btn-row-2">
+        <button type="button" class="btn-gold" id="safeStartBtn">▶ Naya Round</button>
+        <button type="button" class="btn-cash" id="safeCashoutBtn" disabled>💰 Cash Out</button>
+      </div>
+
+      <button type="button" class="wa-btn" id="waShareBtn">
+        📲 WhatsApp Par Doston Ko Bhejein
+      </button>
+    </section>
+
+    <!-- MOBILE + DESKTOP 300x250 BANNER: Script #8 -->
+    <div class="ad-box">
+      <span class="ad-tag">Advertisement</span>
+      <script>
+        atOptions = {
+          'key' : '5e2db5cad3083077fa89cf34aad4e652',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/5e2db5cad3083077fa89cf34aad4e652"></script>
+    </div>
+
+    <!-- ==========================================
+         SMALLER CARDS BELOW: REFLEX, MEMORY + MORE GAMES
+         ========================================== -->
+    <div class="mini-stack">
+
+      <!-- Mini Card 1: Reflex Tap Challenge -->
+      <section class="mini-card" id="reflexCard">
+        <div class="mini-head">
+          <div class="mini-title">⚡ Reflex Tap Challenge</div>
+          <div class="mini-stats">
+            <span id="reflexScore">Score: 0</span>
+            <span>•</span>
+            <span id="reflexTime">15s</span>
+            <span>•</span>
+            <span id="reflexBest">Best: 0</span>
+          </div>
+        </div>
+
+        <div class="reflex-arena" id="reflexArena">
+          <div class="reflex-placeholder">
+            "Start Reflex" dabayein aur 15 sec mein golden orbs tap karein!
+          </div>
+        </div>
+
+        <button type="button" class="mini-btn" id="reflexStartBtn">⚡ Start Reflex (15s)</button>
+        <div class="mini-status" id="reflexStatus">Rank: Ready to Play</div>
+      </section>
+
+      <!-- Mini Card 2: Memory Sequence Game -->
+      <section class="mini-card" id="memoryCard">
+        <div class="mini-head">
+          <div class="mini-title">🧠 Memory Sequence</div>
+          <div class="mini-stats">
+            <span id="memoryLevel">Level: 1</span>
+            <span>•</span>
+            <span id="memoryBest">Best: 0</span>
+          </div>
+        </div>
+
+        <div class="memory-grid" id="memoryGrid" aria-label="Memory Sequence Grid"></div>
+
+        <button type="button" class="mini-btn" id="memoryStartBtn">🧠 Start Sequence</button>
+        <div class="mini-status" id="memoryStatus">Pattern dekhein aur wahi tiles tap karein.</div>
+      </section>
+
+      <!-- Mini Card 3 (Added Game): Lucky Spin Arcade -->
+      <section class="mini-card" id="spinCard">
+        <div class="mini-head">
+          <div class="mini-title">🎡 Lucky Spin Arcade</div>
+          <div class="mini-stats">
+            <span id="spinPoints">Points: 0</span>
+            <span>•</span>
+            <span id="spinBest">Best: 0</span>
+          </div>
+        </div>
+
+        <div class="spin-stage">
+          <div class="wheel-wrap">
+            <div class="wheel-pointer">▼</div>
+            <div class="spin-wheel" id="spinWheel">
+              <div class="spin-center-hub">27</div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="mini-btn" id="spinBtn">🎡 Spin Wheel Karein</button>
+        <div class="mini-status" id="spinStatus">Wheel ghumayein aur bonus points jeetein!</div>
+      </section>
+
+      <!-- Mini Card 4 (Added Game): Color Match Blitz -->
+      <section class="mini-card" id="colorCard">
+        <div class="mini-head">
+          <div class="mini-title">🎨 Color Match Blitz</div>
+          <div class="mini-stats">
+            <span id="colorScore">Score: 0</span>
+            <span>•</span>
+            <span id="colorStreak">Streak: 0</span>
+            <span>•</span>
+            <span id="colorBest">Best: 0</span>
+          </div>
+        </div>
+
+        <div class="color-arena">
+          <div class="color-prompt-word" id="colorWord" style="color: #ffd700;">READY</div>
+          <div class="color-choices" id="colorChoices">
+            <button type="button" class="color-choice-btn" data-color="Red" disabled>Red</button>
+            <button type="button" class="color-choice-btn" data-color="Green" disabled>Green</button>
+            <button type="button" class="color-choice-btn" data-color="Blue" disabled>Blue</button>
+            <button type="button" class="color-choice-btn" data-color="Gold" disabled>Gold</button>
+          </div>
+        </div>
+
+        <button type="button" class="mini-btn" id="colorStartBtn">🎨 Start Color Blitz (15s)</button>
+        <div class="mini-status" id="colorStatus">Shabd ki jagah uske <strong>INK COLOR</strong> par tap karein!</div>
+      </section>
+
+    </div>
+
+    <!-- NATIVE BANNER AD: Script #6 -->
+    <div class="ad-box">
+      <span class="ad-tag">Sponsored</span>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/99c01e8e87813d46809adad4730c721d"></script>
+      <div id="container-99c01e8e87813d46809adad4730c721d"></div>
+    </div>
+
+    <!-- Social Proof Counter -->
+    <footer class="social-proof">
+      ✨ <span>1,45,230+</span> Log Aaj Arcade Games Khel Chuke Hain
+    </footer>
+  </main>
+
+  <script>
+    // ============================================================
+    // ADSTERRA DIRECT LINK & SHARE CONFIGURATION
+    // ============================================================
+    const ADSTERRA_DIRECT_LINK = "PASTE_YOUR_ADSTERRA_LINK_HERE";
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration = 0.08, type = 'sine', gainVal = 0.075) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    const soundToggle = document.getElementById('soundToggle');
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.textContent = soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+      if (soundEnabled) playTone(520, 0.08, 'triangle', 0.07);
+    });
+
+    let latestShareSummary = { game: "Safe Tile", score: "0 Points" };
+
+    function setShareSummary(game, score) {
+      latestShareSummary = { game, score };
+    }
+
+    document.getElementById('waShareBtn').addEventListener('click', () => {
+      if (
+        ADSTERRA_DIRECT_LINK &&
+        ADSTERRA_DIRECT_LINK !== "PASTE_YOUR_ADSTERRA_LINK_HERE"
+      ) {
+        window.open(ADSTERRA_DIRECT_LINK, '_blank');
+      }
+      const msg =
+        `🎮 Maine *${latestShareSummary.game}* mein *${latestShareSummary.score}* score kiya! 🔥\n` +
+        `Kya aap mera record tod paoge? Abhi khel kar dekho 👇\n${window.location.href}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    // ============================================================
+    // 1. FRONT GAME: SAFE TILE RISK & REWARD
+    // ============================================================
+    const safeGrid = document.getElementById('safeGrid');
+    const safePotEl = document.getElementById('safePot');
+    const safeMultEl = document.getElementById('safeMult');
+    const safePicksEl = document.getElementById('safePicks');
+    const safeBestEl = document.getElementById('safeBest');
+    const safeStatusEl = document.getElementById('safeStatus');
+    const safeStartBtn = document.getElementById('safeStartBtn');
+    const safeCashoutBtn = document.getElementById('safeCashoutBtn');
+
+    let safeBest = Number(localStorage.getItem('arcadeSafeBest') || 0);
+    safeBestEl.textContent = `Best: ${safeBest}`;
+
+    const TOTAL_TILES = 9;
+    const BOMB_COUNT = 2;
+    const multipliers = [1.0, 1.3, 1.7, 2.2, 2.9, 3.8, 5.0, 7.0];
+
+    let bombs = new Set();
+    let revealed = new Set();
+    let safePicks = 0;
+    let currentPot = 0;
+    let safeRoundActive = false;
+
+    function buildSafeGrid() {
+      safeGrid.innerHTML = '';
+      for (let i = 0; i < TOTAL_TILES; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'safe-tile';
+        btn.textContent = "✦";
+        btn.addEventListener('click', () => onSafeTileClick(i, btn));
+        safeGrid.appendChild(btn);
+      }
+    }
+
+    function startSafeRound() {
+      playTone(440, 0.08, 'triangle', 0.08);
+      bombs.clear();
+      revealed.clear();
+      safePicks = 0;
+      currentPot = 0;
+      safeRoundActive = true;
+
+      while (bombs.size < BOMB_COUNT) {
+        bombs.add(Math.floor(Math.random() * TOTAL_TILES));
+      }
+
+      safePotEl.textContent = "0";
+      safeMultEl.textContent = "1.0x";
+      safePicksEl.textContent = "0/7";
+      safeCashoutBtn.disabled = true;
+      safeStatusEl.className = "status-line";
+      safeStatusEl.textContent = "Safe tile chuno! Har gem par pot aur multiplier badhega.";
+
+      safeGrid.querySelectorAll('.safe-tile').forEach((tile) => {
+        tile.disabled = false;
+        tile.className = 'safe-tile';
+        tile.innerHTML = "✦";
+      });
+    }
+
+    function revealSafeBoard(hitBombIdx = -1) {
+      safeGrid.querySelectorAll('.safe-tile').forEach((tile, idx) => {
+        tile.disabled = true;
+        if (idx === hitBombIdx) {
+          tile.classList.add('bomb-hit');
+          tile.innerHTML = `💣<span class="tile-sub">BOOM</span>`;
+        } else if (bombs.has(idx)) {
+          tile.classList.add('revealed-bomb');
+          tile.innerHTML = `💣`;
+        } else if (!revealed.has(idx)) {
+          tile.classList.add('revealed-gem');
+          tile.innerHTML = `💎`;
+        }
+      });
+    }
+
+    function onSafeTileClick(idx, tileEl) {
+      if (!safeRoundActive || revealed.has(idx)) return;
+      revealed.add(idx);
+      tileEl.disabled = true;
+
+      if (bombs.has(idx)) {
+        safeRoundActive = false;
+        currentPot = 0;
+        safePotEl.textContent = "0";
+        safeCashoutBtn.disabled = true;
+        playTone(150, 0.24, 'sawtooth', 0.1);
+        revealSafeBoard(idx);
+        safeStatusEl.className = "status-line lose";
+        safeStatusEl.textContent = "💥 Bomb phat gaya! Pot 0 ho gaya — Naya Round khelein!";
+        return;
+      }
+
+      safePicks += 1;
+      const mult = multipliers[Math.min(safePicks, multipliers.length - 1)];
+      currentPot = Math.round(safePicks * 25 * mult);
+
+      safePotEl.textContent = String(currentPot);
+      safeMultEl.textContent = `${mult.toFixed(1)}x`;
+      safePicksEl.textContent = `${safePicks}/7`;
+      safeCashoutBtn.disabled = false;
+
+      tileEl.classList.add('gem-hit');
+      tileEl.innerHTML = `💎<span class="tile-sub">+${currentPot}</span>`;
+      playTone(580 + safePicks * 65, 0.08, 'sine', 0.08);
+
+      if (safePicks === TOTAL_TILES - BOMB_COUNT) {
+        cashOutSafeTile(true);
+      } else {
+        safeStatusEl.className = "status-line win";
+        safeStatusEl.textContent = `✨ Safe! Abhi ${currentPot} points pot mein hain — Cash Out ya agla tile?`;
+      }
+    }
+
+    function cashOutSafeTile(clearedAll = false) {
+      if (!safeRoundActive || currentPot <= 0) return;
+      safeRoundActive = false;
+      safeCashoutBtn.disabled = true;
+
+      if (currentPot > safeBest) {
+        safeBest = currentPot;
+        localStorage.setItem('arcadeSafeBest', String(safeBest));
+        safeBestEl.textContent = `Best: ${safeBest}`;
+      }
+
+      playTone(780, 0.14, 'triangle', 0.09);
+      revealSafeBoard(-1);
+      safeStatusEl.className = "status-line win";
+      safeStatusEl.textContent = clearedAll
+        ? `🏆 Sab Safe Tiles Clear! ${currentPot} points lock ho gaye!`
+        : `💰 Cash Out Successful! ${currentPot} points lock kar liye gaye!`;
+
+      setShareSummary("Safe Tile", `${currentPot} Points`);
+    }
+
+    safeStartBtn.addEventListener('click', startSafeRound);
+    safeCashoutBtn.addEventListener('click', () => cashOutSafeTile(false));
+
+    buildSafeGrid();
+    startSafeRound();
+    setShareSummary("Safe Tile", `${safeBest} Best Points`);
+
+    // ============================================================
+    // 2. MINI CARD 1: REFLEX TAP CHALLENGE
+    // ============================================================
+    const reflexArena = document.getElementById('reflexArena');
+    const reflexStartBtn = document.getElementById('reflexStartBtn');
+    const reflexScoreEl = document.getElementById('reflexScore');
+    const reflexTimeEl = document.getElementById('reflexTime');
+    const reflexBestEl = document.getElementById('reflexBest');
+    const reflexStatusEl = document.getElementById('reflexStatus');
+
+    let reflexBest = Number(localStorage.getItem('arcadeReflexBest') || 0);
+    reflexBestEl.textContent = `Best: ${reflexBest}`;
+
+    let reflexScore = 0;
+    let reflexTime = 15;
+    let reflexActive = false;
+    let reflexInterval = null;
+
+    function getReflexRank(s) {
+      if (s >= 18) return "⚡ Godlike Reflex";
+      if (s >= 12) return "🥷 Pro Ninja";
+      if (s >= 6) return "🔥 Fast Tapper";
+      return "🐢 Warmup Mode";
+    }
+
+    function spawnReflexOrb() {
+      if (!reflexActive) return;
+      reflexArena.innerHTML = '';
+      const orb = document.createElement('button');
+      orb.type = 'button';
+      orb.className = 'reflex-orb';
+
+      const pad = 34;
+      const w = reflexArena.clientWidth || 300;
+      const h = reflexArena.clientHeight || 146;
+      const x = pad + Math.random() * Math.max(20, w - pad * 2);
+      const y = pad + Math.random() * Math.max(20, h - pad * 2);
+
+      orb.style.left = `${x}px`;
+      orb.style.top = `${y}px`;
+
+      orb.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!reflexActive) return;
+        reflexScore += 1;
+        reflexScoreEl.textContent = `Score: ${reflexScore}`;
+        playTone(640 + reflexScore * 18, 0.06, 'sine', 0.07);
+        spawnReflexOrb();
+      });
+
+      reflexArena.appendChild(orb);
+    }
+
+    function startReflexGame() {
+      clearInterval(reflexInterval);
+      reflexScore = 0;
+      reflexTime = 15;
+      reflexActive = true;
+      reflexStartBtn.disabled = true;
+
+      reflexScoreEl.textContent = "Score: 0";
+      reflexTimeEl.textContent = "15s";
+      reflexStatusEl.textContent = "Tezi se orbs tap karein!";
+      playTone(500, 0.08, 'triangle', 0.07);
+      spawnReflexOrb();
+
+      reflexInterval = setInterval(() => {
+        reflexTime -= 1;
+        reflexTimeEl.textContent = `${reflexTime}s`;
+
+        if (reflexTime <= 0) {
+          clearInterval(reflexInterval);
+          reflexActive = false;
+          reflexStartBtn.disabled = false;
+          reflexArena.innerHTML = `<div class="reflex-placeholder">Time Up! Final Score: <strong>${reflexScore}</strong></div>`;
+
+          if (reflexScore > reflexBest) {
+            reflexBest = reflexScore;
+            localStorage.setItem('arcadeReflexBest', String(reflexBest));
+            reflexBestEl.textContent = `Best: ${reflexBest}`;
+          }
+
+          const rank = getReflexRank(reflexScore);
+          reflexStatusEl.textContent = `Rank: ${rank} (${reflexScore} hits)`;
+          playTone(320, 0.15, 'triangle', 0.08);
+          setShareSummary("Reflex Tap Challenge", `${reflexScore} Hits (${rank})`);
+        }
+      }, 1000);
+    }
+
+    reflexStartBtn.addEventListener('click', startReflexGame);
+
+    // ============================================================
+    // 3. MINI CARD 2: MEMORY SEQUENCE GAME
+    // ============================================================
+    const memoryGrid = document.getElementById('memoryGrid');
+    const memoryStartBtn = document.getElementById('memoryStartBtn');
+    const memoryLevelEl = document.getElementById('memoryLevel');
+    const memoryBestEl = document.getElementById('memoryBest');
+    const memoryStatusEl = document.getElementById('memoryStatus');
+
+    let memoryBest = Number(localStorage.getItem('arcadeMemoryBest') || 0);
+    memoryBestEl.textContent = `Best: ${memoryBest}`;
+
+    let memSeq = [];
+    let memStep = 0;
+    let memLevel = 1;
+    let memShowing = false;
+    let memActive = false;
+    const memPads = [];
+    const memFreqs = [261.6, 293.7, 329.6, 349.2, 392.0, 440.0, 493.9, 523.3, 587.3];
+
+    function buildMemoryGrid() {
+      memoryGrid.innerHTML = '';
+      memPads.length = 0;
+      for (let i = 0; i < 9; i++) {
+        const pad = document.createElement('button');
+        pad.type = 'button';
+        pad.className = 'mem-pad';
+        pad.addEventListener('click', () => onMemoryPadClick(i, pad));
+        memoryGrid.appendChild(pad);
+        memPads.push(pad);
+      }
+    }
+
+    function flashMemPad(idx, duration = 350) {
+      return new Promise((resolve) => {
+        const pad = memPads[idx];
+        pad.classList.add('lit');
+        playTone(memFreqs[idx], 0.15, 'sine', 0.075);
+        setTimeout(() => {
+          pad.classList.remove('lit');
+          setTimeout(resolve, 130);
+        }, duration);
+      });
+    }
+
+    async function playMemRound() {
+      memShowing = true;
+      memStep = 0;
+      memoryLevelEl.textContent = `Level: ${memLevel}`;
+      memoryStatusEl.textContent = "Pattern dhyan se dekhein...";
+
+      memSeq.push(Math.floor(Math.random() * 9));
+      for (let i = 0; i < memSeq.length; i++) {
+        await flashMemPad(memSeq[i], Math.max(230, 390 - memLevel * 15));
+      }
+
+      memShowing = false;
+      memoryStatusEl.textContent = `Aapki baari! ${memSeq.length} tiles ka order repeat karein.`;
+    }
+
+    function startMemoryGame() {
+      memSeq = [];
+      memStep = 0;
+      memLevel = 1;
+      memActive = true;
+      memoryStartBtn.disabled = true;
+      memPads.forEach((p) => p.classList.remove('wrong'));
+      playMemRound();
+    }
+
+    function onMemoryPadClick(idx, padEl) {
+      if (!memActive || memShowing) return;
+
+      padEl.classList.add('lit');
+      playTone(memFreqs[idx], 0.1, 'sine', 0.075);
+      setTimeout(() => padEl.classList.remove('lit'), 140);
+
+      if (memSeq[memStep] !== idx) {
+        memActive = false;
+        memoryStartBtn.disabled = false;
+        padEl.classList.add('wrong');
+        playTone(140, 0.24, 'sawtooth', 0.1);
+
+        const doneLevel = memLevel - 1;
+        if (doneLevel > memoryBest) {
+          memoryBest = doneLevel;
+          localStorage.setItem('arcadeMemoryBest', String(memoryBest));
+          memoryBestEl.textContent = `Best: ${memoryBest}`;
+        }
+
+        memoryStatusEl.textContent = `Galat tile! Level ${memLevel} par game over.`;
+        setShareSummary("Memory Sequence", `Level ${memLevel}`);
+        return;
+      }
+
+      memStep += 1;
+      if (memStep === memSeq.length) {
+        const passed = memLevel;
+        if (passed > memoryBest) {
+          memoryBest = passed;
+          localStorage.setItem('arcadeMemoryBest', String(memoryBest));
+          memoryBestEl.textContent = `Best: ${memoryBest}`;
+        }
+        memLevel += 1;
+        memShowing = true;
+        memoryStatusEl.textContent = `🎉 Shandar! Level ${passed} clear!`;
+        setTimeout(() => {
+          if (memActive) playMemRound();
+        }, 650);
+      }
+    }
+
+    memoryStartBtn.addEventListener('click', startMemoryGame);
+    buildMemoryGrid();
+
+    // ============================================================
+    // 4. MINI CARD 3 (ADDED): LUCKY SPIN ARCADE
+    // ============================================================
+    const spinWheel = document.getElementById('spinWheel');
+    const spinBtn = document.getElementById('spinBtn');
+    const spinPointsEl = document.getElementById('spinPoints');
+    const spinBestEl = document.getElementById('spinBest');
+    const spinStatusEl = document.getElementById('spinStatus');
+
+    let spinBest = Number(localStorage.getItem('arcadeSpinBest') || 0);
+    spinBestEl.textContent = `Best: ${spinBest}`;
+
+    let spinTotalPoints = 0;
+    let currentWheelDeg = 0;
+    let isSpinning = false;
+    const spinRewards = [50, 100, 150, 200, 250, 300];
+
+    spinBtn.addEventListener('click', () => {
+      if (isSpinning) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+
+      const reward = spinRewards[Math.floor(Math.random() * spinRewards.length)];
+      const extraDeg = 720 + Math.floor(Math.random() * 360);
+      currentWheelDeg += extraDeg;
+      spinWheel.style.transform = `rotate(${currentWheelDeg}deg)`;
+      playTone(460, 0.14, 'triangle', 0.08);
+
+      setTimeout(() => {
+        spinTotalPoints += reward;
+        spinPointsEl.textContent = `Points: ${spinTotalPoints}`;
+        if (spinTotalPoints > spinBest) {
+          spinBest = spinTotalPoints;
+          localStorage.setItem('arcadeSpinBest', String(spinBest));
+          spinBestEl.textContent = `Best: ${spinBest}`;
+        }
+        spinStatusEl.textContent = `🎉 +${reward} Bonus Points mile! Total: ${spinTotalPoints}`;
+        playTone(760, 0.14, 'sine', 0.085);
+        setShareSummary("Lucky Spin Arcade", `${spinTotalPoints} Points`);
+        isSpinning = false;
+        spinBtn.disabled = false;
+      }, 2250);
+    });
+
+    // ============================================================
+    // 5. MINI CARD 4 (ADDED): COLOR MATCH BLITZ
+    // ============================================================
+    const colorWordEl = document.getElementById('colorWord');
+    const colorChoiceBtns = Array.from(document.querySelectorAll('.color-choice-btn'));
+    const colorStartBtn = document.getElementById('colorStartBtn');
+    const colorScoreEl = document.getElementById('colorScore');
+    const colorStreakEl = document.getElementById('colorStreak');
+    const colorBestEl = document.getElementById('colorBest');
+    const colorStatusEl = document.getElementById('colorStatus');
+
+    let colorBest = Number(localStorage.getItem('arcadeColorBest') || 0);
+    colorBestEl.textContent = `Best: ${colorBest}`;
+
+    const COLOR_PALETTE = [
+      { name: "Red", hex: "#ff4d6d" },
+      { name: "Green", hex: "#4ade80" },
+      { name: "Blue", hex: "#38bdf8" },
+      { name: "Gold", hex: "#ffd700" }
+    ];
+
+    let colorScore = 0;
+    let colorStreak = 0;
+    let colorTime = 15;
+    let colorActive = false;
+    let targetInkColor = "Gold";
+    let colorTimer = null;
+
+    function nextColorRound() {
+      const wordObj = COLOR_PALETTE[Math.floor(Math.random() * COLOR_PALETTE.length)];
+      const inkObj = COLOR_PALETTE[Math.floor(Math.random() * COLOR_PALETTE.length)];
+      targetInkColor = inkObj.name;
+      colorWordEl.textContent = wordObj.name.toUpperCase();
+      colorWordEl.style.color = inkObj.hex;
+    }
+
+    function startColorBlitz() {
+      clearInterval(colorTimer);
+      colorScore = 0;
+      colorStreak = 0;
+      colorTime = 15;
+      colorActive = true;
+      colorStartBtn.disabled = true;
+      colorChoiceBtns.forEach((b) => (b.disabled = false));
+
+      colorScoreEl.textContent = "Score: 0";
+      colorStreakEl.textContent = "Streak: 0";
+      colorStatusEl.textContent = `Time: ${colorTime}s — Ink color par tap karein!`;
+      playTone(540, 0.08, 'triangle', 0.075);
+      nextColorRound();
+
+      colorTimer = setInterval(() => {
+        colorTime -= 1;
+        if (colorActive) {
+          colorStatusEl.textContent = `Time: ${colorTime}s — Ink color par tap karein!`;
+        }
+        if (colorTime <= 0) {
+          clearInterval(colorTimer);
+          colorActive = false;
+          colorStartBtn.disabled = false;
+          colorChoiceBtns.forEach((b) => (b.disabled = true));
+          colorWordEl.textContent = "TIME UP!";
+          colorWordEl.style.color = "#ffd700";
+
+          if (colorScore > colorBest) {
+            colorBest = colorScore;
+            localStorage.setItem('arcadeColorBest', String(colorBest));
+            colorBestEl.textContent = `Best: ${colorBest}`;
+          }
+
+          colorStatusEl.textContent = `Final Score: ${colorScore} • Best Streak: ${colorStreak}`;
+          playTone(300, 0.15, 'triangle', 0.08);
+          setShareSummary("Color Match Blitz", `${colorScore} Score`);
+        }
+      }, 1000);
+    }
+
+    colorChoiceBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!colorActive) return;
+        const picked = btn.getAttribute('data-color');
+        if (picked === targetInkColor) {
+          colorStreak += 1;
+          colorScore += 10 + Math.min(colorStreak * 2, 10);
+          colorScoreEl.textContent = `Score: ${colorScore}`;
+          colorStreakEl.textContent = `Streak: ${colorStreak}`;
+          playTone(620 + colorStreak * 25, 0.07, 'sine', 0.075);
+        } else {
+          colorStreak = 0;
+          colorStreakEl.textContent = "Streak: 0";
+          playTone(170, 0.14, 'sawtooth', 0.08);
+        }
+        nextColorRound();
+      });
+    });
+
+    colorStartBtn.addEventListener('click', startColorBlitz);
+
+    // ============================================================
+    // SUBTLE SPARKLE BACKGROUND PARTICLES
+    // ============================================================
+    const canvas = document.getElementById('sparkleCanvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initStars() {
+      stars = Array.from({ length: 28 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.7 + 0.5,
+        speed: Math.random() * 0.32 + 0.12,
+        alpha: Math.random() * 0.55 + 0.25
+      }));
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 220, 120, ${s.alpha})`;
+        ctx.fill();
+        s.y -= s.speed;
+        if (s.y < -5) {
+          s.y = canvas.height + 5;
+          s.x = Math.random() * canvas.width;
+        }
+      }
+      requestAnimationFrame(drawStars);
+    }
+
+    resizeCanvas();
+    initStars();
+    drawStars();
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initStars();
+    });
+  </script>
+</body>
+</html>
