@@ -3,8 +3,8 @@ name: FactZone AI Auto Blog
 on:
   workflow_dispatch:
   schedule:
-    # 08:00 India Standard Time (02:30 UTC), daily
-    - cron: "30 2 * * *"
+    # 08:00 and 19:00 India Standard Time (02:30 and 13:30 UTC)
+    - cron: "30 2,13 * * *"
 
 permissions:
   contents: write
@@ -32,7 +32,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install google-genai firebase-admin pillow requests
 
-      - name: Generate one Hindi article and featured image
+      - name: Generate up to two Hindi articles per India day and featured images
         id: article
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
