@@ -5,8 +5,15 @@
     <link>https://factzone.online/</link>
     <description>FactZone पर विज्ञान, तकनीक, इतिहास और रोचक तथ्यों की जानकारी आसान हिंदी में पढ़ें।</description>
     <language>hi</language>
-    <lastBuildDate>Mon, 28 Dec 2026 07:19:07 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 07:34:55 GMT</lastBuildDate>
     <atom:link href="https://factzone.online/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>आयुष्मान भारत योजना: स्वास्थ्य सेवाओं की डिजिटल और वैज्ञानिक क्रांती</title>
+      <link>https://factzone.online/posts/ayushman-bharat-yojana.html</link>
+      <guid isPermaLink="true">https://factzone.online/posts/ayushman-bharat-yojana.html</guid>
+      <pubDate>Mon, 28 Dec 2026 07:34:30 GMT</pubDate>
+      <description>परिचयआयुष्मान भारत योजना भारत सरकार की एक महत्वाकांक्षी स्वास्थ्य पहल है, जिसे देश के आर्थिक रूप से कमजोर वर्गों को स्वास्थ्य सुरक्षा प्रदान करने के उद्देश्य से शुरू किया गया था। इस योजना का मुख्य लक्ष्य यह सुनिश्चित करना है कि हर नागरिक को समय पर और बिना किसी आर्थिक बोझ के उच्च </description>
+    </item>
     <item>
       <title>पत्तियों का रंग हरा क्यों होता है? जानिए वैज्ञानिक कारण</title>
       <link>https://factzone.online/posts/pattiyon-ka-rang-hara-kyun-hota-hai.html</link>
@@ -69,13 +76,6 @@
       <guid isPermaLink="true">https://factzone.online/posts/why-the-moon-walks-with-us.html</guid>
       <pubDate>Sun, 27 Sep 2026 05:45:42 GMT</pubDate>
       <description>बचपन में कार, बस या ट्रेन से रात का सफर करते समय आपने जरूर देखा होगा—पेड़, बिजली के खंभे और मकान तेजी से पीछे छूटते जाते हैं, लेकिन चांद ऐसा लगता है जैसे वह हमारी गाड़ी के साथ-साथ चल रहा हो। कभी-कभी तो लगता है कि चंदा मामा हमारा पीछा कर रहे हैं!लेकिन चांद वास्तव में हमारा पीछा नह</description>
-    </item>
-    <item>
-      <title>क्या हमारा दिमाग सोते समय भविष्य देख सकता है?</title>
-      <link>https://factzone.online/posts/can-our-brain-see-the-future-while-we-sleep.html</link>
-      <guid isPermaLink="true">https://factzone.online/posts/can-our-brain-see-the-future-while-we-sleep.html</guid>
-      <pubDate>Thu, 24 Sep 2026 07:32:26 GMT</pubDate>
-      <description>कभी ऐसा सपना आया है जिसमें कोई घटना दिखाई दी और कुछ समय बाद वैसी ही घटना सच में हो गई? मान लीजिए सपने में आपने पुराने दोस्त को लाल कार से दुर्घटना का शिकार होते देखा और अगले दिन पता चला कि उसकी लाल कार का छोटा एक्सीडेंट हो गया।ऐसा अनुभव बेहद रहस्यमय लग सकता है। इसे Precognitive D</description>
     </item>
   </channel>
 </rss>

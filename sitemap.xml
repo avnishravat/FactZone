@@ -17,7 +17,7 @@
 
   <url>
     <loc>https://factzone.online/categories/science/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -193,6 +193,13 @@
   <url>
     <loc>https://factzone.online/posts/bijli-kaise-banti-hai.html</loc>
     <lastmod>2026-10-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://factzone.online/posts/ayushman-bharat-yojana.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
