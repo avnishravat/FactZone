@@ -585,7 +585,7 @@ function buildLegacyPostMap(posts) {
   const bySlug = {};
   posts.forEach(post => {
     if (!post.slug) return;
-    const url = \`/posts/\${encodeURIComponent(post.slug)}.html\`;
+    const url = '/posts/' + encodeURIComponent(post.slug) + '.html';
     if (post.id) byId[String(post.id)] = url;
     bySlug[String(post.slug)] = url;
   });
@@ -593,15 +593,15 @@ function buildLegacyPostMap(posts) {
 }
 
 function replaceLegacyArticleLinks(content, posts) {
-  const byId = new Map(posts.filter(p => p.id && p.slug).map(p => [String(p.id), \`/posts/\${encodeURIComponent(p.slug)}.html\`]));
-  const bySlug = new Map(posts.filter(p => p.slug).map(p => [String(p.slug), \`/posts/\${encodeURIComponent(p.slug)}.html\`]));
+  const byId = new Map(posts.filter(p => p.id && p.slug).map(p => [String(p.id), '/posts/' + encodeURIComponent(p.slug) + '.html']));
+  const bySlug = new Map(posts.filter(p => p.slug).map(p => [String(p.slug), '/posts/' + encodeURIComponent(p.slug) + '.html']));
   return content
-    .replace(/(?:https?:\/\/factzone\.online)?\/detail\.html\?id=([^&"'\\s<>]+)/gi, (match, rawId) => {
+    .replace(/(?:https?:\/\/factzone\.online)?\/detail\.html\?id=([^&"'\s<>]+)/gi, (match, rawId) => {
       let id = rawId;
       try { id = decodeURIComponent(rawId); } catch (_) {}
       return byId.get(id) || match;
     })
-    .replace(/(?:https?:\/\/factzone\.online)?\/detail\.html\?slug=([^&"'\\s<>]+)/gi, (match, rawSlug) => {
+    .replace(/(?:https?:\/\/factzone\.online)?\/detail\.html\?slug=([^&"'\s<>]+)/gi, (match, rawSlug) => {
       let slug = rawSlug;
       try { slug = decodeURIComponent(rawSlug); } catch (_) {}
       return bySlug.get(slug) || match;
