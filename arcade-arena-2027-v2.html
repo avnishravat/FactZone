@@ -1611,5 +1611,49 @@
       initStars();
     });
   </script>
+
+<style>
+#fzDailyQuest{width:100%;margin:18px auto;padding:18px;border:1px solid rgba(255,215,0,.28);border-radius:20px;background:rgba(255,255,255,.055);backdrop-filter:blur(14px);color:#fff}
+#fzDailyQuest h2{font-size:19px;color:#ffe18a;margin-bottom:5px}#fzDailyQuest p{font-size:12px;color:#d8cceb;line-height:1.6}
+#fzDailyQuest .quest-list{display:grid;gap:9px;margin:13px 0}
+#fzDailyQuest .quest-row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09);font-size:12px}
+#fzDailyQuest .quest-row strong{color:#ffe18a;white-space:nowrap}
+#fzDailyQuest .quest-bar{height:9px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;margin:10px 0}
+#fzDailyQuest .quest-bar span{display:block;width:0;height:100%;background:linear-gradient(90deg,#00c9a7,#ffe066);transition:width .2s}
+#fzDailyQuest .quest-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#fzDailyQuest .quest-badge{padding:7px 10px;border-radius:999px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);font-size:11px;color:#ffe8a3}
+#fzDailyQuest .quest-badge.locked{opacity:.42;filter:grayscale(1)}
+#fzDailyQuest .quest-small{font-size:10px!important;color:#bfb1d4!important;margin-top:10px}
+</style>
+<section id="fzDailyQuest" aria-labelledby="fzQuestTitle">
+ <h2 id="fzQuestTitle">🏆 Daily Arcade Quest</h2>
+ <p>Aaj ka mission: chaaron games try karein. Progress isi device par save hoti hai.</p>
+ <div class="quest-list">
+  <div class="quest-row"><span>💣 Safe Tile — ek round start karein</span><strong id="qSafe">0/1</strong></div>
+  <div class="quest-row"><span>⚡ Reflex Tap — ek challenge start karein</span><strong id="qReflex">0/1</strong></div>
+  <div class="quest-row"><span>🧠 Memory — sequence start karein</span><strong id="qMemory">0/1</strong></div>
+  <div class="quest-row"><span>🎨 Color Blitz — ek round start karein</span><strong id="qColor">0/1</strong></div>
+ </div>
+ <div class="quest-bar"><span id="qProgress"></span></div>
+ <p id="qSummary" aria-live="polite">0/4 missions complete</p>
+ <div class="quest-badges" aria-label="Arcade achievements">
+  <span class="quest-badge" id="qFirst">🔓 First Play</span>
+  <span class="quest-badge locked" id="qAll">🔒 All-Rounder</span>
+  <span class="quest-badge locked" id="qRepeat">🔒 Regular Player</span>
+ </div>
+ <p class="quest-small">Best scores aur quest progress sirf aapke browser mein rehte hain; ye public leaderboard nahi hai. Kal naya daily quest shuru hoga.</p>
+</section>
+<script>
+(function(){
+ const today=new Date(),dayKey=today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today.getDate(),key="fzArcadeQuest_"+dayKey;
+ let state={safe:0,reflex:0,memory:0,color:0,plays:0};
+ try{state=Object.assign(state,JSON.parse(localStorage.getItem(key)||"{}"))}catch(e){}
+ const ids={safe:"qSafe",reflex:"qReflex",memory:"qMemory",color:"qColor"};
+ function paint(){let done=0;Object.keys(ids).forEach(k=>{const v=state[k]?1:0;document.getElementById(ids[k]).textContent=v+"/1";done+=v});document.getElementById("qProgress").style.width=(done/4*100)+"%";document.getElementById("qSummary").textContent=done===4?"🎉 Daily quest complete! Aaj aap All-Rounder hain.":done+"/4 missions complete";document.getElementById("qFirst").classList.toggle("locked",state.plays<1);document.getElementById("qAll").classList.toggle("locked",done<4);document.getElementById("qRepeat").classList.toggle("locked",state.plays<5);try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+ function mark(k){if(!state[k]){state[k]=1;state.plays=(state.plays||0)+1;paint()}}
+ [["safeStartBtn","safe"],["reflexStartBtn","reflex"],["memoryStartBtn","memory"],["colorStartBtn","color"]].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.addEventListener("click",()=>mark(k))});
+ paint();
+})();
+</script>
 </body>
 </html>
