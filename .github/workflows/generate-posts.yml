@@ -95,6 +95,13 @@ jobs:
           python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')" \
             || { echo "::error::sitemap.xml is not well-formed XML"; exit 1; }
 
+          if [ ! -f legacy-post-map.json ]; then
+            echo "::error::legacy-post-map.json is missing"
+            exit 1
+          fi
+          python3 -c "import json; data=json.load(open('legacy-post-map.json')); assert isinstance(data.get('byId'), dict)" \
+            || { echo "::error::legacy-post-map.json is invalid"; exit 1; }
+
           if [ ! -f feed.xml ]; then
             echo "::error::feed.xml is missing"
             exit 1
@@ -127,7 +134,7 @@ jobs:
             git reset --hard origin/main
 
             node scripts/generate-static.js
-            git add posts/ categories/ assets/ sitemap.xml feed.xml index.html
+            git add posts/ categories/ assets/ sitemap.xml feed.xml legacy-post-map.json index.html
 
             if git diff --cached --quiet; then
               echo "No changes to commit."
