@@ -1627,15 +1627,16 @@
 </style>
 <section id="fzDailyQuest" aria-labelledby="fzQuestTitle">
  <h2 id="fzQuestTitle">🏆 Daily Arcade Quest</h2>
- <p>Aaj ka mission: chaaron games try karein. Progress isi device par save hoti hai.</p>
+ <p>Aaj ka mission: paanchon games try karein. Progress isi device par save hoti hai.</p>
  <div class="quest-list">
   <div class="quest-row"><span>💣 Safe Tile — ek round start karein</span><strong id="qSafe">0/1</strong></div>
   <div class="quest-row"><span>⚡ Reflex Tap — ek challenge start karein</span><strong id="qReflex">0/1</strong></div>
   <div class="quest-row"><span>🧠 Memory — sequence start karein</span><strong id="qMemory">0/1</strong></div>
   <div class="quest-row"><span>🎨 Color Blitz — ek round start karein</span><strong id="qColor">0/1</strong></div>
+  <div class="quest-row"><span>🎡 Lucky Spin — wheel ghumayein</span><strong id="qSpin">0/1</strong></div>
  </div>
  <div class="quest-bar"><span id="qProgress"></span></div>
- <p id="qSummary" aria-live="polite">0/4 missions complete</p>
+ <p id="qSummary" aria-live="polite">0/5 missions complete</p>
  <div class="quest-badges" aria-label="Arcade achievements">
   <span class="quest-badge" id="qFirst">🔓 First Play</span>
   <span class="quest-badge locked" id="qAll">🔒 All-Rounder</span>
@@ -1648,10 +1649,10 @@
  const today=new Date(),dayKey=today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today.getDate(),key="fzArcadeQuest_"+dayKey;
  let state={safe:0,reflex:0,memory:0,color:0,plays:0};
  try{state=Object.assign(state,JSON.parse(localStorage.getItem(key)||"{}"))}catch(e){}
- const ids={safe:"qSafe",reflex:"qReflex",memory:"qMemory",color:"qColor"};
- function paint(){let done=0;Object.keys(ids).forEach(k=>{const v=state[k]?1:0;document.getElementById(ids[k]).textContent=v+"/1";done+=v});document.getElementById("qProgress").style.width=(done/4*100)+"%";document.getElementById("qSummary").textContent=done===4?"🎉 Daily quest complete! Aaj aap All-Rounder hain.":done+"/4 missions complete";document.getElementById("qFirst").classList.toggle("locked",state.plays<1);document.getElementById("qAll").classList.toggle("locked",done<4);document.getElementById("qRepeat").classList.toggle("locked",state.plays<5);try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+ const ids={safe:"qSafe",reflex:"qReflex",memory:"qMemory",color:"qColor",spin:"qSpin"};
+ function paint(){let done=0;Object.keys(ids).forEach(k=>{const v=state[k]?1:0;document.getElementById(ids[k]).textContent=v+"/1";done+=v});document.getElementById("qProgress").style.width=(done/5*100)+"%";document.getElementById("qSummary").textContent=done===4?"🎉 Daily quest complete! Aaj aap All-Rounder hain.":done+"/4 missions complete";document.getElementById("qFirst").classList.toggle("locked",state.plays<1);document.getElementById("qAll").classList.toggle("locked",done<4);document.getElementById("qRepeat").classList.toggle("locked",state.plays<5);try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
  function mark(k){if(!state[k]){state[k]=1;state.plays=(state.plays||0)+1;paint()}}
- [["safeStartBtn","safe"],["reflexStartBtn","reflex"],["memoryStartBtn","memory"],["colorStartBtn","color"]].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.addEventListener("click",()=>mark(k))});
+ [["safeStartBtn","safe"],["reflexStartBtn","reflex"],["memoryStartBtn","memory"],["colorStartBtn","color"],["spinBtn","spin"]].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.addEventListener("click",()=>mark(k))});
  paint();
 })();
 </script>
