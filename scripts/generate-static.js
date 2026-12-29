@@ -696,7 +696,8 @@ async function main() {
   // 5. RSS feed (latest 10 posts; regenerated whenever static posts are generated)
   const rssXml = buildRss(usablePosts);
   writeIfChanged(path.join(ROOT, 'feed.xml'), rssXml);
-  const populatedCategories = Object.keys(categoryLastmods).length;\n  console.log(`sitemap.xml checked: ${usablePosts.length + populatedCategories + 2} URLs.`);
+  const populatedCategories = Object.keys(categoryLastmods).length;
+  console.log(`sitemap.xml checked: ${usablePosts.length + populatedCategories + 2} URLs.`);
 
   console.log('\nDone.');
 }
