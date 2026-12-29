@@ -45,6 +45,14 @@ const CATEGORY_LABELS = {
 };
 const CATEGORY_ORDER = ['science', 'history', 'tech', 'mystery', 'viral'];
 
+const CATEGORY_SEO = {
+  science: { title: 'विज्ञान के रोचक तथ्य और सवालों के जवाब | FactZone', description: 'विज्ञान से जुड़े सवालों के आसान हिंदी जवाब पढ़ें। जानें प्रकृति, मानव शरीर, अंतरिक्ष और रोजमर्रा की चीजों के पीछे का वैज्ञानिक कारण।', intro: 'प्रकृति, मानव शरीर, अंतरिक्ष और रोजमर्रा की घटनाओं के पीछे छिपे वैज्ञानिक कारणों को आसान हिंदी में समझें।' },
+  tech: { title: 'टेक्नोलॉजी और AI की जानकारी हिंदी में | FactZone', description: 'टेक्नोलॉजी, आर्टिफिशियल इंटेलिजेंस, मोबाइल, इंटरनेट और डिजिटल दुनिया से जुड़ी उपयोगी जानकारी आसान हिंदी में पढ़ें।', intro: 'AI, मोबाइल, इंटरनेट, साइबर सुरक्षा और तेजी से बदलती डिजिटल तकनीक से जुड़ी जानकारी और व्याख्याएँ पढ़ें।' },
+  history: { title: 'इतिहास की रोचक घटनाएँ और तथ्य | FactZone', description: 'भारत और दुनिया के इतिहास से जुड़ी महत्वपूर्ण घटनाएँ, सभ्यताएँ और कम-जाने-पहचाने तथ्य सरल हिंदी में जानें।', intro: 'भारत और दुनिया की सभ्यताओं, ऐतिहासिक घटनाओं और अतीत को समझने वाली कहानियों के बारे में पढ़ें।' },
+  mystery: { title: 'रहस्य और अनसुलझे सवालों के तथ्य | FactZone', description: 'दुनिया के रहस्यमयी स्थानों, अनसुलझे सवालों और चर्चित घटनाओं के पीछे उपलब्ध तथ्यों को हिंदी में जानें।', intro: 'रहस्यमयी स्थानों और अनसुलझे सवालों को सनसनी से नहीं, उपलब्ध तथ्यों और प्रमाणों के आधार पर समझें।' },
+  viral: { title: 'रोचक तथ्य और हैरान करने वाली जानकारियाँ | FactZone', description: 'दुनिया, प्रकृति, विज्ञान और रोजमर्रा की जिंदगी से जुड़े रोचक तथ्य और हैरान करने वाली जानकारियाँ हिंदी में पढ़ें।', intro: 'दुनिया और रोजमर्रा की जिंदगी से जुड़े ऐसे रोचक तथ्य जानें जिनके पीछे वास्तविक जानकारी और तर्क मौजूद हैं।' }
+};
+
 // Normalize legacy/admin category labels so every post lands on the correct static category page.
 function normalizeCategory(value) {
   const raw = String(value == null ? '' : value).trim().toLowerCase();
@@ -460,6 +468,11 @@ function renderArticle(post, allPosts, articleTpl) {
 
 function renderCategoryPage(category, posts, categoryTpl) {
   const label = CATEGORY_LABELS[category] || category;
+  const seo = CATEGORY_SEO[category] || {
+    title: label + ' से जुड़े रोचक लेख | FactZone',
+    description: label + ' से जुड़े लेख और उपयोगी जानकारी आसान हिंदी में पढ़ें।',
+    intro: label + ' से जुड़े लेख और जानकारी पढ़ें।'
+  };
   const canonicalUrl = `${SITE_URL}/categories/${category}/`;
   const sorted = posts.slice().sort((a, b) => (toSafeDate(b.createdAt) || 0) - (toSafeDate(a.createdAt) || 0));
 
@@ -477,7 +490,7 @@ function renderCategoryPage(category, posts, categoryTpl) {
         ${dateStr ? `<div class="date">${escapeHtml(dateStr)}</div>` : ''}
       </div>
     </a>`;
-  }).join('\n');
+  }).join('\\n');
 
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
@@ -486,8 +499,8 @@ function renderCategoryPage(category, posts, categoryTpl) {
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
         { '@type': 'ListItem', position: 2, name: label, item: canonicalUrl }
       ] },
-      { '@type': 'CollectionPage', '@id': canonicalUrl, url: canonicalUrl, name: `${label} Facts & Articles`,
-        description: `${sorted.length} ${label} articles on FactZone.`, inLanguage: 'hi',
+      { '@type': 'CollectionPage', '@id': canonicalUrl, url: canonicalUrl, name: seo.title,
+        description: seo.description, inLanguage: 'hi', numberOfItems: sorted.length,
         breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
         isPartOf: { '@id': `${SITE_URL}/#website` } }
     ]
@@ -495,18 +508,20 @@ function renderCategoryPage(category, posts, categoryTpl) {
 
   const html = fillTemplate(categoryTpl, {
     CATEGORY_LABEL: escapeHtml(label),
-    META_DESCRIPTION: escapeHtml(`Read ${sorted.length} verified ${label} facts and articles on FactZone.`),
+    SEO_TITLE: escapeHtml(seo.title),
+    META_DESCRIPTION: escapeHtml(seo.description),
+    CATEGORY_INTRO: escapeHtml(seo.intro),
+    ROBOTS: sorted.length ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' : 'noindex,follow',
     CANONICAL_URL: canonicalUrl,
     JSONLD: jsonLd,
     POST_COUNT: String(sorted.length),
-    POST_CARDS_HTML: cards || '    <p class="empty">No articles in this category yet.</p>'
+    POST_CARDS_HTML: cards || '    <p class="empty">अभी इस श्रेणी में कोई लेख प्रकाशित नहीं है।</p>'
   });
 
   const latest = sorted[0];
-  const lastmodDate = latest ? toSafeDate(latest.createdAt) : null;
+  const lastmodDate = latest ? (toSafeDate(latest.updatedAt) || toSafeDate(latest.createdAt)) : null;
   return { html, canonicalUrl, lastmod: lastmodDate ? lastmodDate.toISOString().slice(0, 10) : null };
 }
-
 // ---------------------------------------------------------------------------
 // Homepage crawlable-links injection (index.html, between the SSG markers only)
 // ---------------------------------------------------------------------------
@@ -553,18 +568,16 @@ function updateHomepageLinks(posts) {
 // Sitemap
 // ---------------------------------------------------------------------------
 function buildSitemap(posts, categoryLastmods) {
-  const today = new Date().toISOString().slice(0, 10);
   const entries = [];
+  entries.push({ loc: `${SITE_URL}/` });
+  entries.push({ loc: `${SITE_URL}/tools.html` });
 
-  entries.push({ loc: `${SITE_URL}/`, lastmod: today, changefreq: 'daily', priority: '1.0' });
-  entries.push({ loc: `${SITE_URL}/tools.html`, lastmod: today, changefreq: 'weekly', priority: '0.9' });
-
+  // Empty category pages are generated as noindex and are intentionally omitted.
   CATEGORY_ORDER.forEach(cat => {
+    if (!categoryLastmods[cat]) return;
     entries.push({
       loc: `${SITE_URL}/categories/${cat}/`,
-      lastmod: categoryLastmods[cat] || today,
-      changefreq: 'daily',
-      priority: '0.7'
+      lastmod: categoryLastmods[cat]
     });
   });
 
@@ -573,20 +586,18 @@ function buildSitemap(posts, categoryLastmods) {
     const d = toSafeDate(p.updatedAt) || toSafeDate(p.createdAt);
     entries.push({
       loc: `${SITE_URL}/posts/${encodeURIComponent(p.slug)}.html`,
-      lastmod: d ? d.toISOString().slice(0, 10) : null,
-      changefreq: 'monthly',
-      priority: '0.6'
+      lastmod: d ? d.toISOString().slice(0, 10) : null
     });
   });
 
   const body = entries.map(e => {
     const lines = [`  <url>`, `    <loc>${e.loc}</loc>`];
     if (e.lastmod) lines.push(`    <lastmod>${e.lastmod}</lastmod>`);
-    lines.push(`    <changefreq>${e.changefreq}</changefreq>`, `    <priority>${e.priority}</priority>`, `  </url>`);
-    return lines.join('\n');
-  }).join('\n\n');
+    lines.push(`  </url>`);
+    return lines.join('\\n');
+  }).join('\\n\\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n${body}\n\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n\\n${body}\\n\\n</urlset>\\n`;
 }
 
 // ---------------------------------------------------------------------------
@@ -685,7 +696,7 @@ async function main() {
   // 5. RSS feed (latest 10 posts; regenerated whenever static posts are generated)
   const rssXml = buildRss(usablePosts);
   writeIfChanged(path.join(ROOT, 'feed.xml'), rssXml);
-  console.log(`sitemap.xml checked: ${usablePosts.length + CATEGORY_ORDER.length + 2} URLs.`);
+  const populatedCategories = Object.keys(categoryLastmods).length;\n  console.log(`sitemap.xml checked: ${usablePosts.length + populatedCategories + 2} URLs.`);
 
   console.log('\nDone.');
 }
