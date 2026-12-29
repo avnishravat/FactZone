@@ -421,7 +421,7 @@ function renderArticle(post, allPosts, articleTpl) {
   const canonicalUrl = `${SITE_URL}/posts/${encodeURIComponent(post.slug)}.html`;
 
   const title = escapeHtml(titleRaw);
-  const content = sanitizeContent(contentRaw);
+  const content = replaceLegacyArticleLinks(sanitizeContent(contentRaw), allPosts);
   const minsRead = readingTime(cleanText);
   const author = 'Awaneesh';
 
@@ -579,6 +579,35 @@ function updateHomepageLinks(posts) {
 // ---------------------------------------------------------------------------
 // Sitemap
 // ---------------------------------------------------------------------------
+
+function buildLegacyPostMap(posts) {
+  const byId = {};
+  const bySlug = {};
+  posts.forEach(post => {
+    if (!post.slug) return;
+    const url = '/posts/' + encodeURIComponent(post.slug) + '.html';
+    if (post.id) byId[String(post.id)] = url;
+    bySlug[String(post.slug)] = url;
+  });
+  return JSON.stringify({ version: 1, byId, bySlug }, null, 2) + '\n';
+}
+
+function replaceLegacyArticleLinks(content, posts) {
+  const byId = new Map(posts.filter(p => p.id && p.slug).map(p => [String(p.id), '/posts/' + encodeURIComponent(p.slug) + '.html']));
+  const bySlug = new Map(posts.filter(p => p.slug).map(p => [String(p.slug), '/posts/' + encodeURIComponent(p.slug) + '.html']));
+  return content
+    .replace(/(?:https?:\/\/factzone\.online)?\/detail\.html\?id=([^&"'\s<>]+)/gi, (match, rawId) => {
+      let id = rawId;
+      try { id = decodeURIComponent(rawId); } catch (_) {}
+      return byId.get(id) || match;
+    })
+    .replace(/(?:https?:\/\/factzone\.online)?\/detail\.html\?slug=([^&"'\s<>]+)/gi, (match, rawSlug) => {
+      let slug = rawSlug;
+      try { slug = decodeURIComponent(rawSlug); } catch (_) {}
+      return bySlug.get(slug) || match;
+    });
+}
+
 function buildSitemap(posts, categoryLastmods) {
   const entries = [];
   entries.push({ loc: `${SITE_URL}/` });
@@ -701,11 +730,15 @@ async function main() {
   // 3. Homepage crawlable links
   updateHomepageLinks(usablePosts);
 
-  // 4. Sitemap
+  // 4. Build a lookup for legacy Firebase document-ID URLs.
+  const legacyMap = buildLegacyPostMap(usablePosts);
+  writeIfChanged(path.join(ROOT, 'legacy-post-map.json'), legacyMap);
+
+  // 5. Sitemap
   const sitemapXml = buildSitemap(usablePosts, categoryLastmods);
   writeIfChanged(path.join(ROOT, 'sitemap.xml'), sitemapXml);
 
-  // 5. RSS feed (latest 10 posts; regenerated whenever static posts are generated)
+  // 6. RSS feed (latest 10 posts; regenerated whenever static posts are generated)
   const rssXml = buildRss(usablePosts);
   writeIfChanged(path.join(ROOT, 'feed.xml'), rssXml);
   const populatedCategories = Object.keys(categoryLastmods).length;

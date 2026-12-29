@@ -6,11 +6,8 @@
 
   <title>FactZone - Verified Educational & Science Facts</title>
   <meta name="description" content="Read this verified fact and educational article on FactZone Official.">
-  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#111827">
-  <link rel="canonical" id="meta-canonical" href="https://factzone.online/detail.html">
-  <link rel="alternate" hreflang="hi" href="https://factzone.online/detail.html">
-  <link rel="alternate" hreflang="x-default" href="https://factzone.online/detail.html">
   <link rel="sitemap" type="application/xml" href="https://factzone.online/sitemap.xml">
 
   <script>
@@ -29,7 +26,7 @@
   <meta property="og:title"       content="FactZone Article">
   <meta property="og:description" content="Read this verified fact and educational article on FactZone Official.">
   <meta property="og:image"       content="https://factzone.online/logo.png">
-  <meta property="og:url"         id="meta-og-url" content="https://factzone.online/detail.html">
+  <meta property="og:url"         content="https://factzone.online/">
   <meta property="article:published_time" id="meta-published" content="">
   <meta property="article:modified_time"  id="meta-modified"  content="">
   <meta property="article:author" content="Awaneesh">
@@ -371,6 +368,25 @@
   if (slugParam) {
     location.replace("/posts/" + encodeURIComponent(slugParam) + ".html");
     return;
+  }
+
+  /* Resolve old detail.html?id=... URLs using the ID-to-static-URL map
+     produced by the static generator. The old renderer remains as fallback. */
+  if (idParam) {
+    fetch("/legacy-post-map.json", { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Legacy URL map unavailable");
+        return response.json();
+      })
+      .then(function (map) {
+        var target = map && map.byId && map.byId[idParam];
+        if (target && target.indexOf("/posts/") === 0 && target.slice(-5) === ".html") {
+          location.replace(target);
+        }
+      })
+      .catch(function () {
+        /* Preserve legacy rendering if an ID has no generated mapping. */
+      });
   }
 
   function $(q) { return document.getElementById(q); }
