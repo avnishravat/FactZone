@@ -490,7 +490,7 @@ function renderCategoryPage(category, posts, categoryTpl) {
         ${dateStr ? `<div class="date">${escapeHtml(dateStr)}</div>` : ''}
       </div>
     </a>`;
-  }).join('\\n');
+  }).join('\n');
 
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
@@ -594,10 +594,10 @@ function buildSitemap(posts, categoryLastmods) {
     const lines = [`  <url>`, `    <loc>${e.loc}</loc>`];
     if (e.lastmod) lines.push(`    <lastmod>${e.lastmod}</lastmod>`);
     lines.push(`  </url>`);
-    return lines.join('\\n');
-  }).join('\\n\\n');
+    return lines.join('\n');
+  }).join('\n\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n\\n${body}\\n\\n</urlset>\\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n${body}\n\n</urlset>\n`;
 }
 
 // ---------------------------------------------------------------------------
