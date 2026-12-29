@@ -404,7 +404,7 @@ function renderArticle(post, allPosts, articleTpl) {
   const firstParagraph = firstParagraphMatch ? stripHtml(firstParagraphMatch[1]) : descRaw;
   const descriptionSource = String(post.desc || post.description || post.excerpt || firstParagraph).replace(/\s+/g, ' ').trim();
   const desc = descriptionSource.length > 160
-    ? descriptionSource.slice(0, 157).replace(/\\s+\\S*$/, '') + '...'
+    ? descriptionSource.slice(0, 157).replace(/\s+\S*$/, '') + '...'
     : descriptionSource;
 
   const createdDate = toSafeDate(post.createdAt);
