@@ -396,13 +396,13 @@ function renderArticle(post, allPosts, articleTpl) {
   const titleRaw = post.title || 'FactZone Educational Article';
   const contentRaw = post.content || '';
   const imageRaw = post.image || '/logo.png';
-  const image = /^https?:\\/\\//i.test(imageRaw)
+  const image = /^https?:\/\//i.test(imageRaw)
     ? imageRaw
     : SITE_URL + (String(imageRaw).startsWith('/') ? '' : '/') + imageRaw;
   const descRaw = stripHtml(contentRaw);
-  const firstParagraphMatch = contentRaw.match(/<p\\b[^>]*>([\\s\\S]*?)<\\/p>/i);
+  const firstParagraphMatch = contentRaw.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
   const firstParagraph = firstParagraphMatch ? stripHtml(firstParagraphMatch[1]) : descRaw;
-  const descriptionSource = String(post.desc || post.description || post.excerpt || firstParagraph).replace(/\\s+/g, ' ').trim();
+  const descriptionSource = String(post.desc || post.description || post.excerpt || firstParagraph).replace(/\s+/g, ' ').trim();
   const desc = descriptionSource.length > 160
     ? descriptionSource.slice(0, 157).replace(/\\s+\\S*$/, '') + '...'
     : descriptionSource;
@@ -487,7 +487,7 @@ function renderCategoryPage(category, posts, categoryTpl) {
   const cards = sorted.map(p => {
     const img = escapeHtml(p.image || '/logo.png');
     const ttl = escapeHtml(p.title || 'Untitled');
-    const cardText = String(p.desc || p.description || p.excerpt || stripHtml(p.content || '')).replace(/\\s+/g, ' ').trim();
+    const cardText = String(p.desc || p.description || p.excerpt || stripHtml(p.content || '')).replace(/\s+/g, ' ').trim();
     const desc = escapeHtml(cardText.substring(0, 140));
     const d = toSafeDate(p.createdAt);
     const dateStr = d ? formatDate(d.toISOString()) : '';
