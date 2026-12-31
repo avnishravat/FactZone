@@ -77,7 +77,7 @@ for (const file of htmlFiles) {
   const exemptVerification = /^(google[0-9a-z]+\.html|pinterest-[^/]+\.html)$/i.test(file);
   if (!title && !isNoindex && !exemptVerification) add('HIGH', file, 'Missing or empty <title>.');
   if (!description && !isNoindex && !exemptVerification) add('MEDIUM', file, 'Missing meta description.');
-  if (!isNoindex && !canonical) add('HIGH', file, 'Indexable page has no canonical URL.');
+  if (!isNoindex && !exemptVerification && !canonical) add('HIGH', file, 'Indexable page has no canonical URL.');
   if (file.startsWith('posts/') && canonical) {
     try {
       const canonicalUrl = new URL(canonical);
@@ -89,21 +89,21 @@ for (const file of htmlFiles) {
       add('HIGH', file, 'Article canonical is not a valid absolute URL: ' + canonical);
     }
   }
-  if (!isNoindex && !robots) add('MEDIUM', file, 'Indexable page has no explicit meta robots.');
-  if (!lang) add('LOW', file, 'Missing html lang attribute.');
+  if (!isNoindex && !exemptVerification && !robots) add('MEDIUM', file, 'Indexable page has no explicit meta robots.');
+  if (!lang && !exemptVerification) add('LOW', file, 'Missing html lang attribute.');
   if (!/<meta\b[^>]*charset=["']?utf-8/i.test(head)) add('LOW', file, 'Missing UTF-8 charset declaration.');
   if (!/<meta\b[^>]*name=["']viewport["']/i.test(head)) add('MEDIUM', file, 'Missing mobile viewport.');
   const staticH1Count = (staticSource.match(/<h1\b/gi) || []).length;
   if (!isNoindex && !exemptVerification && staticH1Count !== 1) add('MEDIUM', file, 'Expected exactly one H1; found ' + staticH1Count + '.');
-  if (!isNoindex && !/max-image-preview\s*:\s*large/i.test(robots)) add('MEDIUM', file, 'Indexable page does not opt into large image previews.');
-  if (!isNoindex && !/property=["']og:image["']/i.test(head)) add('MEDIUM', file, 'Missing og:image.');
-  if (!isNoindex && !/name=["']twitter:card["'][^>]*content=["']summary_large_image["']/i.test(head)) add('LOW', file, 'Twitter card is not summary_large_image.');
-  if (!isNoindex && title) {
+  if (!isNoindex && !exemptVerification && !/max-image-preview\s*:\s*large/i.test(robots)) add('MEDIUM', file, 'Indexable page does not opt into large image previews.');
+  if (!isNoindex && !exemptVerification && !/property=["']og:image["']/i.test(head)) add('MEDIUM', file, 'Missing og:image.');
+  if (!isNoindex && !exemptVerification && !/name=["']twitter:card["'][^>]*content=["']summary_large_image["']/i.test(head)) add('LOW', file, 'Twitter card is not summary_large_image.');
+  if (!isNoindex && !exemptVerification && title) {
     const key = title.toLowerCase().replace(/\s+/g, ' ');
     if (!titleMap.has(key)) titleMap.set(key, []);
     titleMap.get(key).push(file);
   }
-  if (!isNoindex && description) {
+  if (!isNoindex && !exemptVerification && description) {
     const key = description.toLowerCase().replace(/\s+/g, ' ');
     if (!descMap.has(key)) descMap.set(key, []);
     descMap.get(key).push(file);
