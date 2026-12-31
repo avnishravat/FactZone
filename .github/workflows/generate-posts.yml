@@ -53,6 +53,9 @@ jobs:
           INDEXING_KEY: ${{ secrets.INDEXING_KEY }}
         run: node scripts/generate-static.js
 
+      - name: Run repository-wide SEO audit (report only)
+        run: node scripts/seo-audit.js
+
       - name: Validate generated output
         run: |
           set -e
