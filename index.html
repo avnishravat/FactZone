@@ -946,12 +946,11 @@
         (postTitle.includes("पृथ्वी का अंत") ? "assets/पृथ्वी-का-अंत-वैज्ञानिकों-के-अनुसार-हमारी-धरती-का-अंत-कैसे-हो-सकता-है.webp" : "");
       const imageUrl     = localCover || ((post.image && String(post.image).trim() !== "") ? String(post.image).trim() : SVG_FALLBACK);
       const safeImage    = escapeHtml(imageUrl);
-      const safeId       = encodeURIComponent(post.id);
-      const safeSlug     = post.slug ? encodeURIComponent(post.slug) : '';
+      const safeSlug     = postSlug ? encodeURIComponent(postSlug) : '';
       const safeCategory = escapeHtml(post.category || '');
-      // Real posts always carry a slug (auto-backfilled by the static generator); the
-      // ?id= form only remains as a defensive fallback and should not normally be hit.
-      const href = safeSlug ? `posts/${safeSlug}.html` : `detail.html?id=${safeId}`;
+      // Only link to canonical static article URLs. Posts without a slug are omitted.
+      if (!safeSlug) return '';
+      const href = `/posts/${safeSlug}.html`;
 
       // Performance: the first 4 cards (the newest posts, at the top of the page) load eagerly;
       // everything below the fold lazy-loads.
