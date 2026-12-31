@@ -51,6 +51,76 @@ const LEGACY_POST_REDIRECTS = {
   'how-website-opens-on-internet': 'how-website-opens-on-internet-in-hindi'
 };
 
+// Verified editorial replacement for this article. Kept in the generator so a
+// future Firestore rebuild does not restore the older inaccurate explanation.
+const ARTICLE_CONTENT_OVERRIDES = {
+  'how-website-opens-on-internet-in-hindi': `
+<p>जब आप ब्राउज़र में किसी वेबसाइट का पता लिखकर Enter दबाते हैं, तो स्क्रीन पर पेज दिखने से पहले कई तकनीकी प्रक्रियाएँ होती हैं। ब्राउज़र को वेबसाइट के सर्वर तक पहुँचना, सही संसाधन माँगना और मिले हुए HTML, CSS तथा JavaScript को समझकर पेज बनाना होता है। यह काम अक्सर कुछ सेकंड से भी कम समय में पूरा हो जाता है।</p>
+<p>इस लेख में समझिए कि डोमेन नाम, DNS, IP address, वेब सर्वर, HTTPS और ब्राउज़र रेंडरिंग मिलकर वेबसाइट कैसे खोलते हैं।</p>
+
+<h2>1. URL लिखने के बाद ब्राउज़र सबसे पहले क्या करता है?</h2>
+<p>आप जब <strong>https://example.com/about</strong> जैसा URL खोलते हैं, तो ब्राउज़र उसके अलग-अलग हिस्सों को समझता है। यहाँ https प्रोटोकॉल है, example.com डोमेन नाम है और /about उस वेबसाइट पर माँगा गया पाथ है। इसके बाद ब्राउज़र यह जाँचता है कि इस डोमेन का नेटवर्क पता पहले से cache में उपलब्ध है या नहीं।</p>
+<p>ब्राउज़र और ऑपरेटिंग सिस्टम कुछ DNS जानकारी अस्थायी रूप से cache कर सकते हैं। इसलिए हर बार वेबसाइट खोलने पर DNS से नया सवाल पूछना जरूरी नहीं होता।</p>
+
+<h2>2. Domain name और IP address का क्या काम है?</h2>
+<p>Domain name वेबसाइट का याद रखने योग्य नाम होता है, जैसे example.com। इंटरनेट पर नेटवर्क एक-दूसरे तक पहुँचने के लिए IP address का उपयोग करते हैं। DNS डोमेन नाम को उससे जुड़े IP address या अन्य DNS रिकॉर्ड से जोड़ने में मदद करता है।</p>
+<p>यह समझना जरूरी है कि हर डिवाइस या हर वेबसाइट का हमेशा एक अलग, स्थायी public IP address हो—ऐसा नहीं है। एक वेबसाइट के कई IP address हो सकते हैं, कई वेबसाइटें shared hosting या reverse proxy के कारण एक ही IP address साझा कर सकती हैं, और घर के कई डिवाइस router के जरिए एक public IP साझा कर सकते हैं।</p>
+<p><strong>उदाहरण:</strong> 192.168.1.1 आमतौर पर local network में इस्तेमाल होने वाला private IPv4 address है। यह किसी वेबसाइट के public server address का सामान्य उदाहरण नहीं है।</p>
+
+<h2>3. DNS कैसे वेबसाइट का पता खोजता है?</h2>
+<p>DNS यानी Domain Name System इंटरनेट की नाम-पता प्रणाली है। जब ब्राउज़र को किसी डोमेन का IP पता चाहिए और वह जानकारी cache में नहीं मिलती, तो डिवाइस का DNS resolver से संपर्क होता है। Resolver अपने cache में जवाब खोज सकता है; जरूरत पड़ने पर वह DNS hierarchy में authoritative जानकारी तक पहुँचता है।</p>
+<p>DNS से A रिकॉर्ड के जरिए IPv4 address और AAAA रिकॉर्ड के जरिए IPv6 address मिल सकता है। कुछ सेवाओं में CNAME जैसे दूसरे रिकॉर्ड भी उपयोग होते हैं। DNS का जवाब मिलने के बाद ब्राउज़र संबंधित सर्वर से connection बनाने की कोशिश करता है।</p>
+
+<h2>4. Browser और web server के बीच connection कैसे बनता है?</h2>
+<p>IP address मिलने के बाद ब्राउज़र सर्वर से network connection बनाता है। HTTP/1.1 और HTTP/2 आमतौर पर TCP का उपयोग करते हैं। HTTPS में TLS handshake भी होता है, जिससे encrypted connection स्थापित होता है और ब्राउज़र सर्वर के certificate की जाँच कर सकता है। HTTP/3 में HTTP, QUIC के ऊपर चलता है; QUIC UDP पर आधारित है। इसलिए हर वेबसाइट connection का तरीका एक जैसा नहीं होता।</p>
+<p>Connection तैयार होने पर ब्राउज़र HTTP request भेजता है। Request में method (जैसे GET), path, headers और जरूरत के अनुसार अन्य जानकारी हो सकती है। Server जवाब में status code, headers और content भेजता है। उदाहरण के लिए 200 का अर्थ आमतौर पर सफल response है, जबकि 404 का अर्थ माँगा गया resource नहीं मिला।</p>
+
+<h2>5. HTTPS वेबसाइट को कैसे सुरक्षित करता है?</h2>
+<p>HTTPS, HTTP को TLS सुरक्षा के साथ इस्तेमाल करता है। यह ब्राउज़र और वेबसाइट के बीच भेजे जा रहे डेटा को transit के दौरान encrypt करने में मदद करता है और certificate के जरिए सर्वर की पहचान जाँचने की सुविधा देता है। इससे नेटवर्क पर कोई तीसरा व्यक्ति सामान्य रूप से भेजे जा रहे डेटा को आसानी से पढ़ या बदल नहीं सकता।</p>
+<p>लेकिन HTTPS का मतलब यह नहीं कि वेबसाइट पूरी तरह सुरक्षित या भरोसेमंद है। यह phishing, नकली वेबसाइट, malware, कमजोर password या वेबसाइट के अपने server में मौजूद सुरक्षा खामियों से अपने-आप रक्षा नहीं करता। इसलिए URL और वेबसाइट की विश्वसनीयता जाँचना भी जरूरी है।</p>
+
+<h2>6. HTML, CSS और JavaScript से पेज कैसे दिखाई देता है?</h2>
+<p>Server से HTML मिलने पर ब्राउज़र document को parse करके DOM (Document Object Model) बनाता है। HTML में CSS, JavaScript, images और fonts जैसे संसाधनों के references हो सकते हैं। ब्राउज़र जरूरत के अनुसार इनके लिए अलग-अलग requests करता है; सभी फाइलें एक ही response में आना जरूरी नहीं है।</p>
+<p>CSS को पढ़कर ब्राउज़र style information तैयार करता है। DOM और CSS की जानकारी मिलकर render tree बनाने में मदद करती है। इसके बाद layout में तत्वों की position और size तय होते हैं, फिर painting तथा compositing के जरिए pixels स्क्रीन पर दिखते हैं। JavaScript पेज के व्यवहार या content को बदल सकती है और कुछ संसाधनों के आने से rendering का क्रम प्रभावित हो सकता है।</p>
+
+<h2>7. वेबसाइट खुलने में कितना समय लगता है?</h2>
+<p>इसका कोई एक तय समय नहीं है। DNS lookup, network latency, server response time, page का आकार, images और scripts की संख्या, device की क्षमता तथा internet connection—सभी असर डालते हैं। Browser cache और CDN कुछ संसाधनों को उपयोगकर्ता के करीब से उपलब्ध कराकर loading तेज कर सकते हैं। भारी images, बहुत अधिक JavaScript या धीमा server पेज को देर से दिखा सकते हैं।</p>
+
+<h2>वेबसाइट खुलने की प्रक्रिया: एक नजर में</h2>
+<ol>
+<li>आप ब्राउज़र में URL लिखते हैं।</li>
+<li>ब्राउज़र cache जाँचता है और जरूरत होने पर DNS से domain का network address पता करता है।</li>
+<li>ब्राउज़र server के साथ उपयुक्त network connection बनाता है। HTTPS होने पर TLS सुरक्षा स्थापित और प्रमाणित की जाती है।</li>
+<li>ब्राउज़र HTTP request भेजता है और server response देता है।</li>
+<li>ब्राउज़र HTML parse करता है और CSS, JavaScript, images आदि जरूरत के अनुसार fetch करता है।</li>
+<li>DOM, styles और layout के आधार पर पेज render होकर स्क्रीन पर दिखाई देता है।</li>
+</ol>
+
+<h2>अक्सर पूछे जाने वाले सवाल (FAQs)</h2>
+<h3>क्या DNS हर बार वेबसाइट खोलने पर काम करता है?</h3>
+<p>नहीं। Browser, operating system या DNS resolver में रिकॉर्ड cache हो सकता है। Cache valid होने पर नया DNS lookup किए बिना भी पता मिल सकता है।</p>
+<h3>क्या एक IP address पर कई वेबसाइटें हो सकती हैं?</h3>
+<p>हाँ। Shared hosting, reverse proxy और content delivery network जैसी व्यवस्थाओं में कई domain एक ही IP address साझा कर सकते हैं।</p>
+<h3>क्या HTTPS होने से वेबसाइट 100% सुरक्षित हो जाती है?</h3>
+<p>नहीं। HTTPS connection को encrypt करने और server identity जाँचने में मदद करता है, लेकिन phishing, malware या server की हर कमजोरी को नहीं रोकता।</p>
+<h3>क्या वेबसाइट का पूरा पेज एक ही बार में डाउनलोड होता है?</h3>
+<p>जरूरी नहीं। HTML मिलने के बाद ब्राउज़र CSS, JavaScript, images, fonts और अन्य resources के लिए अलग requests कर सकता है।</p>
+<h3>क्या इंटरनेट और World Wide Web एक ही चीज हैं?</h3>
+<p>नहीं। Internet नेटवर्कों का वैश्विक infrastructure है। World Wide Web इंटरनेट पर चलने वाली सेवाओं में से एक है, जिसमें websites और web pages को HTTP/HTTPS के जरिए access किया जाता है।</p>
+
+<h2>निष्कर्ष</h2>
+<p>वेबसाइट खोलना केवल एक बटन दबाने जैसा दिखता है, लेकिन इसके पीछे DNS, IP addressing, network connection, HTTP/HTTPS और browser rendering जैसी प्रक्रियाएँ काम करती हैं। इन चरणों को समझने से यह साफ होता है कि किसी वेबसाइट का नाम कैसे खोजा जाता है, server से जानकारी कैसे आती है और browser उसे पढ़ने योग्य पेज में कैसे बदलता है।</p>
+
+<h2>आगे पढ़ने के लिए भरोसेमंद तकनीकी स्रोत</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" target="_blank" rel="noopener noreferrer">MDN: HTTP overview</a> — HTTP request और response की बुनियादी जानकारी।</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work" target="_blank" rel="noopener noreferrer">MDN: How browsers work</a> — browser parsing और rendering की प्रक्रिया।</li>
+<li><a href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank" rel="noopener noreferrer">Cloudflare: What is DNS?</a> — DNS और domain resolution का परिचय।</li>
+<li><a href="https://www.cloudflare.com/learning/ssl/what-is-https/" target="_blank" rel="noopener noreferrer">Cloudflare: What is HTTPS?</a> — HTTPS और TLS सुरक्षा की जानकारी।</li>
+</ul>
+`
+};
+
 const CATEGORY_SEO = {
   science: { title: 'विज्ञान के रोचक तथ्य और सवालों के जवाब | FactZone', description: 'विज्ञान से जुड़े सवालों के आसान हिंदी जवाब पढ़ें। जानें प्रकृति, मानव शरीर, अंतरिक्ष और रोजमर्रा की चीजों के पीछे का वैज्ञानिक कारण।', intro: 'प्रकृति, मानव शरीर, अंतरिक्ष और रोजमर्रा की घटनाओं के पीछे छिपे वैज्ञानिक कारणों को आसान हिंदी में समझें।' },
   tech: { title: 'टेक्नोलॉजी और AI की जानकारी हिंदी में | FactZone', description: 'टेक्नोलॉजी, आर्टिफिशियल इंटेलिजेंस, मोबाइल, इंटरनेट और डिजिटल दुनिया से जुड़ी उपयोगी जानकारी आसान हिंदी में पढ़ें।', intro: 'AI, मोबाइल, इंटरनेट, साइबर सुरक्षा और तेजी से बदलती डिजिटल तकनीक से जुड़ी जानकारी और व्याख्याएँ पढ़ें।' },
@@ -764,6 +834,15 @@ async function main() {
   console.log(`Loaded ${posts.length} post(s) from ${DRY_RUN_FIXTURE ? 'fixture' : 'Firestore'}.`);
 
   await backfillSlugs(db, posts);
+
+  // Apply reviewed content before image optimization and static rendering.
+  for (const post of posts) {
+    const reviewedContent = ARTICLE_CONTENT_OVERRIDES[String(post.slug || '')];
+    if (reviewedContent) {
+      post.content = reviewedContent;
+      console.log('Applied reviewed article content: ' + post.slug);
+    }
+  }
 
   // Create local WebP assets for post thumbnails and embedded article images.
   await optimizePostImages(posts);
