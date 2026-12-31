@@ -69,7 +69,7 @@ for (const file of htmlFiles) {
   const canonical = get(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']*)["'][^>]*>/i);
   const lang = ((source.match(/<html\b[^>]*\blang=["']([^"']+)/i) || [])[1] || '').toLowerCase();
   const h1Count = (source.match(/<h1\b/gi) || []).length;
-  const imageTags = [...source.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);
+  const imageTags = [...staticSource.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);
   const isNoindex = robots.includes('noindex');
   const page = { file, title, description, robots, canonical, lang, h1Count, imageCount: imageTags.length, isNoindex };
   pages.push(page);
