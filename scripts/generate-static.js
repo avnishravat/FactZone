@@ -392,6 +392,19 @@ function buildRelatedHtml(relatedPosts) {
   }).join('');
 }
 
+function buildPopularHtml(posts) {
+  const seen = new Set();
+  return posts.filter(p => {
+    if (!p.slug || seen.has(p.slug)) return false;
+    seen.add(p.slug);
+    return true;
+  }).slice(0, 5).map(p => {
+    const img = escapeHtml(p.image || '/logo.png');
+    const ttl = escapeHtml(p.title || 'FactZone Article');
+    return `<a class="popular-card" href="/posts/${encodeURIComponent(p.slug)}.html"><img src="${img}" loading="lazy" width="78" height="62" alt="${ttl}" onerror="this.style.display='none'"><strong>${ttl}</strong></a>`;
+  }).join('');
+}
+
 function renderArticle(post, allPosts, articleTpl) {
   const titleRaw = post.title || 'FactZone Educational Article';
   const contentRaw = post.content || '';
@@ -467,6 +480,7 @@ function renderArticle(post, allPosts, articleTpl) {
     SHARE_FACEBOOK_URL: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
     SHARE_TWITTER_URL: `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`,
     RELATED_HTML: buildRelatedHtml(related),
+    SIDEBAR_HTML: buildPopularHtml(allPosts.filter(p => p.slug && p.slug !== post.slug).slice().sort(newestFirst).slice(0, 5)),
     RELATED_SECTION_HIDDEN: related.length ? '' : ' style="display:none"',
     POST_ID: escapeHtml(post.id)
   });
