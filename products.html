@@ -230,7 +230,7 @@
                 Amount: <strong id="modalPrice" style="color: var(--price);">₹0</strong>
             </p>
 
-            <img id="qrCodeImg" src="" alt="UPI QR Code" class="qr-img" loading="lazy">
+            <img id="qrCodeImg" src="" alt="UPI QR Code" class="qr-img" width="180" height="180" loading="lazy">
             <div class="upi-id" id="upiIdText">UPI ID: Loading...</div>
 
             <button type="button" class="download-btn" id="upiPayBtn" style="display:none; width:100%; margin-bottom:0.8rem;" onclick="openUpiApp()">📲 Pay with UPI App</button>
@@ -584,7 +584,7 @@
 
                 const imgLoadAttr = i < 4 ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
                 const previewHTML = p.previewUrl
-                    ? `<img src="${escapeHtml(p.previewUrl)}" alt="${escapeHtml(p.title)} preview" class="preview-thumb" ${imgLoadAttr} onclick="window.open('${escapeHtml(p.previewUrl)}','_blank')">`
+                    ? `<img src="${escapeHtml(p.previewUrl)}" alt="${escapeHtml(p.title)} preview" width="640" height="420" class="preview-thumb" ${imgLoadAttr} onclick="window.open('${escapeHtml(p.previewUrl)}','_blank')">`
                     : `<span class="icon-box">📦</span>`;
 
                 // External products may have price 0 — then the price is hidden.
