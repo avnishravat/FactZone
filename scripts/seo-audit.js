@@ -125,14 +125,14 @@ for (const file of htmlFiles) {
   });
 }
 
-for (const file of files.filter(name => /\\.css$/i.test(name))) {
+for (const file of files.filter(name => /\.css$/i.test(name))) {
   const css = fs.readFileSync(path.join(ROOT, file), 'utf8');
-  const urls = [...css.matchAll(/url\\(\\s*(['"]?)([^'")]+)\\1\\s*\\)/gi)].map(m => m[2].trim());
+  const urls = [...css.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gi)].map(m => m[2].trim());
   for (const raw of urls) {
     if (!raw || /^(data:|https?:|#|blob:)/i.test(raw)) continue;
     if (!resolve(file, raw)) add('HIGH', file, 'Broken CSS asset reference', raw);
   }
-  const imports = [...css.matchAll(/@import\\s+(?:url\\()?\\s*['"]([^'"]+)['"]/gi)].map(m => m[1]);
+  const imports = [...css.matchAll(/@import\s+(?:url\()?\s*['"]([^'"]+)['"]/gi)].map(m => m[1]);
   for (const raw of imports) {
     if (/^(https?:|data:)/i.test(raw)) continue;
     if (!resolve(file, raw)) add('HIGH', file, 'Broken CSS import', raw);
@@ -143,14 +143,14 @@ const robotsPath = path.join(ROOT, 'robots.txt');
 if (!fs.existsSync(robotsPath)) add('HIGH', 'robots.txt', 'Missing robots.txt');
 else {
   const robotsTxt = fs.readFileSync(robotsPath, 'utf8');
-  if (!/^\\s*Sitemap:\\s*https:\\/\\/factzone\\.online\\/sitemap\\.xml\\s*$/im.test(robotsTxt)) add('MEDIUM', 'robots.txt', 'Missing canonical sitemap directive');
-  if (/^\\s*Disallow:\\s*\\/\\s*$/im.test(robotsTxt)) add('HIGH', 'robots.txt', 'Root directory is disallowed');
+  if (!/^\s*Sitemap:\s*https:\/\/factzone\.online\/sitemap\.xml\s*$/im.test(robotsTxt)) add('MEDIUM', 'robots.txt', 'Missing canonical sitemap directive');
+  if (/^\s*Disallow:\s*\/\s*$/im.test(robotsTxt)) add('HIGH', 'robots.txt', 'Root directory is disallowed');
 }
 
 const feedPath = path.join(ROOT, 'feed.xml');
 if (fs.existsSync(feedPath)) {
   const feed = fs.readFileSync(feedPath, 'utf8');
-  if (!/<rss\\b/i.test(feed) || !/<channel>/i.test(feed) || !/<title>[^<]+<\\/title>/i.test(feed)) add('MEDIUM', 'feed.xml', 'RSS feed structure appears incomplete');
+  if (!/<rss\b/i.test(feed) || !/<channel>/i.test(feed) || !/<title>[^<]+<\/title>/i.test(feed)) add('MEDIUM', 'feed.xml', 'RSS feed structure appears incomplete');
 } else add('LOW', 'feed.xml', 'RSS feed is not present');
 
 const sitemap = path.join(ROOT, 'sitemap.xml');
