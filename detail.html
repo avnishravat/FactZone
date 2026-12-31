@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,follow">
+  <title>लेख पर भेजा जा रहा है | FactZone</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f5f4f0;color:#1a1a18;font-family:Arial,sans-serif}
+    main{max-width:560px;text-align:center;background:#fff;padding:36px 28px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.07)}
+    p{line-height:1.6;color:#555}a{color:#c0392b;font-weight:700}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>लेख खोला जा रहा है…</h1>
+    <p id="status">आपको लेख के नए पते पर भेजा जा रहा है।</p>
+    <p><a href="/">FactZone होमपेज पर जाएँ</a></p>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get("id") || "";
+      var slug = params.get("slug") || "";
+      var status = document.getElementById("status");
+      if (!id && !slug) {
+        status.textContent = "यह पुराना लेख पता उपलब्ध नहीं है।";
+        return;
+      }
+      fetch("/legacy-post-map.json", { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Legacy map unavailable");
+          return response.json();
+        })
+        .then(function (map) {
+          var target = null;
+          if (id && map && map.byId) target = map.byId[id];
+          if (!target && slug && map && map.bySlug) target = map.bySlug[slug];
+          if (target && /^\/posts\/.+\.html$/.test(target)) {
+            window.location.replace(target);
+            return;
+          }
+          status.textContent = "यह पुराना लेख अब उपलब्ध नहीं है।";
+        })
+        .catch(function () {
+          status.textContent = "लेख का नया पता नहीं मिल सका। कृपया होमपेज से खोजें।";
+        });
+    })();
+  </script>
+</body>
+</html>
