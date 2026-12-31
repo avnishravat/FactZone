@@ -624,35 +624,72 @@ function replaceLegacyArticleLinks(content, posts) {
 
 function buildSitemap(posts, categoryLastmods) {
   const entries = [];
-  entries.push({ loc: `${SITE_URL}/` });
-  entries.push({ loc: `${SITE_URL}/tools.html` });
+  const seen = new Set();
+
+  function addEntry(loc, lastmod) {
+    if (!loc || seen.has(loc)) return;
+    seen.add(loc);
+    entries.push({ loc, lastmod: lastmod || null });
+  }
+
+  function readIndexableHtml(filePath, expectedCanonical) {
+    if (!fs.existsSync(filePath)) return;
+    const html = fs.readFileSync(filePath, 'utf8');
+    const robotsMatch = html.match(/<meta\\b(?=[^>]*\\bname=["']robots["'])[^>]*\\bcontent=["']([^"']*)["'][^>]*>/i);
+    if (robotsMatch && /noindex/i.test(robotsMatch[1])) return;
+
+    const canonicalMatch = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']*)["'][^>]*>/i);
+    if (!canonicalMatch) return;
+    const canonical = canonicalMatch[1].trim();
+    if (!canonical.startsWith(SITE_URL + '/') && canonical !== SITE_URL) return;
+    if (expectedCanonical && canonical !== expectedCanonical) return;
+
+    const modifiedMatch = html.match(/<meta\\b[^>]*property=["']article:modified_time["'][^>]*content=["']([^"']+)["'][^>]*>/i);
+    const publishedMatch = html.match(/<meta\\b[^>]*property=["']article:published_time["'][^>]*content=["']([^"']+)["'][^>]*>/i);
+    const dateValue = (modifiedMatch && modifiedMatch[1]) || (publishedMatch && publishedMatch[1]) || '';
+    const date = dateValue ? new Date(dateValue) : null;
+    const lastmod = date && !Number.isNaN(date.getTime()) ? date.toISOString().slice(0, 10) : null;
+    addEntry(canonical, lastmod);
+  }
+
+  // Homepage is the primary canonical URL.
+  addEntry(`${SITE_URL}/`);
+
+  // Include every public, indexable root-level HTML page with a valid canonical.
+  // This covers free tools, product pages, legal pages, and editorial pages.
+  for (const name of fs.readdirSync(ROOT)) {
+    if (!name.toLowerCase().endsWith('.html')) continue;
+    if (['index.html', '404.html'].includes(name.toLowerCase())) continue;
+    readIndexableHtml(path.join(ROOT, name));
+  }
 
   // Empty category pages are generated as noindex and are intentionally omitted.
   CATEGORY_ORDER.forEach(cat => {
     if (!categoryLastmods[cat]) return;
-    entries.push({
-      loc: `${SITE_URL}/categories/${cat}/`,
-      lastmod: categoryLastmods[cat]
-    });
+    addEntry(`${SITE_URL}/categories/${cat}/`, categoryLastmods[cat]);
   });
 
-  posts.forEach(p => {
-    if (!p.slug) return;
-    const d = toSafeDate(p.updatedAt) || toSafeDate(p.createdAt);
-    entries.push({
-      loc: `${SITE_URL}/posts/${encodeURIComponent(p.slug)}.html`,
-      lastmod: d ? d.toISOString().slice(0, 10) : null
-    });
-  });
+  // Include all currently generated article files that remain indexable and whose
+  // canonical exactly matches the physical static URL. This also preserves valid
+  // legacy static articles that are no longer present in the live Firestore set.
+  const postsDir = path.join(ROOT, 'posts');
+  if (fs.existsSync(postsDir)) {
+    for (const name of fs.readdirSync(postsDir)) {
+      if (!name.toLowerCase().endsWith('.html')) continue;
+      const slug = name.slice(0, -5);
+      const expected = `${SITE_URL}/posts/${encodeURIComponent(slug)}.html`;
+      readIndexableHtml(path.join(postsDir, name), expected);
+    }
+  }
 
   const body = entries.map(e => {
     const lines = [`  <url>`, `    <loc>${e.loc}</loc>`];
     if (e.lastmod) lines.push(`    <lastmod>${e.lastmod}</lastmod>`);
     lines.push(`  </url>`);
-    return lines.join('\n');
-  }).join('\n\n');
+    return lines.join('\\n');
+  }).join('\\n\\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n${body}\n\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n\\n${body}\\n\\n</urlset>\\n`;
 }
 
 // ---------------------------------------------------------------------------
