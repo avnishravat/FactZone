@@ -149,6 +149,31 @@ def clean_html_words(value):
     value = re.sub(r"&(?:nbsp|amp|quot|lt|gt);", " ", value)
     return len(value.split())
 
+def meaningful_tokens(value):
+    """Return useful Hindi/English topic words for a conservative relevance check."""
+    normalized = re.sub(r"[^a-z0-9\\u0900-\\u097f]+", " ", (value or "").lower())
+    stopwords = {
+        "the", "and", "for", "with", "from", "into", "about", "what", "why",
+        "how", "does", "this", "that", "are", "is", "में", "का", "की", "के",
+        "और", "से", "को", "है", "हैं", "क्या", "क्यों", "कैसे", "एक", "यह",
+        "वे", "पर", "द्वारा", "लिए", "तक", "या", "भी", "होता", "होती", "होते"
+    }
+    return {token for token in normalized.split() if len(token) > 2 and token not in stopwords}
+
+def topic_alignment_issue(topic, title, content):
+    """Flag clear title/topic or opening/topic mismatches without semantic overreach."""
+    topic_words = meaningful_tokens(topic)
+    title_words = meaningful_tokens(title)
+    opening_text = re.sub(r"<[^>]+>", " ", (content or "")[:2200])
+    opening_words = meaningful_tokens(opening_text)
+    if not topic_words:
+        return ""
+    if not (topic_words & title_words):
+        return "generated title shares no distinctive word with the selected topic"
+    if not (topic_words & opening_words):
+        return "article opening does not mention a distinctive word from the selected topic"
+    return ""
+
 def parse_json_response(text):
     raw = (text or "").strip()
     if not raw:
@@ -212,7 +237,7 @@ slug छोटा URL-safe हो। image_prompt अंग्रेज़ी �
             result = client.models.generate_content(
                 model=TEXT_MODEL,
                 contents=prompt if attempt == 1 else (
-                    prompt + "\\nपिछला प्रयास अधूरा था। इस बार पूरा JSON और 800-1100 शब्दों का content दें।"
+                    prompt + "\\nपिछला प्रयास अधूरा या विषय से असंगत था। title, लेख की शुरुआत और पूरा content चुने हुए विषय से स्पष्ट रूप से मेल खाना चाहिए। इस बार पूरा JSON और 800-1100 शब्दों का content दें।"
                 ),
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
@@ -225,12 +250,19 @@ slug छोटा URL-safe हो। image_prompt अंग्रेज़ी �
             content = (article.get("content") or "").strip()
             category = (article.get("category") or preferred_category).strip().lower()
             words = clean_html_words(content)
-            if title and words >= 650 and category in CATEGORIES:
+            alignment_issue = topic_alignment_issue(topic, title, content)
+            if title and words >= 650 and category in CATEGORIES and not alignment_issue:
                 article["category"] = category
                 print(f"Article draft validated: {words} words, category={category}.")
                 return article
-            print(f"Draft attempt {attempt} incomplete: title={'yes' if title else 'no'}, words={words}, category={category!r}.")
-            last_error = f"incomplete article (title={bool(title)}, words={words}, category={category!r})"
+            print(
+                f"Draft attempt {attempt} failed checks: title={'yes' if title else 'no'}, "
+                f"words={words}, category={category!r}, relevance={alignment_issue or 'ok'}."
+            )
+            last_error = (
+                f"incomplete or mismatched article (title={bool(title)}, words={words}, "
+                f"category={category!r}, relevance={alignment_issue or 'ok'})"
+            )
         except Exception as exc:
             last_error = str(exc)
             print(f"Article generation attempt {attempt} failed: {last_error}")
