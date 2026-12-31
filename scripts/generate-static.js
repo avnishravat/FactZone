@@ -630,7 +630,16 @@ function buildSitemap(posts, categoryLastmods) {
   const entries = [];
   const seen = new Set();
   const add = (loc, lastmod = null) => {
-    if (!loc || seen.has(loc)) return;
+    if (!loc) return;
+    if (seen.has(loc)) {
+      // A canonical static-page scan may discover the URL before Firestore
+      // provides its authoritative publication/update date. Preserve that date.
+      if (lastmod) {
+        const existing = entries.find(entry => entry.loc === loc);
+        if (existing && !existing.lastmod) existing.lastmod = lastmod;
+      }
+      return;
+    }
     seen.add(loc);
     entries.push({ loc, lastmod });
   };
