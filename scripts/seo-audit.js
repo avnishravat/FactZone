@@ -91,8 +91,8 @@ for (const file of htmlFiles) {
   }
   if (!isNoindex && !exemptVerification && !robots) add('MEDIUM', file, 'Indexable page has no explicit meta robots.');
   if (!lang && !exemptVerification) add('LOW', file, 'Missing html lang attribute.');
-  if (!/<meta\b[^>]*charset=["']?utf-8/i.test(head)) add('LOW', file, 'Missing UTF-8 charset declaration.');
-  if (!/<meta\b[^>]*name=["']viewport["']/i.test(head)) add('MEDIUM', file, 'Missing mobile viewport.');
+  if (!exemptVerification && !/<meta\b[^>]*charset=["']?utf-8/i.test(head)) add('LOW', file, 'Missing UTF-8 charset declaration.');
+  if (!exemptVerification && !/<meta\b[^>]*name=["']viewport["']/i.test(head)) add('MEDIUM', file, 'Missing mobile viewport.');
   const staticH1Count = (staticSource.match(/<h1\b/gi) || []).length;
   if (!isNoindex && !exemptVerification && staticH1Count !== 1) add('MEDIUM', file, 'Expected exactly one H1; found ' + staticH1Count + '.');
   if (!isNoindex && !exemptVerification && !/max-image-preview\s*:\s*large/i.test(robots)) add('MEDIUM', file, 'Indexable page does not opt into large image previews.');
