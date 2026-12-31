@@ -134,11 +134,15 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-function sanitizeContent(html) {
+function sanitizeContent(html, fallbackAlt = 'FactZone article image') {
   return sanitizeHtml(html || '', {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img', 'span', 'u', 's', 'h2']),
     transformTags: {
-      h1: 'h2'
+      h1: 'h2',
+      img: (tagName, attribs) => ({
+        tagName: 'img',
+        attribs: { ...attribs, alt: String(attribs.alt || fallbackAlt), loading: attribs.loading || 'lazy', decoding: attribs.decoding || 'async' }
+      })
     },
     allowedAttributes: Object.assign({}, sanitizeHtml.defaults.allowedAttributes, {
       a: ['href', 'name', 'target', 'rel'],
@@ -434,7 +438,7 @@ function renderArticle(post, allPosts, articleTpl) {
   const canonicalUrl = `${SITE_URL}/posts/${encodeURIComponent(post.slug)}.html`;
 
   const title = escapeHtml(titleRaw);
-  const content = replaceLegacyArticleLinks(sanitizeContent(contentRaw), allPosts);
+  const content = replaceLegacyArticleLinks(sanitizeContent(contentRaw, titleRaw), allPosts);
   const minsRead = readingTime(cleanText);
   const author = 'Awaneesh';
 
@@ -624,35 +628,74 @@ function replaceLegacyArticleLinks(content, posts) {
 
 function buildSitemap(posts, categoryLastmods) {
   const entries = [];
-  entries.push({ loc: `${SITE_URL}/` });
-  entries.push({ loc: `${SITE_URL}/tools.html` });
+  const seen = new Set();
+  const add = (loc, lastmod = null) => {
+    if (!loc || seen.has(loc)) return;
+    seen.add(loc);
+    entries.push({ loc, lastmod });
+  };
 
-  // Empty category pages are generated as noindex and are intentionally omitted.
-  CATEGORY_ORDER.forEach(cat => {
-    if (!categoryLastmods[cat]) return;
-    entries.push({
-      loc: `${SITE_URL}/categories/${cat}/`,
-      lastmod: categoryLastmods[cat]
+  // Add every indexable root-level static page using its own canonical URL.
+  // This includes utilities, product pages, guides and policy pages, while
+  // naturally excluding admin/noindex pages and duplicate canonical aliases.
+  fs.readdirSync(ROOT, { withFileTypes: true })
+    .filter(entry => entry.isFile() && entry.name.toLowerCase().endsWith('.html') && entry.name.toLowerCase() !== '404.html')
+    .map(entry => entry.name)
+    .sort()
+    .forEach(name => {
+      let html = '';
+      try { html = fs.readFileSync(path.join(ROOT, name), 'utf8'); } catch (_) { return; }
+      const robots = (html.match(/<meta\s+[^>]*name=["']robots["'][^>]*content=["']([^"']*)["']/i) || [])[1] || '';
+      if (/\bnoindex\b/i.test(robots)) return;
+      const canonical = (html.match(/<link\s+[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i) || [])[1];
+      if (!canonical) return;
+      try {
+        const parsed = new URL(canonical, SITE_URL);
+        if (parsed.origin === SITE_URL && !parsed.search && !parsed.hash) add(parsed.href);
+      } catch (_) {}
     });
+
+  // Keep older, still-published static article files discoverable even when
+  // their Firestore source record has been archived. Only self-canonical,
+  // indexable pages are eligible; stale/non-canonical pages are not promoted.
+  const staticPostsDir = path.join(ROOT, 'posts');
+  if (fs.existsSync(staticPostsDir)) {
+    fs.readdirSync(staticPostsDir, { withFileTypes: true })
+      .filter(entry => entry.isFile() && entry.name.toLowerCase().endsWith('.html'))
+      .forEach(entry => {
+        let html = '';
+        try { html = fs.readFileSync(path.join(staticPostsDir, entry.name), 'utf8'); } catch (_) { return; }
+        const robots = (html.match(/<meta\s+[^>]*name=["']robots["'][^>]*content=["']([^"']*)["']/i) || [])[1] || '';
+        if (/\bnoindex\b/i.test(robots)) return;
+        const canonical = (html.match(/<link\s+[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i) || [])[1];
+        if (!canonical) return;
+        try {
+          const parsed = new URL(canonical, SITE_URL);
+          if (parsed.origin === SITE_URL && !parsed.search && !parsed.hash) add(parsed.href);
+        } catch (_) {}
+      });
+  }
+
+  add(SITE_URL + '/');
+
+  CATEGORY_ORDER.forEach(cat => {
+    if (categoryLastmods[cat]) add(SITE_URL + '/categories/' + cat + '/', categoryLastmods[cat]);
   });
 
   posts.forEach(p => {
     if (!p.slug) return;
     const d = toSafeDate(p.updatedAt) || toSafeDate(p.createdAt);
-    entries.push({
-      loc: `${SITE_URL}/posts/${encodeURIComponent(p.slug)}.html`,
-      lastmod: d ? d.toISOString().slice(0, 10) : null
-    });
+    add(SITE_URL + '/posts/' + encodeURIComponent(p.slug) + '.html', d ? d.toISOString().slice(0, 10) : null);
   });
 
   const body = entries.map(e => {
-    const lines = [`  <url>`, `    <loc>${e.loc}</loc>`];
-    if (e.lastmod) lines.push(`    <lastmod>${e.lastmod}</lastmod>`);
-    lines.push(`  </url>`);
+    const lines = ['  <url>', '    <loc>' + e.loc + '</loc>'];
+    if (e.lastmod) lines.push('    <lastmod>' + e.lastmod + '</lastmod>');
+    lines.push('  </url>');
     return lines.join('\n');
   }).join('\n\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n${body}\n\n</urlset>\n`;
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n' + body + '\n\n</urlset>\n';
 }
 
 // ---------------------------------------------------------------------------
