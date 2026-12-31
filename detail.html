@@ -273,7 +273,16 @@
     .radio-label { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; }
     .subscribe-input-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .subscribe-input-row .comment-input { flex: 1; min-width: 180px; }
-  </style>
+  
+    /* Related Facts: keep the original card grid below the article/sidebar. */
+    #relatedSection{position:static!important;max-height:none!important;overflow:visible!important;margin:22px 0 0!important;padding:24px!important}
+    #relatedGrid.rc-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+    #relatedSection .rc{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:0!important;overflow:hidden!important;border:1px solid var(--border)!important;border-radius:12px!important;background:var(--surface)!important}
+    #relatedSection .rc img{width:100%!important;height:150px!important;object-fit:cover!important;border-radius:0!important;flex:none!important}
+    #relatedSection .rc h3{padding:12px 13px 14px!important;font-size:.9rem!important;line-height:1.5!important}
+    @media(max-width:720px){#relatedGrid.rc-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#relatedSection{padding:18px 14px!important}}
+    @media(max-width:420px){#relatedGrid.rc-row{grid-template-columns:1fr!important}}
+</style>
 
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
@@ -694,25 +703,7 @@
       iframe.title = 'Advertisement';
       iframe.onerror = function() { hideSlotOnError(container); };
 
-      var doc = '<!DOCTYPE html><html><head><style>*{margin:0;padding:0;}body{background:transparent;}
-    /* Article + independent topic sidebar. Related Facts remains below the article. */
-    .article-layout{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:22px;align-items:start;margin:12px 0 0}
-    .article-layout #post{min-width:0;width:100%}
-    #popularSidebar{position:sticky;top:18px;min-width:0;padding:20px 17px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
-    #popularSidebar h2{font-size:1.12rem;line-height:1.35;margin:0 0 8px;color:var(--ink)}
-    #popularSidebar .sidebar-intro{font-size:.84rem;line-height:1.55;color:var(--muted);margin:0 0 14px}
-    .sidebar-topic-list{display:grid;gap:8px}
-    .sidebar-topic-list a{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:10px;color:var(--ink);text-decoration:none;background:var(--bg);transition:border-color .2s,transform .2s}
-    .sidebar-topic-list a:hover{border-color:var(--accent);transform:translateX(2px)}
-    .sidebar-topic-list a>span{display:grid;gap:2px;flex:1;min-width:0}
-    .sidebar-topic-list strong{font-size:.88rem}
-    .sidebar-topic-list small{font-size:.72rem;color:var(--muted);line-height:1.3}
-    .sidebar-topic-list b{font-size:1.2rem;color:var(--accent)}
-    .sidebar-home-link{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding:11px 12px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-size:.85rem;font-weight:700}
-    @media(max-width:980px){.article-layout{grid-template-columns:minmax(0,1fr) 250px;gap:14px}}
-    @media(max-width:720px){.article-layout{display:flex;flex-direction:column;gap:14px;margin-top:8px}.article-layout #post,#popularSidebar{width:100%;max-width:none;position:static}#popularSidebar{padding:16px}.sidebar-topic-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-topic-list a{align-items:flex-start;padding:10px 8px;gap:7px}.sidebar-topic-list a>span{overflow-wrap:anywhere}.sidebar-topic-list small{font-size:.68rem}}
-    @media(max-width:380px){.sidebar-topic-list{grid-template-columns:1fr}.sidebar-topic-list a{align-items:center;padding:11px}}
-</style></head><body>' +
+      var doc = '<!DOCTYPE html><html><head><style>*{margin:0;padding:0;}body{background:transparent;}</style></head><body>' +
         '<script>atOptions = {"key":"3012ad1961449518ada204e09cdbceef","format":"iframe","height":50,"width":320,"params":{}};</' + 'script>' +
         '<script src="https://www.highperformanceformat.com/3012ad1961449518ada204e09cdbceef/invoke.js" onerror="window.parent.postMessage(\'ad-failed\', \'*\')"></' + 'script>' +
         '</body></html>';
