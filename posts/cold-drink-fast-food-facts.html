@@ -462,6 +462,20 @@
     @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*::before,*::after{transition:none!important} }
 
   
+    /* Desktop: article on left, five recommended articles in a true right sidebar. */
+    .article-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 300px!important;gap:22px!important;align-items:start!important;width:100%!important}
+    .article-layout>#post{width:100%!important;min-width:0!important}
+    .article-layout>#popularSidebar{display:block!important;position:sticky!important;top:18px!important;width:100%!important;min-width:0!important;padding:18px!important;background:#fff!important;border:1px solid #e5e7eb!important;border-radius:14px!important;box-shadow:0 4px 18px rgba(0,0,0,.06)!important}
+    #popularSidebar h2{font-size:1.12rem!important;line-height:1.4!important;margin:0 0 7px!important;color:#111827!important}
+    #popularSidebar .sidebar-intro{font-size:.84rem!important;line-height:1.5!important;color:#6b7280!important;margin:0 0 13px!important}
+    #popularList{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+    #popularList .popular-card{display:grid!important;grid-template-columns:78px minmax(0,1fr)!important;align-items:center!important;gap:10px!important;width:100%!important;padding:8px!important;border:1px solid #e5e7eb!important;border-radius:10px!important;background:#f8fafc!important;color:#111827!important;text-decoration:none!important;overflow:hidden!important}
+    #popularList .popular-card img{display:block!important;width:78px!important;height:62px!important;object-fit:cover!important;border-radius:7px!important}
+    #popularList .popular-card strong{display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;font-size:.82rem!important;line-height:1.35!important;color:#111827!important;text-decoration:none!important}
+    #popularList .popular-card:hover{border-color:#c0392b!important;transform:translateY(-1px)}
+    @media(max-width:900px){.article-layout{grid-template-columns:minmax(0,1fr) 260px!important;gap:14px!important}}
+    @media(max-width:720px){.article-layout{display:flex!important;flex-direction:column!important;gap:14px!important}.article-layout>#post,.article-layout>#popularSidebar{width:100%!important;max-width:none!important;position:static!important}#popularList{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#popularList .popular-card{grid-template-columns:64px minmax(0,1fr)!important;gap:8px!important}#popularList .popular-card img{width:64px!important;height:56px!important}}
+    @media(max-width:420px){#popularList{grid-template-columns:1fr!important}}
     /* Related Facts: keep the original card grid below the article/sidebar. */
     #relatedSection{position:static!important;max-height:none!important;overflow:visible!important;margin:22px 0 0!important;padding:24px!important}
     #relatedGrid.rc-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
