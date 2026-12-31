@@ -34,7 +34,13 @@
         })
         .then(function (map) {
           var target = null;
-          if (id && map && map.byId) target = map.byId[id];
+          if (id && map && map.byId) {
+            target = map.byId[id];
+            // One historical Search Console URL contains an encoded trailing
+            // backslash. Retry without that malformed suffix only if the exact
+            // normalized ID exists in the generated map.
+            if (!target && /\\+$/.test(id)) target = map.byId[id.replace(/\\+$/, "")];
+          }
           if (!target && slug && map && map.bySlug) target = map.bySlug[slug];
           if (target && /^\/posts\/.+\.html$/.test(target)) {
             window.location.replace(target);
