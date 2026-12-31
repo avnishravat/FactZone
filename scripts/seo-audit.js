@@ -60,7 +60,7 @@ function resolveLocal(raw, fromFile) {
 for (const file of htmlFiles) {
   if (file.startsWith('templates/')) continue; // templates are fragments, not public pages
   const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
-  const staticSource = source.replace(/<script\\b(?![^>]*\\bsrc\\s*=)[^>]*>[\\s\\S]*?<\\/script>/gi, '');
+  const staticSource = source.replace(/<script\b(?![^>]*\bsrc\s*=)[^>]*>[\s\S]*?<\/script>/gi, '');
   const head = (source.match(/<head\b[\s\S]*?<\/head>/i) || [''])[0];
   const get = (re) => ((head.match(re) || [])[1] || '').trim();
   const title = get(/<title\b[^>]*>([\s\S]*?)<\/title>/i).replace(/\s+/g, ' ');
@@ -74,7 +74,7 @@ for (const file of htmlFiles) {
   const page = { file, title, description, robots, canonical, lang, h1Count, imageCount: imageTags.length, isNoindex };
   pages.push(page);
 
-  const exemptVerification = /^(google[0-9a-z]+\\.html|pinterest-[^/]+\\.html)$/i.test(file);
+  const exemptVerification = /^(google[0-9a-z]+\.html|pinterest-[^/]+\.html)$/i.test(file);
   if (!title && !isNoindex && !exemptVerification) add('HIGH', file, 'Missing or empty <title>.');
   if (!description && !isNoindex && !exemptVerification) add('MEDIUM', file, 'Missing meta description.');
   if (!isNoindex && !canonical) add('HIGH', file, 'Indexable page has no canonical URL.');
@@ -93,7 +93,7 @@ for (const file of htmlFiles) {
   if (!lang) add('LOW', file, 'Missing html lang attribute.');
   if (!/<meta\b[^>]*charset=["']?utf-8/i.test(head)) add('LOW', file, 'Missing UTF-8 charset declaration.');
   if (!/<meta\b[^>]*name=["']viewport["']/i.test(head)) add('MEDIUM', file, 'Missing mobile viewport.');
-  const staticH1Count = (staticSource.match(/<h1\\b/gi) || []).length;
+  const staticH1Count = (staticSource.match(/<h1\b/gi) || []).length;
   if (!isNoindex && !exemptVerification && staticH1Count !== 1) add('MEDIUM', file, 'Expected exactly one H1; found ' + staticH1Count + '.');
   if (!isNoindex && !/max-image-preview\s*:\s*large/i.test(robots)) add('MEDIUM', file, 'Indexable page does not opt into large image previews.');
   if (!isNoindex && !/property=["']og:image["']/i.test(head)) add('MEDIUM', file, 'Missing og:image.');
@@ -114,7 +114,7 @@ for (const file of htmlFiles) {
     if (!/\bwidth\s*=/.test(tag) || !/\bheight\s*=/.test(tag)) add('LOW', file, 'Image missing explicit width/height: ' + tag.slice(0, 150));
   }
 
-  const refs = [...source.matchAll(/\b(?:href|src|poster)\s*=\s*(["'])(.*?)\1/gi)];
+  const refs = [...staticSource.matchAll(/\b(?:href|src|poster)\s*=\s*(["'])(.*?)\1/gi)];
   for (const match of refs) {
     const raw = match[2];
     const target = resolveLocal(raw, file);
