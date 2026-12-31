@@ -74,6 +74,17 @@ for (const file of htmlFiles) {
   if (!title) add('HIGH', file, 'Missing or empty <title>.');
   if (!description) add('MEDIUM', file, 'Missing meta description.');
   if (!isNoindex && !canonical) add('HIGH', file, 'Indexable page has no canonical URL.');
+  if (file.startsWith('posts/') && canonical) {
+    try {
+      const canonicalUrl = new URL(canonical);
+      const expectedPath = '/' + file;
+      if (canonicalUrl.origin !== SITE || decodePath(canonicalUrl.pathname) !== expectedPath) {
+        add('HIGH', file, 'Article canonical does not match its actual static file URL: ' + canonical);
+      }
+    } catch {
+      add('HIGH', file, 'Article canonical is not a valid absolute URL: ' + canonical);
+    }
+  }
   if (!isNoindex && !robots) add('MEDIUM', file, 'Indexable page has no explicit meta robots.');
   if (!lang) add('LOW', file, 'Missing html lang attribute.');
   if (!/<meta\b[^>]*charset=["']?utf-8/i.test(head)) add('LOW', file, 'Missing UTF-8 charset declaration.');
@@ -135,6 +146,20 @@ if (fs.existsSync(sitemapPath)) {
     }
   }
 } else add('HIGH', 'sitemap.xml', 'Missing sitemap.xml.');
+
+const robotsPath = path.join(ROOT, 'robots.txt');
+if (!fs.existsSync(robotsPath)) add('HIGH', 'robots.txt', 'Missing robots.txt.');
+else if (!/Sitemap:\s*https:\/\/factzone\.online\/sitemap\.xml/i.test(fs.readFileSync(robotsPath, 'utf8'))) {
+  add('MEDIUM', 'robots.txt', 'Sitemap directive is missing or does not point to the canonical sitemap.');
+}
+const feedPath = path.join(ROOT, 'feed.xml');
+if (!fs.existsSync(feedPath)) add('LOW', 'feed.xml', 'RSS feed is missing.');
+else {
+  const feed = fs.readFileSync(feedPath, 'utf8');
+  if (!/<rss\b/i.test(feed) || !/<channel>/i.test(feed) || !/<\/rss>/i.test(feed)) {
+    add('MEDIUM', 'feed.xml', 'RSS feed does not contain the expected RSS/channel structure.');
+  }
+}
 
 for (const [file, count] of incoming) {
   if (count === 0 && !['404.html', 'google52c17789c51a8372.html', 'pinterest-3901f.html'].includes(file)) {
