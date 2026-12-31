@@ -53,7 +53,9 @@ function resolveLocal(raw, fromFile) {
   if (candidate === '.') candidate = 'index.html';
   if (candidate.endsWith('/')) candidate += 'index.html';
   const possibilities = [candidate];
-  if (!path.posix.extname(candidate)) possibilities.push(candidate + '.html', candidate + '/index.html');
+  if (!path.posix.extname(candidate)) {
+    if (!candidate.startsWith('posts/')) possibilities.push(candidate + '.html', candidate + '/index.html');
+  }
   return possibilities.find(p => fs.existsSync(path.join(ROOT, p)) && fs.statSync(path.join(ROOT, p)).isFile()) || possibilities[0];
 }
 
