@@ -151,7 +151,7 @@ def clean_html_words(value):
 
 def meaningful_tokens(value):
     """Return useful Hindi/English topic words for a conservative relevance check."""
-    normalized = re.sub(r"[^a-z0-9\\u0900-\\u097f]+", " ", (value or "").lower())
+    normalized = re.sub(r"[^a-z0-9\u0900-\u097f]+", " ", (value or "").lower())
     stopwords = {
         "the", "and", "for", "with", "from", "into", "about", "what", "why",
         "how", "does", "this", "that", "are", "is", "में", "का", "की", "के",
