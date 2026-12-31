@@ -99,7 +99,7 @@ for (const file of htmlFiles) {
   if (!isNoindex && !exemptVerification && staticH1Count !== 1) add('MEDIUM', file, 'Expected exactly one H1; found ' + staticH1Count + '.');
   if (!isNoindex && !exemptVerification && !/max-image-preview\s*:\s*large/i.test(robots)) add('MEDIUM', file, 'Indexable page does not opt into large image previews.');
   if (!isNoindex && !exemptVerification && !/property=["']og:image["']/i.test(head)) add('MEDIUM', file, 'Missing og:image.');
-  if (!isNoindex && !exemptVerification && !/name=["']twitter:card["'][^>]*content=["']summary_large_image["']/i.test(head)) add('LOW', file, 'Twitter card is not summary_large_image.');
+  if (!isNoindex && !exemptVerification && !/(?:name|property)=["']twitter:card["'][^>]*content=["']summary_large_image["']/i.test(head)) add('LOW', file, 'Twitter card is not summary_large_image.');
   if (!isNoindex && !exemptVerification && title) {
     const key = title.toLowerCase().replace(/\s+/g, ' ');
     if (!titleMap.has(key)) titleMap.set(key, []);
