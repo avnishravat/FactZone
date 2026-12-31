@@ -635,17 +635,17 @@ function buildSitemap(posts, categoryLastmods) {
   function readIndexableHtml(filePath, expectedCanonical) {
     if (!fs.existsSync(filePath)) return;
     const html = fs.readFileSync(filePath, 'utf8');
-    const robotsMatch = html.match(/<meta\\b(?=[^>]*\\bname=["']robots["'])[^>]*\\bcontent=["']([^"']*)["'][^>]*>/i);
+    const robotsMatch = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*\bcontent=["']([^"']*)["'][^>]*>/i);
     if (robotsMatch && /noindex/i.test(robotsMatch[1])) return;
 
-    const canonicalMatch = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']*)["'][^>]*>/i);
+    const canonicalMatch = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']*)["'][^>]*>/i);
     if (!canonicalMatch) return;
     const canonical = canonicalMatch[1].trim();
     if (!canonical.startsWith(SITE_URL + '/') && canonical !== SITE_URL) return;
     if (expectedCanonical && canonical !== expectedCanonical) return;
 
-    const modifiedMatch = html.match(/<meta\\b[^>]*property=["']article:modified_time["'][^>]*content=["']([^"']+)["'][^>]*>/i);
-    const publishedMatch = html.match(/<meta\\b[^>]*property=["']article:published_time["'][^>]*content=["']([^"']+)["'][^>]*>/i);
+    const modifiedMatch = html.match(/<meta\b[^>]*property=["']article:modified_time["'][^>]*content=["']([^"']+)["'][^>]*>/i);
+    const publishedMatch = html.match(/<meta\b[^>]*property=["']article:published_time["'][^>]*content=["']([^"']+)["'][^>]*>/i);
     const dateValue = (modifiedMatch && modifiedMatch[1]) || (publishedMatch && publishedMatch[1]) || '';
     const date = dateValue ? new Date(dateValue) : null;
     const lastmod = date && !Number.isNaN(date.getTime()) ? date.toISOString().slice(0, 10) : null;
@@ -686,10 +686,10 @@ function buildSitemap(posts, categoryLastmods) {
     const lines = [`  <url>`, `    <loc>${e.loc}</loc>`];
     if (e.lastmod) lines.push(`    <lastmod>${e.lastmod}</lastmod>`);
     lines.push(`  </url>`);
-    return lines.join('\\n');
-  }).join('\\n\\n');
+    return lines.join('\n');
+  }).join('\n\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n\\n${body}\\n\\n</urlset>\\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n${body}\n\n</urlset>\n`;
 }
 
 // ---------------------------------------------------------------------------
