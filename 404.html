@@ -14,16 +14,34 @@
       var path = window.location.pathname || "/";
       if (path === "/" || path === "/index.html" || path === "/404.html") return;
       if (path.indexOf("/__not_found__/") === 0 || path.indexOf("/posts/") === 0 || path.indexOf("/categories/") === 0 || path.indexOf("/assets/") === 0) return;
+
+      var params = new URLSearchParams(window.location.search);
+      var isLegacyDetail = path === "/detail.html";
+      var requestedSlug = isLegacyDetail ? (params.get("slug") || "") : "";
+      var requestedId = isLegacyDetail ? (params.get("id") || "") : "";
+
       var rawSlug = path.split("/").filter(Boolean).pop() || "";
-      if (!rawSlug || rawSlug.indexOf(".") !== -1) return;
-      var slug;
-      try { slug = decodeURIComponent(rawSlug); } catch (e) { slug = rawSlug; }
+      if (!isLegacyDetail && (!rawSlug || rawSlug.indexOf(".") !== -1)) return;
+
+      var slug = requestedSlug;
+      if (!isLegacyDetail) {
+        try { slug = decodeURIComponent(rawSlug); } catch (e) { slug = rawSlug; }
+      }
+
       fetch("/legacy-post-map.json", { cache: "no-store" })
-        .then(function (response) { if (!response.ok) throw new Error("Legacy URL map unavailable"); return response.json(); })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Legacy URL map unavailable");
+          return response.json();
+        })
         .then(function (map) {
-          var target = map && map.bySlug && map.bySlug[slug];
-          if (target && target.indexOf("/posts/") === 0 && target.slice(-5) === ".html") window.location.replace(target);
-        }).catch(function () {});
+          var target = null;
+          if (requestedId && map && map.byId) target = map.byId[requestedId];
+          if (!target && slug && map && map.bySlug) target = map.bySlug[slug];
+          if (target && /^\/posts\/.+\.html$/.test(target)) {
+            window.location.replace(target);
+          }
+        })
+        .catch(function () {});
     })();
   </script>
 </body>
