@@ -81,6 +81,8 @@ function auditFile(file) {
     title,
     count: contentWords.length,
     overlap: titleTokens.length ? matched.length + '/' + titleTokens.length : 'n/a',
+    titleKey: title.toLocaleLowerCase('hi').replace(/[\\p{P}\\p{S}\\s]+/gu, ' ').trim(),
+    bodyKey: contentText.toLocaleLowerCase('hi').replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim().slice(0, 1400),
     issues
   };
 }
@@ -101,6 +103,18 @@ function main() {
   const short = results.filter(result => result.count < 450);
   const underTarget = results.filter(result => result.count >= 450 && result.count < 650);
   const mismatch = results.filter(result => result.issues.some(issue => issue.startsWith('Review title/topic')));
+  const groupsByKey = (key) => {
+    const groups = new Map();
+    for (const result of results) {
+      const value = result[key];
+      if (!value || value.length < 50) continue;
+      if (!groups.has(value)) groups.set(value, []);
+      groups.get(value).push(result.file);
+    }
+    return [...groups.values()].filter(group => group.length > 1);
+  };
+  const duplicateTitles = groupsByKey('titleKey');
+  const duplicateBodies = groupsByKey('bodyKey');
 
   const lines = [
     '# FactZone Content Quality Audit',
@@ -109,6 +123,8 @@ function main() {
     '- Below 450 words: ' + short.length,
     '- 450–649 words (below current publishing target): ' + underTarget.length,
     '- Title/opening alignment reviews: ' + mismatch.length,
+    '- Duplicate title groups: ' + duplicateTitles.length,
+    '- Near-identical opening/body groups: ' + duplicateBodies.length,
     '- Total articles flagged for manual review: ' + flagged.length,
     '',
     '> Word count and title-term overlap are screening signals only. A low overlap does not prove an article is inaccurate; manually review flagged pages before editing, redirecting, or changing indexability.',
@@ -122,6 +138,13 @@ function main() {
       result.overlap + ' | ' + result.issues.join('; ').replace(/\|/g, '\\|') + ' |');
   }
   if (!flagged.length) lines.push('| No flagged articles | — | — | All scanned pages passed these basic screening checks. |');
+  lines.push('', '## Duplicate title groups', '');
+  if (!duplicateTitles.length) lines.push('No exact normalized duplicate titles detected.');
+  for (const group of duplicateTitles) lines.push('- ' + group.join('; '));
+  lines.push('', '## Near-identical body groups', '',
+    '> These groups share the same normalized first 1,400 characters; they need human review before merging or redirecting.');
+  if (!duplicateBodies.length) lines.push('No matching opening/body fingerprints detected.');
+  for (const group of duplicateBodies) lines.push('- ' + group.join('; '));
   lines.push('', '## Full inventory', '', '| File | Article words |', '|---|---:|');
   for (const result of results) lines.push('| ' + result.file + ' | ' + result.count + ' |');
 
