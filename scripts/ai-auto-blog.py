@@ -161,17 +161,22 @@ def meaningful_tokens(value):
     return {token for token in normalized.split() if len(token) > 2 and token not in stopwords}
 
 def topic_alignment_issue(topic, title, content):
-    """Flag clear title/topic or opening/topic mismatches without semantic overreach."""
-    topic_words = meaningful_tokens(topic)
+    """Flag clear title/opening mismatches; avoid rejecting Hindi translations of English trends."""
     title_words = meaningful_tokens(title)
     opening_text = re.sub(r"<[^>]+>", " ", (content or "")[:2200])
     opening_words = meaningful_tokens(opening_text)
-    if not topic_words:
-        return ""
-    if not (topic_words & title_words):
-        return "generated title shares no distinctive word with the selected topic"
-    if not (topic_words & opening_words):
-        return "article opening does not mention a distinctive word from the selected topic"
+    if title_words and not (title_words & opening_words):
+        return "article opening does not share a distinctive word with its title"
+
+    topic_words = meaningful_tokens(topic)
+    # Compare topic words only when the topic and generated Hindi title share a script.
+    topic_has_hindi = bool(re.search(r"[\\u0900-\\u097f]", topic or ""))
+    title_has_hindi = bool(re.search(r"[\\u0900-\\u097f]", title or ""))
+    if topic_words and topic_has_hindi == title_has_hindi:
+        if not (topic_words & title_words):
+            return "generated title shares no distinctive word with the selected topic"
+        if not (topic_words & opening_words):
+            return "article opening does not mention a distinctive word from the selected topic"
     return ""
 
 def parse_json_response(text):
