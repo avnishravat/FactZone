@@ -112,6 +112,7 @@ for (const file of htmlFiles) {
   }
 
   for (const tag of imageTags) {
+    if (isNoindex) continue; // private admin and verification pages are not public SEO targets
     if (!/\balt\s*=/.test(tag)) add('MEDIUM', file, 'Image missing alt attribute: ' + tag.slice(0, 150));
     if (!/\bwidth\s*=/.test(tag) || !/\bheight\s*=/.test(tag)) add('LOW', file, 'Image missing explicit width/height: ' + tag.slice(0, 150));
   }
