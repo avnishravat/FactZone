@@ -6,7 +6,8 @@
   "scripts": {
     "generate": "node scripts/generate-static.js",
     "generate:dry-run": "node scripts/generate-static.js --dry-run=scripts/fixtures/sample-posts.json",
-    "seo:audit": "node scripts/seo-audit.js"
+    "seo:audit": "node scripts/seo-audit.js",
+    "content:audit": "node scripts/content-audit.js"
   },
   "dependencies": {
     "firebase-admin": "^12.7.0",
