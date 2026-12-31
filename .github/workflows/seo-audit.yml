@@ -1,6 +1,8 @@
 name: Repository SEO audit
 
 on:
+  push:
+    branches: [main]
   workflow_run:
     workflows: [Generate static article pages]
     types: [completed]
