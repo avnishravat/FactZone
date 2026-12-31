@@ -154,5 +154,5 @@ const report = [
   ...issues.map(x => '| ' + x.priority + ' | ' + x.file + ' | ' + x.issue.replace(/\|/g, '\\|') + ' | ' + x.detail.replace(/\|/g, '\\|') + ' |')
 ].join('\n') + '\n';
 fs.writeFileSync(path.join(ROOT, 'seo-audit-report.md'), report);
-console.log(report.split('\n').slice(0, 14).join('\n'));
+console.log(report);
 if (count('HIGH')) process.exitCode = 1;
