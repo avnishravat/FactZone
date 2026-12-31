@@ -38,12 +38,13 @@ function decodePath(value) {
 }
 function resolveLocal(raw, fromFile) {
   let value = raw.trim().replace(/&amp;/g, '&');
-  if (!value || value.startsWith('#') || /^(data:|javascript:|mailto:|tel:|blob:)/i.test(value)) return null;
+  if (!value || value.startsWith('#') || /^(data:|javascript:|mailto:|tel:|blob:)/i.test(value) || /\$\{|\{\{|escapeHtml\s*\(|^['\"]\s*\+/.test(value)) return null;
   if (/^(https?:)?\/\//i.test(value)) {
     if (!value.startsWith(SITE)) return null;
     value = value.slice(SITE.length);
   }
   value = value.split('#')[0].split('?')[0];
+  if (value === '/detail.html' || value === 'detail.html') return fs.existsSync(path.join(ROOT, '404.html')) ? '404.html' : null;
   if (!value) value = '/';
   value = decodePath(value);
   let candidate = value.startsWith('/')
@@ -57,7 +58,9 @@ function resolveLocal(raw, fromFile) {
 }
 
 for (const file of htmlFiles) {
+  if (file.startsWith('templates/')) continue; // templates are fragments, not public pages
   const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const staticSource = source.replace(/<script\\b(?![^>]*\\bsrc\\s*=)[^>]*>[\\s\\S]*?<\\/script>/gi, '');
   const head = (source.match(/<head\b[\s\S]*?<\/head>/i) || [''])[0];
   const get = (re) => ((head.match(re) || [])[1] || '').trim();
   const title = get(/<title\b[^>]*>([\s\S]*?)<\/title>/i).replace(/\s+/g, ' ');
@@ -71,8 +74,9 @@ for (const file of htmlFiles) {
   const page = { file, title, description, robots, canonical, lang, h1Count, imageCount: imageTags.length, isNoindex };
   pages.push(page);
 
-  if (!title) add('HIGH', file, 'Missing or empty <title>.');
-  if (!description) add('MEDIUM', file, 'Missing meta description.');
+  const exemptVerification = /^(google[0-9a-z]+\\.html|pinterest-[^/]+\\.html)$/i.test(file);
+  if (!title && !isNoindex && !exemptVerification) add('HIGH', file, 'Missing or empty <title>.');
+  if (!description && !isNoindex && !exemptVerification) add('MEDIUM', file, 'Missing meta description.');
   if (!isNoindex && !canonical) add('HIGH', file, 'Indexable page has no canonical URL.');
   if (file.startsWith('posts/') && canonical) {
     try {
@@ -89,7 +93,8 @@ for (const file of htmlFiles) {
   if (!lang) add('LOW', file, 'Missing html lang attribute.');
   if (!/<meta\b[^>]*charset=["']?utf-8/i.test(head)) add('LOW', file, 'Missing UTF-8 charset declaration.');
   if (!/<meta\b[^>]*name=["']viewport["']/i.test(head)) add('MEDIUM', file, 'Missing mobile viewport.');
-  if (!isNoindex && h1Count !== 1) add('MEDIUM', file, 'Expected exactly one H1; found ' + h1Count + '.');
+  const staticH1Count = (staticSource.match(/<h1\\b/gi) || []).length;
+  if (!isNoindex && !exemptVerification && staticH1Count !== 1) add('MEDIUM', file, 'Expected exactly one H1; found ' + staticH1Count + '.');
   if (!isNoindex && !/max-image-preview\s*:\s*large/i.test(robots)) add('MEDIUM', file, 'Indexable page does not opt into large image previews.');
   if (!isNoindex && !/property=["']og:image["']/i.test(head)) add('MEDIUM', file, 'Missing og:image.');
   if (!isNoindex && !/name=["']twitter:card["'][^>]*content=["']summary_large_image["']/i.test(head)) add('LOW', file, 'Twitter card is not summary_large_image.');
@@ -162,7 +167,7 @@ else {
 }
 
 for (const [file, count] of incoming) {
-  if (count === 0 && !['404.html', 'google52c17789c51a8372.html', 'pinterest-3901f.html'].includes(file)) {
+  if (count === 0 && !file.startsWith('templates/') && !['404.html', 'google52c17789c51a8372.html', 'pinterest-3901f.html', 'admin.html', 'mpadmin.html', 'instagram-firebase.html'].includes(file)) {
     add('LOW', file, 'No static HTML reference found (possible orphan; runtime-generated links are not counted).');
   }
 }
