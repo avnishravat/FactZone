@@ -45,6 +45,12 @@ const CATEGORY_LABELS = {
 };
 const CATEGORY_ORDER = ['science', 'history', 'tech', 'mystery', 'viral'];
 
+// Keep the older duplicate URL reachable as a redirect, but exclude it from
+// generated article listings, homepage links, RSS and sitemap.
+const LEGACY_POST_REDIRECTS = {
+  'how-website-opens-on-internet': 'how-website-opens-on-internet-in-hindi'
+};
+
 const CATEGORY_SEO = {
   science: { title: 'विज्ञान के रोचक तथ्य और सवालों के जवाब | FactZone', description: 'विज्ञान से जुड़े सवालों के आसान हिंदी जवाब पढ़ें। जानें प्रकृति, मानव शरीर, अंतरिक्ष और रोजमर्रा की चीजों के पीछे का वैज्ञानिक कारण।', intro: 'प्रकृति, मानव शरीर, अंतरिक्ष और रोजमर्रा की घटनाओं के पीछे छिपे वैज्ञानिक कारणों को आसान हिंदी में समझें।' },
   tech: { title: 'टेक्नोलॉजी और AI की जानकारी हिंदी में | FactZone', description: 'टेक्नोलॉजी, आर्टिफिशियल इंटेलिजेंस, मोबाइल, इंटरनेट और डिजिटल दुनिया से जुड़ी उपयोगी जानकारी आसान हिंदी में पढ़ें।', intro: 'AI, मोबाइल, इंटरनेट, साइबर सुरक्षा और तेजी से बदलती डिजिटल तकनीक से जुड़ी जानकारी और व्याख्याएँ पढ़ें।' },
@@ -762,7 +768,9 @@ async function main() {
   // Create local WebP assets for post thumbnails and embedded article images.
   await optimizePostImages(posts);
 
-  const usablePosts = posts.filter(p => p.slug);
+  const usablePosts = posts.filter(p =>
+    p.slug && !Object.prototype.hasOwnProperty.call(LEGACY_POST_REDIRECTS, String(p.slug))
+  );
   const skipped = posts.length - usablePosts.length;
   if (skipped > 0) console.warn(`WARNING: ${skipped} post(s) still have no slug and were skipped.`);
 
@@ -779,6 +787,28 @@ async function main() {
     if (writeIfChanged(outPath, html)) articleCount++;
   }
   console.log(`Updated ${articleCount} article page(s); unchanged pages were left untouched.`);
+
+  // Preserve legacy URLs with an immediate redirect to the consolidated article.
+  for (const [legacySlug, targetSlug] of Object.entries(LEGACY_POST_REDIRECTS)) {
+    const targetUrl = `${SITE_URL}/posts/${encodeURIComponent(targetSlug)}.html`;
+    const redirectHtml = `<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="${targetUrl}">
+  <meta http-equiv="refresh" content="0;url=${targetUrl}">
+  <title>लेख पर भेजा जा रहा है | FactZone</title>
+  <script>window.location.replace(${JSON.stringify(targetUrl)});</script>
+</head>
+<body>
+  <p>यह लेख नए पते पर उपलब्ध है। <a href="${targetUrl}">यहाँ क्लिक करके लेख पढ़ें</a>.</p>
+</body>
+</html>
+`;
+    writeIfChanged(path.join(postsDir, `${legacySlug}.html`), redirectHtml);
+  }
 
   // 2. Category pages: categories/<cat>/index.html
   const categoryLastmods = {};
