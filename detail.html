@@ -6,7 +6,7 @@
 
   <title>FactZone - Verified Educational & Science Facts</title>
   <meta name="description" content="Read this verified fact and educational article on FactZone Official.">
-  <meta name="robots" content="noindex,follow">
+  <meta name="robots" content="index,follow" id="meta-robots">
   <meta name="theme-color" content="#111827">
   <link rel="sitemap" type="application/xml" href="https://factzone.online/sitemap.xml">
 
@@ -405,31 +405,43 @@
   var idParam   = params.get("id") || "";
   var slugParam = params.get("slug") || "";
 
-  /* Legacy URL migration: every post now has a canonical static page at /posts/<slug>.html.
-     If we already know the slug from the URL, send the visitor (and any crawler that
-     executes JS) straight there instead of rendering this legacy page. */
+  function setCanonical(target) {
+    if (!target) return;
+    var link = document.getElementById("meta-canonical");
+    if (!link) {
+      link = document.createElement("link");
+      link.id = "meta-canonical";
+      link.rel = "canonical";
+      document.head.appendChild(link);
+    }
+    link.href = new URL(target, location.origin).href;
+  }
+
+  function setRobots(value) {
+    var meta = document.getElementById("meta-robots") || document.querySelector('meta[name="robots"]');
+    if (!meta) { meta = document.createElement("meta"); meta.name = "robots"; document.head.appendChild(meta); }
+    meta.content = value;
+  }
+
+  /* Resolve legacy URLs to their indexable static article. The initial HTML must not
+     contain noindex because Google may skip JavaScript rendering when it sees it. */
   if (slugParam) {
-    location.replace("/posts/" + encodeURIComponent(slugParam) + ".html");
+    var slugTarget = "/posts/" + encodeURIComponent(slugParam) + ".html";
+    setCanonical(slugTarget);
+    location.replace(slugTarget);
     return;
   }
 
-  /* Resolve old detail.html?id=... URLs using the ID-to-static-URL map
-     produced by the static generator. The old renderer remains as fallback. */
   if (idParam) {
     fetch("/legacy-post-map.json", { cache: "no-store" })
-      .then(function (response) {
-        if (!response.ok) throw new Error("Legacy URL map unavailable");
-        return response.json();
-      })
+      .then(function (response) { if (!response.ok) throw new Error("Legacy URL map unavailable"); return response.json(); })
       .then(function (map) {
         var target = map && map.byId && map.byId[idParam];
         if (target && target.indexOf("/posts/") === 0 && target.slice(-5) === ".html") {
+          setCanonical(target);
           location.replace(target);
         }
-      })
-      .catch(function () {
-        /* Preserve legacy rendering if an ID has no generated mapping. */
-      });
+      }).catch(function () {});
   }
 
   function $(q) { return document.getElementById(q); }
@@ -527,7 +539,9 @@
 
   /* DYNAMIC SCHEMA & SEO GENERATOR */
   function updateSEO(post, title, desc, image, publishedISO, updatedISO, keywords, wordCount) {
-    var url = location.origin + location.pathname + location.search;
+    var url = post.slug ? (location.origin + "/posts/" + encodeURIComponent(post.slug) + ".html") : (location.origin + location.pathname + location.search);
+    setCanonical(url);
+    setRobots(post.slug ? "index,follow,max-image-preview:large" : "noindex,follow");
     document.title = title + " | FactZone";
 
     var categoryLabel = CATEGORY_LABELS[post.category] || post.category || "Amazing Facts";
@@ -1247,6 +1261,7 @@
 
   function fetchPost() {
     if (!idParam && !slugParam) {
+      setRobots("noindex,follow");
       $("post-content").innerHTML = '<div class="err"><h2>No article ID</h2><p>Go back and pick an article.</p></div>';
       return;
     }
@@ -1260,7 +1275,7 @@
         var parsed = JSON.parse(cachedRaw);
         if (Date.now() - parsed.ts < CACHE_TTL_MS) {
           cachedPost = parsed.data;
-          if (cachedPost.slug) { location.replace("/posts/" + encodeURIComponent(cachedPost.slug) + ".html"); return; }
+          if (cachedPost.slug) { var cachedTarget = "/posts/" + encodeURIComponent(cachedPost.slug) + ".html"; setCanonical(cachedTarget); location.replace(cachedTarget); return; }
           renderPost(cachedPost);
         }
       } catch (e) {}
@@ -1270,10 +1285,14 @@
 
     fetchPostWithRetry().then(function(post) {
       if (!post) {
-        if (!cachedPost) $("post-content").innerHTML = '<div class="err"><h2>Post Not Found</h2><p>This article may have been removed.</p></div>';
+        if (!cachedPost) {
+          setRobots("noindex,follow");
+          var missingId = idParam || slugParam || "unknown";
+          location.replace("/__not_found__/legacy/" + encodeURIComponent(missingId));
+        }
         return;
       }
-      if (post.slug) { location.replace("/posts/" + encodeURIComponent(post.slug) + ".html"); return; }
+      if (post.slug) { var postTarget = "/posts/" + encodeURIComponent(post.slug) + ".html"; setCanonical(postTarget); location.replace(postTarget); return; }
       ssSet(cacheKey, JSON.stringify({ ts: Date.now(), data: post }));
       renderPost(post);
     });
