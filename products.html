@@ -8,7 +8,7 @@
     <!-- SEO -->
     <meta name="description" content="Buy premium eBooks, Canva templates and source code files from FactZone Digital Store. Instant download, secure UPI payment.">
     <meta name="keywords" content="digital products, ebooks, canva templates, source code, UPI payment store India">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="FactZone">
     <link rel="canonical" href="https://factzone.online/products.html">
 
@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://factzone.online/products.html">
     <meta property="og:site_name" content="FactZone">
 
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="FactZone Digital Store">
     <meta name="twitter:description" content="Premium eBooks, Canva Templates, and Source Codes for Instant Download.">
 
@@ -173,6 +173,10 @@
 
         footer { text-align: center; padding: 1.5rem 1rem; border-top: 1px solid var(--border); margin-top: 2rem; color: var(--text-muted); font-size: 0.8rem; }
     </style>
+  <meta property="og:image" content="https://factzone.online/logo.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:image" content="https://factzone.online/logo.png">
 </head>
 <body>
 
@@ -226,7 +230,7 @@
                 Amount: <strong id="modalPrice" style="color: var(--price);">₹0</strong>
             </p>
 
-            <img id="qrCodeImg" src="" alt="UPI QR Code" class="qr-img" loading="lazy">
+            <img id="qrCodeImg" src="" alt="UPI QR Code" class="qr-img" width="180" height="180" loading="lazy">
             <div class="upi-id" id="upiIdText">UPI ID: Loading...</div>
 
             <button type="button" class="download-btn" id="upiPayBtn" style="display:none; width:100%; margin-bottom:0.8rem;" onclick="openUpiApp()">📲 Pay with UPI App</button>
@@ -580,7 +584,7 @@
 
                 const imgLoadAttr = i < 4 ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
                 const previewHTML = p.previewUrl
-                    ? `<img src="${escapeHtml(p.previewUrl)}" alt="${escapeHtml(p.title)} preview" class="preview-thumb" ${imgLoadAttr} onclick="window.open('${escapeHtml(p.previewUrl)}','_blank')">`
+                    ? `<img src="${escapeHtml(p.previewUrl)}" alt="${escapeHtml(p.title)} preview" width="640" height="420" class="preview-thumb" ${imgLoadAttr} onclick="window.open('${escapeHtml(p.previewUrl)}','_blank')">`
                     : `<span class="icon-box">📦</span>`;
 
                 // External products may have price 0 — then the price is hidden.
